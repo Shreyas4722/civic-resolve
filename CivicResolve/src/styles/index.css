@@ -1,4 +1,5 @@
 @import './theme.css';
+@import './ai-assistant.css';
 
 @tailwind base;
 @tailwind components;

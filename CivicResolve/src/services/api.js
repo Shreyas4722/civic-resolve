@@ -200,6 +200,36 @@ export const api = {
     NT = NT.map((x) => ({ ...x, read: true }));
     return wait(1);
   },
+
+  // ==========================================
+  // AI CHATBOT ENGINE (Real FastAPI Backend)
+  // ==========================================
+  aiChat: async ({ message, history = [], draft = null, incidentsContext = [] }) => {
+    return await request('/ai/chat', {
+      method: 'POST',
+      body: JSON.stringify({
+        message,
+        history,
+        draft,
+        incidents_context: incidentsContext,
+      }),
+    });
+  },
+
+  aiStats: async () => {
+    return await request('/ai/stats');
+  },
+
+  aiStatus: async () => {
+    return await request('/ai/status');
+  },
+
+  setGeminiKey: async (apiKey) => {
+    return await request('/ai/key', {
+      method: 'POST',
+      body: JSON.stringify({ api_key: apiKey }),
+    });
+  },
 };
 
 export default api;

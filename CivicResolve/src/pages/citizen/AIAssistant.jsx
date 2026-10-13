@@ -1,207 +1,503 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Icon from '../../components/icons/Icon.jsx';
 import api from '../../services/api.js';
+import { GeminiSetupModal, GeminiStatusBadge } from '../../components/ai/GeminiSetup.jsx';
 
+/* ─── Markdown-lite renderer ────────────────────────────────────────────── */
+function renderMarkdown(text) {
+  if (!text) return '';
+  // Bold **text**
+  let html = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  // Italic *text*
+  html = html.replace(/(?<!\*)\*(?!\*)(.+?)(?<!\*)\*(?!\*)/g, '<em>$1</em>');
+  // Inline code `code`
+  html = html.replace(/`([^`]+)`/g, '<code class="ai-code">$1</code>');
+  // Bullet points "• text" or "- text"
+  html = html.replace(/(^|\n)[•\-]\s+(.+)/g, '$1<li>$2</li>');
+  if (html.includes('<li>')) {
+    html = html.replace(/(<li>.*<\/li>)/s, '<ul class="ai-list">$1</ul>');
+  }
+  // Numbered list
+  html = html.replace(/(^|\n)(\d+)\.\s+(.+)/g, '$1<li><span class="ai-num">$2.</span> $3</li>');
+  // Line breaks
+  html = html.replace(/\n\n/g, '</p><p>').replace(/\n/g, '<br/>');
+  return html;
+}
+
+/* ─── Animated typing dots ───────────────────────────────────────────────── */
+function TypingDots() {
+  return (
+    <div className="ai-typing-row">
+      <div className="ai-avatar ai-avatar--bot">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+          <path d="M12 8V4H8M4 8h16v12H4zM9 13v2M15 13v2" />
+        </svg>
+      </div>
+      <div className="ai-bubble ai-bubble--bot ai-typing-bubble">
+        <span className="ai-dot" />
+        <span className="ai-dot" />
+        <span className="ai-dot" />
+      </div>
+    </div>
+  );
+}
+
+/* ─── Individual message bubble ─────────────────────────────────────────── */
+function MessageBubble({ msg, onQuickReply }) {
+  const isUser = msg.role === 'user';
+
+  return (
+    <div className={`ai-msg-row ${isUser ? 'ai-msg-row--user' : 'ai-msg-row--bot'}`}>
+      {!isUser && (
+        <div className="ai-avatar ai-avatar--bot">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M12 8V4H8M4 8h16v12H4zM9 13v2M15 13v2" />
+          </svg>
+        </div>
+      )}
+
+      <div className={`ai-bubble-wrap ${isUser ? 'ai-bubble-wrap--user' : ''}`}>
+        <div className={`ai-bubble ${isUser ? 'ai-bubble--user' : 'ai-bubble--bot'}`}>
+          {msg.intent && !isUser && msg.intent !== 'greeting' && (
+            <span className={`ai-intent-badge ai-intent-${msg.intent}`}>
+              {intentLabel(msg.intent)}
+            </span>
+          )}
+
+          {/* Draft card */}
+          {msg.draft && (
+            <div className="ai-draft-card">
+              <div className="ai-draft-header">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M12 5v14M5 12h14" />
+                </svg>
+                Draft Incident Report
+              </div>
+              <div className="ai-draft-row"><span>Category</span><strong>{msg.draft.cat}</strong></div>
+              <div className="ai-draft-row"><span>Department</span><strong>{msg.draft.dept}</strong></div>
+              <div className="ai-draft-row">
+                <span>Severity</span>
+                <strong className={`ai-sev ai-sev--${(msg.draft.sev || '').toLowerCase()}`}>
+                  {msg.draft.sev}
+                </strong>
+              </div>
+              {msg.draft.loc && <div className="ai-draft-row"><span>Location</span><strong>{msg.draft.loc}</strong></div>}
+              {msg.draft.sla_hours && (
+                <div className="ai-draft-row"><span>SLA</span><strong>{msg.draft.sla_hours}h resolution</strong></div>
+              )}
+              {msg.draft.confidence && (
+                <div className="ai-draft-row">
+                  <span>AI Confidence</span>
+                  <strong>{Math.round(msg.draft.confidence * 100)}%</strong>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Helplines card */}
+          {msg.data?.helplines && (
+            <div className="ai-helplines">
+              {msg.data.helplines.slice(0, 4).map((h, i) => (
+                <a key={i} href={`tel:${h.number}`} className="ai-helpline-pill">
+                  <span className="ai-helpline-num">{h.number}</span>
+                  <span className="ai-helpline-name">{h.name.split('(')[0].trim()}</span>
+                </a>
+              ))}
+            </div>
+          )}
+
+          {/* Main message text */}
+          <div
+            className="ai-text"
+            dangerouslySetInnerHTML={{ __html: renderMarkdown(msg.text) }}
+          />
+
+          {/* Timestamp */}
+          <div className="ai-ts">{msg.time}</div>
+        </div>
+
+        {/* Quick reply chips */}
+        {!isUser && msg.quickReplies?.length > 0 && (
+          <div className="ai-quick-replies">
+            {msg.quickReplies.map((qr, i) => (
+              <button
+                key={i}
+                type="button"
+                className="ai-qr-chip"
+                onClick={() => onQuickReply(qr)}
+              >
+                {qr}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {isUser && (
+        <div className="ai-avatar ai-avatar--user">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 3a4 4 0 100 8 4 4 0 000-8" />
+          </svg>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function intentLabel(intent) {
+  const map = {
+    report_issue: '🚨 Reporting Issue',
+    track_status: '🔍 Tracking',
+    citizen_faq: '💡 Civic Info',
+    check_sla: '⏱️ SLA',
+    emergency_helpline: '📞 Helpline',
+    confirm_report: '✅ Confirmed',
+    cancel_report: '❌ Cancelled',
+    greeting: '👋 Hello',
+  };
+  return map[intent] || intent;
+}
+
+function nowTime() {
+  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+}
+
+/* ─── AI Stats badge ─────────────────────────────────────────────────────── */
+function AIStatusBadge({ stats }) {
+  if (!stats) return null;
+  return (
+    <div className="ai-status-badge">
+      <span className="ai-status-dot" />
+      Local AI · {stats.categories_count} categories · {stats.subcategories_count} sub-issues · {stats.faqs_count} FAQs
+    </div>
+  );
+}
+
+/* ─── Main component ─────────────────────────────────────────────────────── */
 export const AIAssistant = ({ c }) => {
-  const [msgs, setM] = useState([
-    {
-      r: 'a',
-      t: "Hello, I'm the Civic Assistant. I can help you report and track municipal issues.",
-    },
-  ]);
-  const [v, setV] = useState('');
-  const [typ, setTyp] = useState(false);
-  const [draft, setD] = useState(null);
-  const end = useRef(null);
-
-  useEffect(() => {
-    end.current && end.current.scrollIntoView({ block: 'nearest' });
-  }, [msgs, typ]);
-
-  const reply = async (t) => {
-    const l = t.toLowerCase();
-    const m = t.match(/INC-\d+/i);
-
-    if (m) {
-      const i = c.inc.find((x) => x.id === m[0].toUpperCase());
-      return i
-        ? `${i.id} is "${i.title}". Status: ${i.status}, priority ${i.pri}, handled by ${i.dept} Department${
-            i.officer ? ' (Officer ' + i.officer + ').' : '.'
-          }`
-        : `I couldn't find ${m[0]}. Please check the ID.`;
-    }
-
-    if (draft && /^(yes|submit|ok|sure)/.test(l)) {
-      const n = await api.createIncident(draft);
-      await c.refresh();
-      setD(null);
-      return `Done. ${n.id} has been submitted and routed to ${n.dept} Department.`;
-    }
-
-    if (draft && /no/.test(l)) {
-      setD(null);
-      return "No problem, I've discarded the draft.";
-    }
-
-    if (/pothole|road/.test(l) && !/main gate|near|at /.test(l)) {
-      setD({
-        title: 'Pothole reported via assistant',
-        desc: 'Large pothole reported through the Civic Assistant.',
-        cat: 'Road Damage',
-        sev: 'High',
-        loc: '',
-      });
-      return 'I can help you report it. Could you share the location and, if possible, a photo of the pothole?';
-    }
-
-    if (draft && !draft.loc) {
-      setD({ ...draft, loc: t });
-      return "Thank you. I've identified this as a road damage issue. Would you like to submit the report? (yes / no)";
-    }
-
-    if (/garbage|waste/.test(l)) {
-      setD({
-        title: 'Garbage accumulation',
-        desc: 'Garbage accumulation reported through the Civic Assistant.',
-        cat: 'Waste',
-        sev: 'Medium',
-        loc: '',
-      });
-      return 'Sorry to hear that. Where is the garbage located?';
-    }
-
-    if (/complaint|my report/.test(l)) {
-      const m2 = c.inc.filter((x) => x.mine);
-      return `You have ${m2.length} reports; ${
-        m2.filter((x) => x.status !== 'Resolved' && x.status !== 'Closed').length
-      } are still open. Ask me to track one by ID.`;
-    }
-
-    if (/service|center|nearest/.test(l)) {
-      return 'Your nearest ward service center is BBMP Ward Office, BTM 2nd Stage (about 1.2 km), open 9 AM to 5 PM on weekdays.';
-    }
-
-    return 'I can report potholes, garbage and other issues, or track an incident by ID such as INC-1042.';
+  const WELCOME = {
+    id: 'welcome',
+    role: 'bot',
+    text:
+      "👋 **Hello! I'm the CivicResolve Municipal AI Assistant.**\n\n" +
+      "I'm trained on India's municipal charters, department SLAs, and smart grievance classification. Here's what I can do:\n\n" +
+      "1. 🚨 **Report an Issue:** Describe it naturally (e.g., *'Huge pothole near Silk Board'*)\n" +
+      "2. 🔍 **Track a Report:** Share an ID like `INC-1042` or ask *'Show my active reports'*\n" +
+      "3. ⏱️ **Check SLAs & Bylaws:** *'How long does pothole repair take?'*\n" +
+      "4. 📞 **Helplines:** *'Give me BESCOM emergency number'*\n\n" +
+      "What would you like to resolve today?",
+    intent: 'greeting',
+    quickReplies: [
+      '🚨 Report Pothole',
+      '🗑️ Overflowing Waste',
+      '💡 Streetlight Dead',
+      '🚰 Water Pipeline Leak',
+      '🔍 Track INC-1042',
+    ],
+    time: nowTime(),
+    draft: null,
+    data: null,
   };
 
-  const send = async (t) => {
-    t = t.trim();
-    if (!t || typ) return;
-    setV('');
-    setM((p) => [...p, { r: 'u', t }]);
-    setTyp(true);
-    const a = await new Promise((r) => setTimeout(() => r(reply(t)), 700));
-    setTyp(false);
-    setM((p) => [...p, { r: 'a', t: a }]);
+  const [msgs, setMsgs] = useState([WELCOME]);
+  const [input, setInput] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [activeDraft, setActiveDraft] = useState(null);
+  const [stats, setStats] = useState(null);
+  const [error, setError] = useState(null);
+  const [geminiStatus, setGeminiStatus] = useState(null);
+  const [showGeminiSetup, setShowGeminiSetup] = useState(false);
+  const [sessionId] = useState(() => Date.now().toString(36));
+
+  const endRef = useRef(null);
+  const inputRef = useRef(null);
+  const historyRef = useRef([]);
+
+  // Scroll to bottom whenever messages change
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, [msgs, loading]);
+
+  // Fetch AI engine stats + Gemini status on mount
+  useEffect(() => {
+    api.aiStats().then(setStats).catch(() => {});
+    api.aiStatus()
+      .then((s) => {
+        setGeminiStatus(s.gemini_bridge);
+        // Auto-prompt setup if Gemini is not connected yet (first visit)
+        if (!s.gemini_bridge?.available) {
+          const dismissed = sessionStorage.getItem('gemini_setup_dismissed');
+          if (!dismissed) setShowGeminiSetup(true);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const appendMsg = (msg) => {
+    setMsgs((prev) => [...prev, msg]);
+  };
+
+  const sendMessage = useCallback(
+    async (text) => {
+      const trimmed = (text || input).trim();
+      if (!trimmed || loading) return;
+      setInput('');
+      setError(null);
+      inputRef.current?.focus();
+
+      // Optimistically show user bubble
+      const userMsg = {
+        id: `u-${Date.now()}`,
+        role: 'user',
+        text: trimmed,
+        time: nowTime(),
+        draft: null,
+        data: null,
+        intent: null,
+        quickReplies: [],
+      };
+      appendMsg(userMsg);
+      historyRef.current.push({ sender: 'user', text: trimmed });
+
+      setLoading(true);
+      try {
+        const res = await api.aiChat({
+          message: trimmed,
+          history: historyRef.current.slice(-10),
+          draft: activeDraft,
+          incidentsContext: (c.inc || []).slice(0, 20),
+        });
+
+        const botMsg = {
+          id: `b-${Date.now()}`,
+          role: 'bot',
+          text: res.reply,
+          intent: res.intent,
+          action: res.action,
+          draft: res.draft || null,
+          data: res.data || null,
+          quickReplies: res.quick_replies || [],
+          time: nowTime(),
+        };
+        historyRef.current.push({ sender: 'assistant', text: res.reply });
+
+        appendMsg(botMsg);
+
+        // Handle draft state
+        if (res.action === 'draft_incident' && res.draft) {
+          setActiveDraft(res.draft);
+        } else if (res.action === 'clear_draft' || res.action === 'cancel_report') {
+          setActiveDraft(null);
+        } else if (res.action === 'update_draft_location' && res.draft) {
+          setActiveDraft(res.draft);
+        } else if (res.action === 'submit_incident' && res.draft) {
+          // Actually create the incident in mock DB
+          try {
+            const created = await api.createIncident(res.draft);
+            await c.refresh();
+            setActiveDraft(null);
+            appendMsg({
+              id: `b-${Date.now()}`,
+              role: 'bot',
+              text: `✅ **Incident ${created.id} successfully filed!** It has been routed to the **${created.dept} Department** for action. You can track it from My Reports or type \`${created.id}\` anytime here.`,
+              intent: 'confirm_report',
+              quickReplies: ['View My Reports', `Track ${created.id}`, 'Report Another Issue'],
+              time: nowTime(),
+              draft: null,
+              data: null,
+            });
+            c.tst(`${created.id} submitted!`);
+          } catch {
+            setActiveDraft(null);
+          }
+        }
+      } catch (err) {
+        setError('Backend unreachable. Retrying with local fallback…');
+        // Local fallback for when server is down
+        const fallback = localFallback(trimmed, activeDraft, c.inc || []);
+        appendMsg({
+          id: `b-${Date.now()}`,
+          role: 'bot',
+          text: fallback,
+          intent: 'general',
+          quickReplies: ['Report Issue', 'Track INC-1042', 'Helplines'],
+          time: nowTime(),
+          draft: null,
+          data: null,
+        });
+      } finally {
+        setLoading(false);
+      }
+    },
+    [input, loading, activeDraft, c]
+  );
+
+  // Basic local fallback (when backend is down)
+  function localFallback(text, draft, incidents) {
+    const l = text.toLowerCase();
+    const incMatch = text.match(/INC-\d+/i);
+    if (incMatch) {
+      const found = incidents.find((i) => i.id === incMatch[0].toUpperCase());
+      return found
+        ? `**${found.id}** — *${found.title}* | Status: \`${found.status}\` | Dept: ${found.dept}`
+        : `Couldn't find ${incMatch[0]}. Please check the ID.`;
+    }
+    if (/pothole|road|broken asphalt/.test(l)) return 'Sounds like a road damage issue. Please share the street location.';
+    if (/garbage|waste|trash|kachra/.test(l)) return 'Waste management concern noted. Where is the garbage located?';
+    if (/light|streetlight|bulb/.test(l)) return 'Streetlight issue detected. Which road or area is affected?';
+    if (/water|pipe|leak/.test(l)) return 'Water supply issue noted. Can you share more details and your locality?';
+    if (/hello|hi|hey/.test(l)) return "👋 Hello! Tell me about any civic issue in your area and I'll help you file a report.";
+    return 'I can help you report civic issues, track reports, or look up helplines. Try describing a problem near you!';
+  }
+
+  const handleKey = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  };
+
+  const handleQuickReply = (text) => {
+    sendMessage(text);
+  };
+
+  const handleClearChat = () => {
+    setMsgs([WELCOME]);
+    setActiveDraft(null);
+    historyRef.current = [];
+    setError(null);
   };
 
   return (
-    <div
-      className="max-w-2xl mx-auto card p-0 flex flex-col"
-      style={{ padding: 0, height: 'calc(100vh - 150px)', minHeight: 420 }}
-    >
-      <div className="p-4 border-b ln flex gap-3 items-center">
-        <span
-          style={{
-            background: 'var(--accbg)',
-            color: 'var(--acc)',
-            padding: 8,
-            borderRadius: 5,
+    <div className="ai-container">
+      {/* ── Gemini setup modal ── */}
+      {showGeminiSetup && (
+        <GeminiSetupModal
+          onClose={() => {
+            sessionStorage.setItem('gemini_setup_dismissed', '1');
+            setShowGeminiSetup(false);
           }}
-        >
-          <Icon n="bot" s={20} />
-        </span>
-        <div>
-          <b>Civic Assistant</b>
-          <div className="mut" style={{ fontSize: 12 }}>
-            Get help reporting and tracking municipal issues.
+          onSuccess={(status) => {
+            setGeminiStatus(status);
+            setShowGeminiSetup(false);
+            // Celebrate with a bot message
+            setMsgs((prev) => [
+              ...prev,
+              {
+                id: `b-gem-${Date.now()}`,
+                role: 'bot',
+                text: '✨ **Gemini AI is now connected!** I can now hold natural, nuanced conversations — not just keyword matching. Ask me anything about your city\'s civic issues!',
+                intent: 'greeting',
+                quickReplies: ['🚨 Report a Pothole', '📞 Emergency Helplines', '⏱️ SLA for Potholes'],
+                time: nowTime(),
+                draft: null,
+                data: null,
+              },
+            ]);
+          }}
+        />
+      )}
+
+      {/* ── Header ── */}
+      <div className="ai-header">
+        <div className="ai-header-left">
+          <div className="ai-header-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M12 8V4H8M4 8h16v12H4zM9 13v2M15 13v2" />
+            </svg>
+            <span className="ai-online-dot" />
           </div>
+          <div>
+            <div className="ai-header-title">CivicAI Assistant</div>
+            <AIStatusBadge stats={stats} />
+          </div>
+        </div>
+        <div className="ai-header-actions">
+          <GeminiStatusBadge
+            status={geminiStatus}
+            onClick={() => setShowGeminiSetup(true)}
+          />
+          {activeDraft && (
+            <div className="ai-draft-pill">
+              <span className="ai-draft-pill-dot" />
+              Draft active
+            </div>
+          )}
+          <button
+            type="button"
+            className="ai-icon-btn"
+            title="Clear chat"
+            onClick={handleClearChat}
+          >
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" />
+            </svg>
+          </button>
         </div>
       </div>
 
-      <div
-        className="flex-1 overflow-y-auto p-4 grid gap-3 content-start"
-        aria-live="polite"
-      >
-        {msgs.map((m, k) => (
-          <div
-            key={k}
-            className={m.r === 'u' ? 'justify-self-end' : 'justify-self-start'}
-            style={{
-              maxWidth: '82%',
-              padding: '8px 12px',
-              borderRadius: 6,
-              background: m.r === 'u' ? 'var(--navy)' : 'var(--accbg)',
-              color: m.r === 'u' ? 'var(--bg)' : 'var(--ink)',
-            }}
-          >
-            {m.t}
-          </div>
+      {/* ── Error banner ── */}
+      {error && (
+        <div className="ai-error-banner">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 8v4M12 16h.01" />
+          </svg>
+          {error}
+        </div>
+      )}
+
+      {/* ── Messages ── */}
+      <div className="ai-messages" aria-live="polite" aria-label="Chat messages">
+        {msgs.map((msg) => (
+          <MessageBubble
+            key={msg.id}
+            msg={msg}
+            onQuickReply={handleQuickReply}
+          />
         ))}
-        {typ && (
-          <div className="mut" style={{ fontSize: 12 }}>
-            Assistant is typing…
-          </div>
-        )}
-        <div ref={end} />
+        {loading && <TypingDots />}
+        <div ref={endRef} />
       </div>
 
-      <div className="px-4 flex gap-2 overflow-x-auto pb-2">
-        {[
-          'Report a pothole',
-          'Check my complaint',
-          'Report garbage',
-          'Where is my nearest service center?',
-          'Track incident INC-1042',
-        ].map((p) => (
+      {/* ── Input area ── */}
+      <div className="ai-input-area">
+        <div className="ai-input-row">
+          <div className="ai-input-wrap">
+            <textarea
+              ref={inputRef}
+              className="ai-input"
+              placeholder="Describe an issue, track a report, or ask about city services…"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              onKeyDown={handleKey}
+              rows={1}
+              aria-label="Type your message"
+              id="ai-message-input"
+            />
+          </div>
           <button
-            key={p}
+            id="ai-send-btn"
             type="button"
-            className="btn2 shrink-0"
-            style={{ fontSize: 12, borderRadius: 99 }}
-            onClick={() => send(p)}
+            className={`ai-send-btn ${!input.trim() || loading ? 'ai-send-btn--disabled' : ''}`}
+            disabled={!input.trim() || loading}
+            onClick={() => sendMessage()}
+            aria-label="Send message"
           >
-            {p}
+            {loading ? (
+              <svg className="ai-spinner" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83" />
+              </svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4z" />
+              </svg>
+            )}
           </button>
-        ))}
-      </div>
-
-      <div className="p-3 border-t ln flex gap-2">
-        <button
-          type="button"
-          className="btn2"
-          aria-label="Attach"
-          onClick={() => {
-            setM((p) => [...p, { r: 'u', t: '[photo attached: pothole.jpg]' }]);
-            c.tst('Attachment added');
-          }}
-        >
-          <Icon n="clip" />
-        </button>
-        <input
-          className="inp"
-          aria-label="Message"
-          placeholder="Type your message"
-          value={v}
-          onChange={(e) => setV(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && send(v)}
-        />
-        <button
-          type="button"
-          className="btn2"
-          aria-label="Voice"
-          onClick={() => c.tst('Voice input is disabled in this demo')}
-        >
-          <Icon n="mic" />
-        </button>
-        <button
-          type="button"
-          className="btn"
-          aria-label="Send"
-          onClick={() => send(v)}
-        >
-          <Icon n="send" />
-        </button>
+        </div>
+        <div className="ai-hint">
+          Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line
+        </div>
       </div>
     </div>
   );

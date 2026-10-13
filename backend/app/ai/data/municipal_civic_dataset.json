@@ -1,0 +1,434 @@
+{
+  "metadata": {
+    "dataset_name": "Indian Municipal Grievance & Civic Charter Dataset",
+    "version": "2.4.0",
+    "author": "CivicResolve AI Team",
+    "jurisdiction": "Municipal Corporations (BBMP, BMC, MCD, GHMC & Smart Cities)",
+    "description": "Comprehensive taxonomy of civic complaints, SLAs, standard escalation paths, emergency helplines, and citizen charter rules.",
+    "total_categories": 7,
+    "total_subcategories": 28
+  },
+  "helplines": [
+    {
+      "name": "BBMP Municipal Central Control Room (Sahaaya)",
+      "number": "1533",
+      "toll_free": true,
+      "hours": "24x7",
+      "scope": "All general municipal grievances, garbage, potholes, tree fall, flood relief"
+    },
+    {
+      "name": "BESCOM Electricity Helpline",
+      "number": "1912",
+      "toll_free": true,
+      "hours": "24x7",
+      "scope": "Power outages, hanging live wires, sparking transformers, streetlight faults"
+    },
+    {
+      "name": "BWSSB Water Supply & Sewerage Helpline",
+      "number": "1916",
+      "toll_free": true,
+      "hours": "24x7",
+      "scope": "Pipeline burst, contaminated drinking water, overflowing sewage, open manholes"
+    },
+    {
+      "name": "Emergency Police / Medical / Fire",
+      "number": "112",
+      "toll_free": true,
+      "hours": "24x7",
+      "scope": "Life-safety emergencies, accidents, road cave-ins, fire hazards"
+    },
+    {
+      "name": "Traffic Police Grievance Cell",
+      "number": "1095",
+      "toll_free": true,
+      "hours": "24x7",
+      "scope": "Traffic signal failure, fallen trees blocking arterial roads, waterlogged roads"
+    },
+    {
+      "name": "Karnataka Sakala Grievance Redressal (Right to Services)",
+      "number": "080-44554455",
+      "toll_free": false,
+      "hours": "9:00 AM - 6:00 PM",
+      "scope": "Citizen charter timeline escalations, statutory service delays"
+    }
+  ],
+  "categories": [
+    {
+      "id": "road_damage",
+      "name": "Road Damage",
+      "department": "Roads",
+      "dept_code": "RDS",
+      "default_priority": "High",
+      "sla_hours": 48,
+      "sla_description": "Standard potholes are addressed within 48 hours; major arterial cave-ins within 12 hours.",
+      "subcategories": [
+        {
+          "name": "Pothole on Main/Arterial Road",
+          "severity": "High",
+          "sla_hours": 24,
+          "keywords": ["pothole", "khadda", "gaddha", "crater", "broken road", "asphalt cracked", "damaged bitumen", "uneven road"]
+        },
+        {
+          "name": "Road Cave-in / Sinkhole",
+          "severity": "Critical",
+          "sla_hours": 6,
+          "keywords": ["cave in", "sinkhole", "road collapse", "massive hole", "caved in", "danger trap"]
+        },
+        {
+          "name": "Broken Footpath / Pedestrian Kerb",
+          "severity": "Medium",
+          "sla_hours": 72,
+          "keywords": ["footpath", "broken tile", "paver block", "pedestrian walkway", "kerb broken", "sidewalk damaged"]
+        },
+        {
+          "name": "Missing / Damaged Speed Breaker",
+          "severity": "Medium",
+          "sla_hours": 72,
+          "keywords": ["speed breaker", "road hump", "unmarked bump", "broken speed bump", "speed breaker paint"]
+        },
+        {
+          "name": "Damaged Road Divider / Median",
+          "severity": "Medium",
+          "sla_hours": 48,
+          "keywords": ["divider", "median", "median railing broken", "divider broken", "concrete median"]
+        }
+      ]
+    },
+    {
+      "id": "solid_waste",
+      "name": "Waste",
+      "department": "Solid Waste",
+      "dept_code": "SWD",
+      "default_priority": "Medium",
+      "sla_hours": 24,
+      "sla_description": "Garbage overflow and blackspots resolved within 24 hours; animal carcass removal within 4 hours.",
+      "subcategories": [
+        {
+          "name": "Overflowing Public Garbage Dump",
+          "severity": "High",
+          "sla_hours": 12,
+          "keywords": ["garbage dump", "kachra", "overflowing bin", "trash pile", "dustbin overflow", "foul smell", "garbage heap"]
+        },
+        {
+          "name": "Door-to-Door Collection Not Done",
+          "severity": "Medium",
+          "sla_hours": 24,
+          "keywords": ["garbage auto", "garbage truck", "collection missed", "waste collector didn't come", "kachra gaadi"]
+        },
+        {
+          "name": "Dead Animal / Carcass Removal",
+          "severity": "Critical",
+          "sla_hours": 4,
+          "keywords": ["dead animal", "carcass", "dead dog", "dead cat", "dead bird", "carcass removal"]
+        },
+        {
+          "name": "Illegal Construction Debris Dumping (C&D)",
+          "severity": "Medium",
+          "sla_hours": 48,
+          "keywords": ["debris", "malba", "construction waste", "rubble", "illegal dumping", "bricks and concrete dumped"]
+        },
+        {
+          "name": "Garbage Burning in Open Area",
+          "severity": "High",
+          "sla_hours": 6,
+          "keywords": ["burning garbage", "smoke", "plastic burning", "kachra jalana", "toxic smoke", "illegal burning"]
+        }
+      ]
+    },
+    {
+      "id": "electricity",
+      "name": "Streetlight",
+      "department": "Electricity",
+      "dept_code": "ELE",
+      "default_priority": "Medium",
+      "sla_hours": 48,
+      "sla_description": "Dark spots and dead lamps repaired in 48 hours; exposed live electrical wires within 2 hours.",
+      "subcategories": [
+        {
+          "name": "Streetlight Not Working / Dark Spot",
+          "severity": "Medium",
+          "sla_hours": 48,
+          "keywords": ["streetlight", "street light", "dark spot", "lights out", "bulb fused", "lamp not glowing", "dark road"]
+        },
+        {
+          "name": "Hanging Live Wire / Electrical Shock Hazard",
+          "severity": "Critical",
+          "sla_hours": 2,
+          "keywords": ["live wire", "hanging wire", "loose wire", "electric shock", "sparking wire", "open cable", "wire snapped"]
+        },
+        {
+          "name": "Damaged / Tilted Electric Pole",
+          "severity": "High",
+          "sla_hours": 12,
+          "keywords": ["tilted pole", "broken pole", "electric pole damaged", "pole falling", "damaged post"]
+        },
+        {
+          "name": "Transformer Sparking / Exploding",
+          "severity": "Critical",
+          "sla_hours": 2,
+          "keywords": ["transformer spark", "sparking transformer", "transformer fire", "blast in transformer", "smoke from transformer"]
+        },
+        {
+          "name": "Streetlight Burning in Daytime (Energy Waste)",
+          "severity": "Low",
+          "sla_hours": 72,
+          "keywords": ["daytime light", "light burning morning", "timer issue", "switch off daytime", "energy waste"]
+        }
+      ]
+    },
+    {
+      "id": "water_supply",
+      "name": "Water",
+      "department": "Water Supply",
+      "dept_code": "WTR",
+      "default_priority": "High",
+      "sla_hours": 24,
+      "sla_description": "Drinking water supply issues resolved within 24 hours; major pipeline bursts within 6 hours.",
+      "subcategories": [
+        {
+          "name": "Drinking Water Main Pipeline Burst",
+          "severity": "Critical",
+          "sla_hours": 6,
+          "keywords": ["pipe burst", "pipeline leakage", "main pipe broken", "water gushing", "gallons of water wasted", "pipeline burst"]
+        },
+        {
+          "name": "Contaminated / Muddy / Foul Tap Water",
+          "severity": "High",
+          "sla_hours": 12,
+          "keywords": ["dirty water", "muddy water", "bad smell water", "contaminated water", "sewage mixed in water", "yellow water", "black water"]
+        },
+        {
+          "name": "Zero Water Supply / Irregular Timing",
+          "severity": "Medium",
+          "sla_hours": 24,
+          "keywords": ["no water", "water supply stopped", "no cauvery water", "irregular water", "low pressure", "dry taps"]
+        },
+        {
+          "name": "Leaking Public Tap / Valve Chamber",
+          "severity": "Low",
+          "sla_hours": 48,
+          "keywords": ["valve leaking", "public tap leak", "meter leaking", "water dripping", "chamber overflow"]
+        }
+      ]
+    },
+    {
+      "id": "storm_drainage",
+      "name": "Drainage",
+      "department": "Storm Drains",
+      "dept_code": "STM",
+      "default_priority": "High",
+      "sla_hours": 24,
+      "sla_description": "Missing manhole covers replaced within 4 hours; stormwater drain blockages cleared in 24 hours.",
+      "subcategories": [
+        {
+          "name": "Open / Missing Manhole Cover (Death Trap)",
+          "severity": "Critical",
+          "sla_hours": 4,
+          "keywords": ["open manhole", "missing manhole", "manhole cover broken", "open drain", "open gutter", "death trap", "gutter dhakkan"]
+        },
+        {
+          "name": "Stormwater Drain (SWD / Rajakaluve) Blocked",
+          "severity": "High",
+          "sla_hours": 24,
+          "keywords": ["blocked drain", "choked gutter", "drain blocked", "rajakaluve", "silt", "plastic choked drain", "drain overflow"]
+        },
+        {
+          "name": "Street Flooding / Urban Waterlogging",
+          "severity": "Critical",
+          "sla_hours": 6,
+          "keywords": ["flooding", "waterlogging", "street flooded", "water entered house", "submerged road", "knee deep water"]
+        },
+        {
+          "name": "Stagnant Water / Mosquito Breeding Pool",
+          "severity": "Medium",
+          "sla_hours": 48,
+          "keywords": ["stagnant water", "mosquito breeding", "foul water pooled", "cesspool", "dengue risk"]
+        }
+      ]
+    },
+    {
+      "id": "parks_trees",
+      "name": "Parks & Trees",
+      "department": "Roads",
+      "dept_code": "RDS",
+      "default_priority": "Medium",
+      "sla_hours": 48,
+      "sla_description": "Fallen trees blocking roads cleared in 4 hours; pruning hazardous branches in 48 hours.",
+      "subcategories": [
+        {
+          "name": "Fallen Tree Blocking Public Thoroughfare",
+          "severity": "Critical",
+          "sla_hours": 4,
+          "keywords": ["fallen tree", "tree fell", "tree on road", "tree blocking", "huge branch fell", "ped gir gaya"]
+        },
+        {
+          "name": "Dangerous Overhanging Tree Branch",
+          "severity": "Medium",
+          "sla_hours": 48,
+          "keywords": ["tree pruning", "hanging branch", "dry tree branch", "branch touching power line", "overhanging branch"]
+        }
+      ]
+    },
+    {
+      "id": "public_health",
+      "name": "Public Health",
+      "department": "Solid Waste",
+      "dept_code": "SWD",
+      "default_priority": "Medium",
+      "sla_hours": 48,
+      "sla_description": "Public health sanitation and animal control grievances handled within 24 to 48 hours.",
+      "subcategories": [
+        {
+          "name": "Stray Dog Menace / Rabies Vaccination Request",
+          "severity": "High",
+          "sla_hours": 24,
+          "keywords": ["stray dog", "dog bite", "dog pack", "aggressive dog", "rabies", "dog vaccination", "animal birth control"]
+        },
+        {
+          "name": "Mosquito Fogging Request (Dengue Prevention)",
+          "severity": "Medium",
+          "sla_hours": 48,
+          "keywords": ["fogging", "mosquito menace", "dengue cases", "malaria", "fogging machine", "smoke spray"]
+        },
+        {
+          "name": "Unsanitary Public Toilet / Open Urination",
+          "severity": "Medium",
+          "sla_hours": 24,
+          "keywords": ["public toilet", "urinal dirty", "open urination", "smelly toilet", "unhygienic toilet"]
+        }
+      ]
+    }
+  ],
+  "citizen_charter_faqs": [
+    {
+      "question": "What is the official procedure and deadline for fixing potholes?",
+      "keywords": ["pothole sla", "road repair time", "how long to fix pothole", "pothole timeline", "sakala pothole"],
+      "answer": "Under the Municipal Citizen Charter and Sakala guidelines, potholes reported on municipal roads must be inspected and filled within 48 hours. Arterial roads with high vehicular density are prioritized within 24 hours using cold-mix asphalt or rapid patching."
+    },
+    {
+      "question": "What are the rules for waste segregation in households?",
+      "keywords": ["waste segregation", "wet waste", "dry waste", "garbage rules", "segregation rules", "how to segregate"],
+      "answer": "Municipal rules mandate 3-way source segregation: 1) Green Bin for Wet/Organic kitchen waste (collected daily); 2) Blue Bin for Dry recyclables like paper, plastic, glass (collected twice weekly); 3) Red pouch or marked bag for Sanitary and Hazardous waste. Unsegregated waste attracts penalties up to ₹500 for first violation and ₹1,000 for repeat offences."
+    },
+    {
+      "question": "Who is responsible for broken streetlights and how long does it take?",
+      "keywords": ["streetlight time", "broken light repair", "who fixes streetlight", "dark street sla", "bescom light"],
+      "answer": "Streetlight maintenance is managed jointly by the municipal electrical wing and the local power distribution utility (e.g., BESCOM). Standard non-burning lamps must be repaired within 48 hours. If the outage is caused by a subterranean cable fault or stolen copper wire, repairs may take up to 72 hours with temporary overhead bypass."
+    },
+    {
+      "question": "What is the emergency helpline for open manholes or missing drain lids?",
+      "keywords": ["open manhole helpline", "missing manhole contact", "emergency drain number", "manhole number"],
+      "answer": "Open manholes are treated as Grade-1 Life Safety Hazards. You can immediately call the 24x7 Municipal Control Room at 1533 or BWSSB at 1916. Emergency barricading is deployed within 2 hours, and permanent heavy-duty ductile iron / SFRC covers are installed within 4 to 6 hours."
+    },
+    {
+      "question": "Can I report illegal dumping of construction and demolition debris?",
+      "keywords": ["construction debris", "debris dumping", "malba dumping", "illegal dumping complaint"],
+      "answer": "Yes. Dumping Construction & Demolition (C&D) debris on road berms, vacant plots, or stormwater drains is illegal under C&D Waste Management Rules 2016. Citizens can report location and vehicle registration numbers. Municipal marshals issue instant spot fines up to ₹25,000 and impound offending tippers."
+    },
+    {
+      "question": "How do I track my submitted civic incident report?",
+      "keywords": ["track incident", "check status", "how to check my complaint", "status of report"],
+      "answer": "Every submitted incident receives a unique tracking ID formatted as `INC-XXXX` (e.g., `INC-1042`). You can type the ID directly here in the AI assistant, or view live stage-by-stage status on your 'My Reports' tab in the citizen portal."
+    },
+    {
+      "question": "What should I do if a live high-voltage electric wire snaps on the road?",
+      "keywords": ["live wire emergency", "snapped wire", "electric shock on road", "wire fallen"],
+      "answer": "Keep a safe perimeter of at least 10 meters (30 feet) away from the cable. Do not touch water puddles nearby. Call 1912 (Electricity Board) or 112 (Police Emergency) immediately. You can also report it here with the exact landmark to trigger critical alert dispatch."
+    }
+  ],
+  "training_intents": [
+    {
+      "intent": "report_issue",
+      "text": "There is a massive pothole in front of my gate on 14th Main HSR Layout",
+      "category": "Road Damage",
+      "department": "Roads",
+      "severity": "High",
+      "location": "14th Main HSR Layout"
+    },
+    {
+      "intent": "report_issue",
+      "text": "The streetlight outside House 42 is completely dead and the road is pitch dark",
+      "category": "Streetlight",
+      "department": "Electricity",
+      "severity": "Medium",
+      "location": "outside House 42"
+    },
+    {
+      "intent": "report_issue",
+      "text": "Open manhole without cover near government school, very dangerous for children",
+      "category": "Drainage",
+      "department": "Storm Drains",
+      "severity": "Critical",
+      "location": "near government school"
+    },
+    {
+      "intent": "report_issue",
+      "text": "Garbage has not been collected for three days and waste is overflowing onto the street",
+      "category": "Waste",
+      "department": "Solid Waste",
+      "severity": "High",
+      "location": "street"
+    },
+    {
+      "intent": "report_issue",
+      "text": "Drinking water pipe has burst and clean water is flooding 5th cross Indiranagar",
+      "category": "Water",
+      "department": "Water Supply",
+      "severity": "Critical",
+      "location": "5th cross Indiranagar"
+    },
+    {
+      "intent": "report_issue",
+      "text": "Huge tree branch broke and is blocking the road opposite to Metro pillar 128",
+      "category": "Road Damage",
+      "department": "Roads",
+      "severity": "Critical",
+      "location": "opposite to Metro pillar 128"
+    },
+    {
+      "intent": "track_status",
+      "text": "Can you check what is happening with INC-1042?",
+      "entity": "INC-1042"
+    },
+    {
+      "intent": "track_status",
+      "text": "Track INC-1005 for me please",
+      "entity": "INC-1005"
+    },
+    {
+      "intent": "track_status",
+      "text": "Show me status of all my reports",
+      "entity": "all"
+    },
+    {
+      "intent": "check_sla",
+      "text": "How many days does BBMP take to fix road potholes?",
+      "category": "Road Damage"
+    },
+    {
+      "intent": "check_sla",
+      "text": "What is the resolution timeline for missing streetlights?",
+      "category": "Streetlight"
+    },
+    {
+      "intent": "emergency_helpline",
+      "text": "Give me the emergency phone number for water leakage and BWSSB",
+      "entity": "BWSSB"
+    },
+    {
+      "intent": "emergency_helpline",
+      "text": "Who do I call for electric spark or transformer fire?",
+      "entity": "BESCOM"
+    },
+    {
+      "intent": "citizen_faq",
+      "text": "What are the rules for segregating household garbage?",
+      "topic": "waste segregation"
+    },
+    {
+      "intent": "greeting",
+      "text": "Hello, how can you help me today?",
+      "topic": "help"
+    }
+  ]
+}

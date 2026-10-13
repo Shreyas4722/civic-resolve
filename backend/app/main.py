@@ -5,6 +5,7 @@ from app.config import settings
 from app.database import engine, Base
 from app.routers.auth import router as auth_router
 from app.routers.users import router as users_router
+from app.routers.ai import router as ai_router
 # Import models so Base.metadata knows about them
 from app.models import User, Department
 
@@ -36,6 +37,7 @@ app.add_middleware(
 # Mount API Routers
 app.include_router(auth_router, prefix="/api/v1")
 app.include_router(users_router, prefix="/api/v1")
+app.include_router(ai_router, prefix="/api/v1")
 
 @app.get("/", tags=["Health"])
 def root():

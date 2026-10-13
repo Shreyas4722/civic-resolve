@@ -1,5 +1,5 @@
 from pydantic_settings import BaseSettings, SettingsConfigDict
-from typing import List
+from typing import List, Optional
 import os
 
 class Settings(BaseSettings):
@@ -8,6 +8,7 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
     DATABASE_URL: str = "sqlite:///./civicresolve.db"
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+    GEMINI_API_KEY: Optional[str] = None
 
     @property
     def cors_origins_list(self) -> List[str]:
