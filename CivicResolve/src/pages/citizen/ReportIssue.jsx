@@ -51,11 +51,16 @@ export const ReportIssue = ({ c }) => {
 
   const submit = async () => {
     setBusy(true);
-    const n = await api.createIncident(f);
-    await c.refresh();
-    setBusy(false);
-    setDone(n);
-    c.tst('Incident submitted');
+    try {
+      const n = await api.createIncident(f);
+      await c.refresh();
+      setDone(n);
+      c.tst(n.merged ? 'Linked to existing incident ' + n.id : 'Incident submitted');
+    } catch (e) {
+      c.tst(e.message || 'Could not submit the incident');
+    } finally {
+      setBusy(false);
+    }
   };
 
   if (done) {
@@ -76,8 +81,14 @@ export const ReportIssue = ({ c }) => {
           <Icon n="check" s={22} />
         </div>
         <h2 style={{ fontSize: 20, fontWeight: 600, margin: 0 }}>
-          Incident Reported Successfully
+          {done.merged ? 'Report Linked to Existing Incident' : 'Incident Reported Successfully'}
         </h2>
+        {done.merged && (
+          <p className="lbl" style={{ margin: '8px auto 0', maxWidth: 420 }}>
+            This problem was already reported. Your report was added to {done.id}, which now has{' '}
+            {done.reports} reports and a higher priority.
+          </p>
+        )}
         <div className="grid grid-cols-2 gap-4 text-left my-5">
           <div>
             <div className="lbl">Incident ID</div>
@@ -97,7 +108,7 @@ export const ReportIssue = ({ c }) => {
           </div>
           <div>
             <div className="lbl">Status</div>
-            <Badge t="Pending" />
+            <Badge t={done.status || 'Pending'} />
           </div>
         </div>
         <div className="flex gap-2 justify-center">

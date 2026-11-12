@@ -1,6 +1,8 @@
 from app.database import engine, SessionLocal, Base
 from app.models.user import User, UserRole
 from app.models.department import Department
+from app.models.incident import Incident, IncidentReport
+from app.services.incidents import seed_demo_incidents
 from app.core.security import hash_password
 
 def seed_database():
@@ -72,6 +74,28 @@ def seed_database():
                 print(f"  = User exists: {u['email']}")
 
         db.commit()
+
+        # 3. Seed demo incidents and give the first five to the demo citizen,
+        #    so "My Reports" is not empty on a fresh install.
+        added = seed_demo_incidents(db)
+        print(f"Seeding demo incidents... {added} added")
+        citizen = db.query(User).filter(User.email == "citizen@civicresolve.in").first()
+        if citizen:
+            demo = (
+                db.query(Incident)
+                .filter(Incident.reporter_id.is_(None), Incident.code.in_(
+                    ["INC-1042", "INC-1043", "INC-1044", "INC-1045", "INC-1046"]
+                ))
+                .all()
+            )
+            for incident in demo:
+                incident.reporter_id = citizen.id
+                db.query(IncidentReport).filter(
+                    IncidentReport.incident_id == incident.id,
+                    IncidentReport.reporter_id.is_(None),
+                ).update({"reporter_id": citizen.id})
+            db.commit()
+
         print("Database seeding completed successfully!")
     finally:
         db.close()

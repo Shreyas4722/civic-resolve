@@ -26,3 +26,6 @@ dist/
 
 # Logs
 *.log
+# Vector database files
+chroma_data/
+.pytest_cache/

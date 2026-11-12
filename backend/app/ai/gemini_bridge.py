@@ -1,8 +1,8 @@
 """
 CivicResolve Gemini AI Bridge
 ──────────────────────────────────────────────────────────────────
-Wraps Google's Gemini Flash model (settings.GEMINI_MODEL) with a rich civic system
-prompt trained on our municipal knowledge base.
+Runs the assistant's chat model (Gemini, or GPT when an OpenAI key is set) through a
+LangChain RAG chain, with a rich civic system prompt built from our municipal knowledge base.
 
 Strategy (Hybrid):
   1. LOCAL  engine handles: incident tracking, draft slot-filling,
@@ -18,15 +18,12 @@ Falls back to local engine gracefully if:
 
 from __future__ import annotations
 
-import asyncio
-import json
 import logging
-import os
 from typing import Any, Dict, List, Optional
 
-from app.config import settings
 from app.ai.engine import ai_engine
-from app.ai import rag
+from app.ai import llm
+from app.ai.rag_chain import build_rag_chain, sources_of, to_messages
 
 logger = logging.getLogger(__name__)
 
@@ -128,60 +125,23 @@ If a question is completely outside civic/municipal topics, politely redirect:
 Is there a civic issue I can help you with today?"
 """
 
-# ── Gemini client initialisation ──────────────────────────────────────────────
+# ── Assistant model (LangChain) ──────────────────────────────────────────────
+# The chat model is created in app.ai.llm. It is GPT when OPENAI_API_KEY is set
+# and Gemini when GEMINI_API_KEY is set.
 
-try:
-    from google import genai
-    from google.genai import types
-    _GENAI_AVAILABLE = True
-except ImportError:
-    _GENAI_AVAILABLE = False
-    logger.warning("google-genai not installed; Gemini bridge disabled.")
+_system_prompt: Optional[str] = None
 
-_gemini_client = None
-_gemini_config = None
-
-def _get_gemini_client():
-    """Lazy-init the Gemini client; returns None if unavailable."""
-    global _gemini_client, _gemini_config
-    if _gemini_client is not None:
-        return _gemini_client
-
-    if not _GENAI_AVAILABLE:
-        return None
-
-    api_key = settings.GEMINI_API_KEY or os.environ.get("GEMINI_API_KEY")
-    if not api_key:
-        return None
-
-    try:
-        _gemini_client = genai.Client(api_key=api_key)
-        _gemini_config = types.GenerateContentConfig(
-            system_instruction=_build_system_prompt(),
-            temperature=0.7,
-            top_p=0.9,
-            max_output_tokens=512,
-            safety_settings=[
-                types.SafetySetting(category=c, threshold="BLOCK_ONLY_HIGH")
-                for c in (
-                    "HARM_CATEGORY_HARASSMENT",
-                    "HARM_CATEGORY_HATE_SPEECH",
-                    "HARM_CATEGORY_SEXUALLY_EXPLICIT",
-                    "HARM_CATEGORY_DANGEROUS_CONTENT",
-                )
-            ],
-        )
-        logger.info(f"✅ Gemini client initialized ({settings.GEMINI_MODEL}).")
-    except Exception as e:
-        logger.error(f"Gemini init failed: {e}")
-        _gemini_client = None
-
-    return _gemini_client
+def _get_system_prompt() -> str:
+    global _system_prompt
+    if _system_prompt is None:
+        _system_prompt = _build_system_prompt()
+    return _system_prompt
 
 def reset_gemini_client():
-    """Force re-init (called after API key is updated or the dataset changes)."""
-    global _gemini_client
-    _gemini_client = None
+    """Force re-init (called after an API key is updated or the dataset changes)."""
+    global _system_prompt
+    _system_prompt = None
+    llm.reset_chat_model()
 
 # ── Context builder ───────────────────────────────────────────────────────────
 
@@ -240,67 +200,48 @@ async def hybrid_chat(
     if _is_local_handled(intent, action):
         return local_result
 
-    # ── Step 3: Try Gemini for richer, more empathetic conversation ───────────
-    client = _get_gemini_client()
-    if client is None:
+    # ── Step 3: Try the LangChain RAG chain for a richer, grounded reply ──────
+    chat_model = llm.get_chat_model()
+    if chat_model is None:
         # No API key configured — return local result as fallback
         return local_result
 
     try:
-        # Build a context-enriched prompt
-        inc_snippet = _build_incident_context_snippet(incidents_context)
-        draft_note  = (
+        draft_note = (
             f"\n\n[ACTIVE DRAFT: category={draft.get('cat')}, location={draft.get('loc') or 'not set yet'}, "
             f"severity={draft.get('sev')}, dept={draft.get('dept')}]"
             if draft else ""
         )
 
-        # RAG: retrieve the most relevant knowledge-base chunks (local embeddings, off the event loop)
-        retrieved = await asyncio.to_thread(rag.retrieve, message)
-        kb_snippet = "\n---\n".join(r["text"] for r in retrieved) or "No specific match in the knowledge base."
-
-        # Construct Gemini conversation history (last 8 turns)
-        gemini_history = [
-            types.Content(
-                role="user" if turn.get("sender") == "user" else "model",
-                parts=[types.Part(text=turn.get("text", ""))],
-            )
-            for turn in history[-8:]
-        ]
-
-        # Append retrieved knowledge and incident context to the current user message
-        enriched_message = (
-            f"{message}"
-            f"{draft_note}\n\n"
-            f"[Retrieved civic knowledge most relevant to this message — prefer these facts for SLAs, "
-            f"departments and helplines:\n{kb_snippet}]\n\n"
-            f"[Current incident registry snapshot for tracking queries:\n{inc_snippet}]"
-        )
-
-        # Start a chat session with history
-        chat_session = client.aio.chats.create(
-            model=settings.GEMINI_MODEL,
-            config=_gemini_config,
-            history=gemini_history,
-        )
-        gemini_response = await chat_session.send_message(enriched_message)
-        gemini_text = (gemini_response.text or "").strip()
-        if not gemini_text:
+        # retrieve (knowledge base + similar complaints) → prompt → model → text
+        result = await build_rag_chain(chat_model).ainvoke({
+            "question": message,
+            "system_prompt": _get_system_prompt(),
+            "history": to_messages(history),
+            "draft_note": draft_note,
+            "incidents": _build_incident_context_snippet(incidents_context),
+        })
+        answer = (result.get("answer") or "").strip()
+        if not answer:
             raise ValueError("empty response")
 
-        # Build final response: Gemini text + local structured metadata
+        sources = sources_of(result["retrieved"])
+        model_name = llm.model_info().get("model", "llm")
+
+        # Build final response: model text + local structured metadata
         return {
-            "reply":         gemini_text,
+            "reply":         answer,
             "intent":        intent,
             "action":        local_result.get("action"),
             "draft":         local_result.get("draft"),
             "data":          local_result.get("data"),
             "quick_replies": local_result.get("quick_replies", []),
-            "powered_by":    f"{settings.GEMINI_MODEL}+rag" if retrieved else settings.GEMINI_MODEL,
+            "powered_by":    f"{model_name}+rag" if sources else model_name,
+            "sources":       sources,
         }
 
     except Exception as e:
-        logger.warning(f"Gemini API call failed ({type(e).__name__}: {e}); falling back to local engine.")
+        logger.warning(f"Assistant model call failed ({type(e).__name__}: {e}); falling back to local engine.")
         return {
             **local_result,
             "powered_by": "local-fallback",
@@ -309,17 +250,21 @@ async def hybrid_chat(
 # ── Key status check (used by /ai/status endpoint) ────────────────────────────
 
 def gemini_status() -> Dict[str, Any]:
-    api_key = settings.GEMINI_API_KEY or os.environ.get("GEMINI_API_KEY")
-    if not _GENAI_AVAILABLE:
-        return {"available": False, "reason": "google-genai not installed"}
-    if not api_key:
+    """Status of the assistant model. The name is kept for the existing frontend."""
+    provider = llm.choose_provider()
+    if provider is None:
         return {"available": False, "reason": "GEMINI_API_KEY not set"}
-    client = _get_gemini_client()
-    if client is None:
-        return {"available": False, "reason": "Failed to initialize client (invalid key?)"}
+    if llm.get_chat_model() is None:
+        return {"available": False, "reason": f"Failed to initialize model ({llm.init_error()})"}
+    info = llm.model_info()
     return {
         "available": True,
-        "model":     settings.GEMINI_MODEL,
-        "free_tier": "Free tier when billing is disabled on the Google project (rate-limited, no charges)",
+        "provider":  info.get("provider"),
+        "model":     info.get("model"),
+        "framework": "langchain",
+        "free_tier": (
+            "Free tier when billing is disabled on the Google project (rate-limited, no charges)"
+            if info.get("provider") == "gemini" else "OpenAI API usage is billed to the key's account"
+        ),
         "reason":    "Ready",
     }

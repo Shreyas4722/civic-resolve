@@ -11,7 +11,8 @@ const API_BASE = (
 // Token storage key
 const TOKEN_KEY = 'civicresolve_access_token';
 
-// In-memory mock databases for Phase 1 (Incident persistence will connect in Phase 2)
+// In-memory fallback data. Incidents come from the FastAPI backend; this copy is used
+// only when the backend cannot be reached, so the app keeps working offline.
 let DB = initialIncidentsRaw.map(makeIncident);
 let NT = [...initialNotifications];
 
@@ -55,6 +56,48 @@ async function request(endpoint, options = {}) {
 
   return data;
 }
+
+// A failed sign-in or permission error must reach the caller; anything else (network
+// down, server error) falls back to the in-memory data.
+const isAuthError = (e) => e && (e.status === 401 || e.status === 403);
+const useBackend = () => Boolean(localStorage.getItem(TOKEN_KEY));
+
+// Backend incident -> the shape the UI components use
+const toUiIncident = (i) => ({
+  id: i.id,
+  title: i.title,
+  cat: i.category,
+  loc: i.location,
+  x: i.map_x ?? 50,
+  y: i.map_y ?? 30,
+  lat: i.latitude,
+  lng: i.longitude,
+  latitude: i.latitude,
+  longitude: i.longitude,
+  pri: i.severity,
+  status: i.status,
+  officer: i.officer || '',
+  dept: i.department,
+  date: (i.created_at || '').slice(0, 10),
+  mine: i.mine ? 1 : 0,
+  score: i.priority_score,
+  conf: i.confidence,
+  dup: i.duplicate_score,
+  reports: i.report_count,
+  sla: i.sla_hours,
+  notes: [],
+  hist: i.history || [],
+  desc: i.description,
+});
+
+const toNumber = (v) => {
+  const n = typeof v === 'number' ? v : parseFloat(v);
+  return Number.isFinite(n) ? n : null;
+};
+
+const pushNotification = (t) => {
+  NT = [{ id: Date.now(), t, time: 'Just now', read: false }, ...NT];
+};
 
 export const api = {
   // ==========================================
@@ -121,16 +164,70 @@ export const api = {
   },
 
   // ==========================================
-  // INCIDENTS & NOTIFICATIONS (Mock for Phase 1)
-  // Structured to swap with FastAPI in Phase 2
+  // INCIDENTS (Real FastAPI Backend, in-memory fallback when it is unreachable)
+  // NOTIFICATIONS (in-memory)
   // ==========================================
-  getIncidents: () => wait(DB.map((x) => ({ ...x }))),
+  getIncidents: async () => {
+    if (useBackend()) {
+      try {
+        return (await request('/incidents')).map(toUiIncident);
+      } catch (e) {
+        if (isAuthError(e)) return [];
+      }
+    }
+    return wait(DB.map((x) => ({ ...x })));
+  },
 
-  getIncident: (id) => wait(DB.find((x) => x.id === id)),
+  getIncident: async (id) => {
+    if (useBackend()) {
+      try {
+        return toUiIncident(await request('/incidents/' + encodeURIComponent(id)));
+      } catch (e) {
+        if (isAuthError(e) || e.status === 404) return undefined;
+      }
+    }
+    return wait(DB.find((x) => x.id === id));
+  },
 
   getNotifications: () => wait(NT.map((x) => ({ ...x }))),
 
+  // Sends the report through the backend pipeline: classify -> duplicate check ->
+  // prioritize -> route. A report that repeats an open incident is merged into it;
+  // the returned incident then has `merged: true`.
   createIncident: async (d) => {
+    if (useBackend()) {
+      try {
+        const res = await request('/incidents', {
+          method: 'POST',
+          body: JSON.stringify({
+            title: d.title || '',
+            description: d.desc || d.title || '',
+            category: d.cat || null,
+            severity: d.sev || null,
+            location: d.loc || '',
+            latitude: toNumber(d.lat),
+            longitude: toNumber(d.lng),
+          }),
+        });
+        const n = {
+          ...toUiIncident(res.incident),
+          merged: res.merged,
+          analysis: res.analysis,
+        };
+        pushNotification(
+          res.merged
+            ? 'Your report was linked to existing incident ' + n.id + ' (' + n.reports + ' reports so far).'
+            : 'Incident ' + n.id + ' submitted and routed to ' + n.dept + '.'
+        );
+        return n;
+      } catch (e) {
+        if (isAuthError(e)) throw e;
+      }
+    }
+    return api.createIncidentOffline(d);
+  },
+
+  createIncidentOffline: async (d) => {
     const cat = d.cat;
     const n = {
       ...makeIncident([
@@ -152,19 +249,28 @@ export const api = {
       desc: d.desc,
     };
     DB = [n, ...DB];
-    NT = [
-      {
-        id: Date.now(),
-        t: 'Incident ' + n.id + ' submitted and routed to ' + n.dept + '.',
-        time: 'Just now',
-        read: false,
-      },
-      ...NT,
-    ];
+    pushNotification('Incident ' + n.id + ' submitted and routed to ' + n.dept + '.');
     return wait(n);
   },
 
   updateIncident: async (id, p, msg) => {
+    if (useBackend()) {
+      try {
+        const body = { message: msg || null };
+        if (p.status !== undefined) body.status = p.status;
+        if (p.dept !== undefined) body.department = p.dept;
+        if (p.officer !== undefined) body.officer = p.officer;
+        if (p.pri !== undefined) body.severity = p.pri;
+        await request('/incidents/' + encodeURIComponent(id), {
+          method: 'PATCH',
+          body: JSON.stringify(body),
+        });
+        if (msg) pushNotification(id + ': ' + msg);
+        return 1;
+      } catch (e) {
+        if (isAuthError(e)) throw e;
+      }
+    }
     DB = DB.map((x) =>
       x.id === id
         ? {
@@ -174,17 +280,7 @@ export const api = {
           }
         : x
     );
-    if (msg) {
-      NT = [
-        {
-          id: Date.now(),
-          t: id + ': ' + msg,
-          time: 'Just now',
-          read: false,
-        },
-        ...NT,
-      ];
-    }
+    if (msg) pushNotification(id + ': ' + msg);
     return wait(1);
   },
 

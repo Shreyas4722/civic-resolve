@@ -68,6 +68,8 @@ async def chat_endpoint(req: ChatRequest):
         draft=result.get("draft"),
         data=result.get("data"),
         quick_replies=result.get("quick_replies", []),
+        powered_by=result.get("powered_by"),
+        sources=result.get("sources", []),
     )
 
 
@@ -129,7 +131,7 @@ def full_status_endpoint():
         },
         "gemini_bridge": gem,
         "rag": rag.rag_status(),
-        "active_model": settings.GEMINI_MODEL if gem["available"] else "local-nlp-only",
+        "active_model": gem.get("model") if gem["available"] else "local-nlp-only",
         "hybrid_mode":  gem["available"],
     }
 

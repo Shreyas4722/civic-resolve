@@ -2,15 +2,16 @@
 CivicResolve RAG (Retrieval-Augmented Generation) layer
 ──────────────────────────────────────────────────────────────────
 Indexes the civic knowledge base (categories, subcategories, FAQs,
-helplines, training examples) into an in-memory Chroma vector DB and
-retrieves the most relevant chunks for a user message.
+helplines, training examples) into the shared Chroma vector DB
+(app.ai.vector_store) and retrieves the most relevant chunks for a
+user message.
 
 100% free:
   - Chroma runs in-process (no server, no account).
   - Embeddings use Chroma's bundled all-MiniLM-L6-v2 ONNX model, run
     locally on CPU — no API key, no quota, no data leaves the server.
-  - The index lives in memory and is rebuilt on startup (the dataset
-    is small), so no persistent disk is needed.
+  - The knowledge collection is rebuilt on startup (the dataset is
+    small), so it always matches the dataset file.
 
 If chromadb is missing or the embedding model can't load, retrieval
 returns [] and the assistant behaves exactly as before.
@@ -23,19 +24,12 @@ import threading
 from typing import Any, Dict, Iterator, List, Tuple
 
 from app.ai.engine import ai_engine
+from app.ai import vector_store
+from app.ai.vector_store import CHROMA_AVAILABLE as _CHROMA_AVAILABLE
 
 logger = logging.getLogger(__name__)
 
-try:
-    import chromadb
-    from chromadb.config import Settings as ChromaSettings
-    from chromadb.utils.embedding_functions import DefaultEmbeddingFunction
-    _CHROMA_AVAILABLE = True
-except ImportError:
-    _CHROMA_AVAILABLE = False
-    logger.warning("chromadb not installed; RAG retrieval disabled.")
-
-COLLECTION_NAME = "civic_kb"
+COLLECTION_NAME = vector_store.KB_COLLECTION
 # Cosine distance cut-off; chunks further away than this are not relevant enough to inject.
 MAX_DISTANCE = 0.65
 EMBED_BATCH_SIZE = 8
@@ -100,16 +94,7 @@ def reindex() -> Dict[str, Any]:
 
     with _lock:
         try:
-            client = chromadb.EphemeralClient(settings=ChromaSettings(anonymized_telemetry=False))
-            try:
-                client.delete_collection(COLLECTION_NAME)
-            except Exception:
-                pass
-            collection = client.create_collection(
-                COLLECTION_NAME,
-                embedding_function=DefaultEmbeddingFunction(),
-                metadata={"hnsw:space": "cosine"},
-            )
+            collection = vector_store.reset_collection(COLLECTION_NAME)
 
             # De-duplicate ids (uploaded datasets may repeat names)
             chunks = {cid: (text, meta) for cid, text, meta in _iter_chunks()}
@@ -133,9 +118,20 @@ def reindex() -> Dict[str, Any]:
 
     return dict(_status)
 
-def reindex_in_background() -> None:
-    """Build the index without blocking server startup (first run downloads the ~80MB model)."""
-    threading.Thread(target=reindex, name="rag-reindex", daemon=True).start()
+def reindex_in_background(then=None) -> None:
+    """Build the index without blocking server startup (first run downloads the ~80MB model).
+
+    `then` is an optional callable run in the same thread once the index is built.
+    """
+    def _run():
+        reindex()
+        if then is not None:
+            try:
+                then()
+            except Exception as e:
+                logger.warning(f"Post-index task failed ({type(e).__name__}: {e}).")
+
+    threading.Thread(target=_run, name="rag-reindex", daemon=True).start()
 
 # ── Retrieval ─────────────────────────────────────────────────────────────────
 
@@ -156,8 +152,4 @@ def retrieve(query: str, k: int = 5) -> List[Dict[str, Any]]:
     ]
 
 def rag_status() -> Dict[str, Any]:
-    return {
-        **_status,
-        "vector_db": "chromadb (in-memory)",
-        "embedding_model": "all-MiniLM-L6-v2 (local ONNX, free)",
-    }
+    return {**_status, **vector_store.store_status()}

@@ -18,6 +18,8 @@ class ChatResponse(BaseModel):
     draft: Optional[Dict[str, Any]] = None
     data: Optional[Dict[str, Any]] = None
     quick_replies: Optional[List[str]] = Field(default_factory=list)
+    powered_by: Optional[str] = None
+    sources: Optional[List[Dict[str, Any]]] = Field(default_factory=list)
 
 class ClassifyRequest(BaseModel):
     text: str

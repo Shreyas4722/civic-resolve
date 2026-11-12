@@ -64,6 +64,12 @@ export function App() {
 
   const { isAuthenticated, loading: authLoading, user: authUser } = useAuth();
 
+  // Incidents come from the backend and need the signed-in user's token,
+  // so reload them whenever the user signs in or out.
+  useEffect(() => {
+    if (!authLoading) load();
+  }, [isAuthenticated, authLoading]);
+
   const r = hash.replace(/^#\/?/, '').split('/');
 
   const isAuthPage = r[0] === 'login' || r[0] === 'register';

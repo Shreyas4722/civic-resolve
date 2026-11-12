@@ -2,6 +2,59 @@
 
 CivicResolve is a React/Vite frontend with a FastAPI backend. The original single-file prototype is preserved in `CivicResolve.html`.
 
+## AI architecture
+
+The backend has four AI parts, all under `backend/app/ai/`.
+
+| Part | File | What it does |
+| --- | --- | --- |
+| Vector database | `vector_store.py` | One Chroma database with two collections. `civic_kb` holds the knowledge base. `complaints` holds every citizen report. Stored on disk in `CHROMA_DIR`. |
+| RAG chain | `rag_chain.py` | LangChain chain for the assistant: retrieve knowledge and similar complaints, build the prompt, call the model. |
+| Incident pipeline | `pipeline.py` | LangChain chain run on every new report: classify, check duplicates, prioritize, route. |
+| Chat model | `llm.py` | Gemini when `GEMINI_API_KEY` is set, GPT when `OPENAI_API_KEY` is set. With no key the assistant uses the local engine. |
+
+**What happens to a report.** `POST /api/v1/incidents` runs the pipeline. The duplicate step searches the `complaints` collection for open incidents of the same category and scores each match from text similarity, distance and time. A report that scores above `DUP_THRESHOLD` is merged into the existing incident, which raises its report count and priority. Otherwise a new incident is opened. The report is saved in SQL and embedded into the vector database either way, and the original report is kept after a merge.
+
+**Embeddings** use Chroma's bundled all-MiniLM-L6-v2 model on the CPU. No key is needed and no text leaves the server.
+
+The weights and thresholds for duplicate detection and priority are settings in `backend/app/config.py` and can be overridden with environment variables.
+
+### Incident API
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| POST | `/api/v1/incidents` | Submit a report through the pipeline |
+| POST | `/api/v1/incidents/analyse` | Run the pipeline on a draft without saving |
+| GET | `/api/v1/incidents` | List incidents |
+| GET | `/api/v1/incidents/{id}` | One incident |
+| GET | `/api/v1/incidents/{id}/similar` | Similar incidents from the vector database |
+| PATCH | `/api/v1/incidents/{id}` | Update status, department or officer. Authority and field officers only |
+
+All of them need a login token. Interactive docs are at `/docs`.
+
+### Tests
+
+```sh
+cd backend
+pip install -r requirements.txt pytest httpx
+python -m pytest tests
+```
+
+The tests run offline. They replace the embedding model with a small word-hashing one and the chat model with a stand-in.
+
+## Run with Docker
+
+```sh
+cp docker.env.example .env      # then set SECRET_KEY and one model key
+docker compose up --build
+```
+
+Open `http://localhost:8080`. The `web` container serves the built frontend with nginx and forwards `/api` to the `api` container. The SQLite database and the vector database are kept in the `civic_data` volume.
+
+To load the demo logins: `docker compose exec api python -m app.seed`.
+
+The same two images run on any cloud host that runs containers. On a single VM, install Docker, clone the repository, create `.env` and run the two commands above.
+
 ## Deploy to Render
 
 This repository includes a Render Blueprint (`render.yaml`) that creates:
@@ -16,13 +69,15 @@ This repository includes a Render Blueprint (`render.yaml`) that creates:
 2. In Render, choose **New → Blueprint**, connect the repository, and apply the `render.yaml` blueprint.
 3. Wait for both services to finish deploying. Open the URL for `civicresolve-frontend` and copy its origin (scheme and host only, for example `https://your-site.onrender.com`).
 4. In the `civicresolve-api` service's environment settings, set `CORS_ORIGINS` to that exact frontend origin and redeploy the API. The backend health endpoint is `/api/health`.
-5. Optionally set `GEMINI_API_KEY` on the API service for Gemini-powered responses; it can be left unset to use the local AI engine.
+5. Optionally set `GEMINI_API_KEY` or `OPENAI_API_KEY` on the API service for model-powered responses; both can be left unset to use the local AI engine.
 
 Render generates the JWT `SECRET_KEY`, sets the frontend's API host, and stores SQLite data on a persistent disk. The backend's Starter instance and persistent disk are paid Render resources; the frontend static site can use Render's free static-site plan. Check Render's current pricing before applying the Blueprint. If you add a custom frontend domain, add its HTTPS origin to the comma-separated `CORS_ORIGINS` setting on the API service.
 
 ### Demo accounts and data
 
-Citizen registration works without preloaded users. To enable the preconfigured demo logins, open the API service's Shell in Render and run `cd backend && python -m app.seed`. This seeds fixed demo credentials, so only do this for a demo deployment where those accounts are safe to expose. Incident and notification data is still mock, in-memory frontend data; it is not shared between users or persisted to the backend database.
+Citizen registration works without preloaded users. To enable the preconfigured demo logins, open the API service's Shell in Render and run `cd backend && python -m app.seed`. This seeds fixed demo credentials, so only do this for a demo deployment where those accounts are safe to expose.
+
+Incidents are stored in the backend database and shared between users. Eight demo incidents are inserted into an empty database on startup; set `SEED_DEMO_INCIDENTS=false` to turn that off. Notifications are still in-memory frontend data.
 
 ### Local development
 
@@ -46,4 +101,4 @@ For local development, set `VITE_GOOGLE_MAPS_API_KEY` in the repository-root `.e
 
 Vite embeds `VITE_` variables in the frontend bundle, so this key is visible to browser users and is not a server-side secret. Use a demo key restricted to the deployed site referrers and the Maps JavaScript API, and configure appropriate quotas in Google Cloud. Google may require billing to be enabled for Maps usage; configure that yourself. The app does not create keys or enable billing.
 
-Incidents without valid latitude/longitude are not placed on the map. The current incident list is in-memory mock data and does not contain geographic coordinates, and there is no backend incident table/API yet. To map future reports accurately, collect a location pin or geocoded coordinates from the reporter and persist latitude/longitude with each incident in the incident API/database. Do not infer coordinates from the incident's address text without geocoding it.
+Incidents without valid latitude/longitude are not placed on the map. The report form sends the latitude and longitude it collects, and the incident API stores them with each incident. The demo incidents have no coordinates. Do not infer coordinates from the incident's address text without geocoding it.

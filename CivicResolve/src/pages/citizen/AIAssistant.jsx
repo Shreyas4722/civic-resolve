@@ -291,7 +291,7 @@ export const AIAssistant = ({ c }) => {
         } else if (res.action === 'update_draft_location' && res.draft) {
           setActiveDraft(res.draft);
         } else if (res.action === 'submit_incident' && res.draft) {
-          // Actually create the incident in mock DB
+          // File the incident through the backend pipeline
           try {
             const created = await api.createIncident(res.draft);
             await c.refresh();
@@ -299,7 +299,9 @@ export const AIAssistant = ({ c }) => {
             appendMsg({
               id: `b-${Date.now()}`,
               role: 'bot',
-              text: `✅ **Incident ${created.id} successfully filed!** It has been routed to the **${created.dept} Department** for action. You can track it from My Reports or type \`${created.id}\` anytime here.`,
+              text: created.merged
+                ? `🔗 **This problem is already on record as ${created.id}.** I've added your report to it (${created.reports} reports so far), which raises its priority with the **${created.dept} Department**. You can track it from My Reports or type \`${created.id}\` anytime here.`
+                : `✅ **Incident ${created.id} successfully filed!** It has been routed to the **${created.dept} Department** for action. You can track it from My Reports or type \`${created.id}\` anytime here.`,
               intent: 'confirm_report',
               quickReplies: ['View My Reports', `Track ${created.id}`, 'Report Another Issue'],
               time: nowTime(),

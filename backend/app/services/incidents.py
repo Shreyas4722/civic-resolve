@@ -1,0 +1,282 @@
+"""
+Incident service
+──────────────────────────────────────────────────────────────────
+Saves reports, merges duplicates and keeps the SQL database and the vector
+database in step. The SQL tables are the source of truth. The `complaints`
+vector collection is an index over them and can always be rebuilt with
+sync_vector_index().
+"""
+
+from __future__ import annotations
+
+import logging
+import zlib
+from datetime import datetime, timezone
+from typing import Any, Dict, List, Optional, Tuple
+
+from sqlalchemy.orm import Session
+from sqlalchemy.orm.attributes import flag_modified
+
+from app.ai import complaint_index
+from app.ai.pipeline import priority_score, place_criticality, run_pipeline
+from app.models.incident import Incident, IncidentReport
+from app.models.user import User
+
+logger = logging.getLogger(__name__)
+
+CODE_OFFSET = 1041  # the first incident is INC-1042, matching the original demo data
+
+# The demo incidents the frontend used to keep in memory.
+# code, title, category, location, map_x, map_y, severity, status, officer, date, score, confidence
+DEMO_INCIDENTS = [
+    ("Large pothole on Main Road", "Road Damage", "BTM Layout, Bengaluru", 34, 22, "High", "In Progress", "Rahul Verma", "2026-09-22", 82, 94),
+    ("Garbage accumulation near market", "Waste", "Koramangala 5th Block", 58, 30, "Medium", "Assigned", "Priya Nair", "2026-09-21", 55, 91),
+    ("Broken streetlight on 80 Feet Road", "Streetlight", "Indiranagar", 70, 14, "Medium", "Pending", "", "2026-09-23", 48, 88),
+    ("Water leakage from main pipeline", "Water", "HSR Layout Sector 2", 46, 44, "High", "Assigned", "Imran Sheikh", "2026-09-20", 76, 93),
+    ("Blocked drainage outside apartment", "Drainage", "Electronic City Phase 1", 80, 50, "High", "Resolved", "Anita Rao", "2026-09-15", 71, 90),
+    ("Waterlogging on service road", "Flooding", "Silk Board Junction", 52, 52, "Critical", "In Progress", "Rahul Verma", "2026-09-23", 94, 96),
+    ("Road surface cracked near school", "Road Damage", "Jayanagar 4th Block", 22, 40, "Low", "Pending", "", "2026-09-24", 30, 85),
+    ("Overflowing bins at bus stop", "Waste", "Whitefield Main Road", 90, 20, "Medium", "Closed", "Priya Nair", "2026-09-10", 50, 89),
+]
+DEMO_DEPARTMENTS = {
+    "Road Damage": "Roads", "Waste": "Solid Waste", "Streetlight": "Electricity",
+    "Water": "Water Supply", "Drainage": "Storm Drains", "Flooding": "Storm Drains",
+}
+
+
+def _clock() -> str:
+    return datetime.now(timezone.utc).strftime("%d %b, %H:%M UTC")
+
+
+def _add_history(incident: Incident, message: str) -> None:
+    incident.history = [*(incident.history or []), [_clock(), message]]
+    flag_modified(incident, "history")
+
+
+def _map_position(seed: str) -> Tuple[float, float]:
+    """A stable spot on the schematic city map for incidents without one."""
+    h = zlib.crc32(seed.encode("utf-8"))
+    return 10 + (h % 8000) / 100.0, 8 + ((h >> 13) % 4400) / 100.0
+
+
+# ── Serialising ───────────────────────────────────────────────────────────────
+
+def to_dict(incident: Incident, current_user: Optional[User] = None) -> Dict[str, Any]:
+    return {
+        "id": incident.code,
+        "title": incident.title,
+        "description": incident.description,
+        "category": incident.category,
+        "subcategory": incident.subcategory or "",
+        "department": incident.department,
+        "severity": incident.severity,
+        "status": incident.status,
+        "officer": incident.officer or "",
+        "location": incident.location or "",
+        "latitude": incident.latitude,
+        "longitude": incident.longitude,
+        "map_x": incident.map_x,
+        "map_y": incident.map_y,
+        "priority_score": incident.priority_score,
+        "confidence": incident.confidence,
+        "duplicate_score": incident.duplicate_score,
+        "sla_hours": incident.sla_hours,
+        "report_count": incident.report_count,
+        "mine": bool(current_user and incident.reporter_id == current_user.id)
+        or bool(current_user and any(r.reporter_id == current_user.id for r in incident.reports)),
+        "history": incident.history or [],
+        "created_at": incident.created_at.isoformat() if incident.created_at else None,
+        "updated_at": incident.updated_at.isoformat() if incident.updated_at else None,
+    }
+
+
+# ── Queries ───────────────────────────────────────────────────────────────────
+
+def get_by_code(db: Session, code: str) -> Optional[Incident]:
+    return db.query(Incident).filter(Incident.code == code.upper()).first()
+
+
+def list_incidents(db: Session) -> List[Incident]:
+    return db.query(Incident).order_by(Incident.created_at.desc(), Incident.id.desc()).all()
+
+
+def _report_count_lookup(db: Session):
+    def lookup(code: str) -> int:
+        incident = get_by_code(db, code)
+        return incident.report_count if incident else 0
+    return lookup
+
+
+# ── Creating and merging ──────────────────────────────────────────────────────
+
+def analyse_report(db: Session, report: Dict[str, Any]) -> Dict[str, Any]:
+    """Run the LangChain pipeline on a report without saving anything."""
+    return run_pipeline(report, _report_count_lookup(db))
+
+
+def submit_report(db: Session, user: Optional[User], report: Dict[str, Any]) -> Dict[str, Any]:
+    """Run the pipeline, then either merge the report into an open incident or open a new one.
+
+    Returns {"incident": Incident, "merged": bool, "analysis": pipeline state}.
+    """
+    analysis = analyse_report(db, report)
+    title = (report.get("title") or "").strip()
+    description = (report.get("description") or "").strip()
+    location = (analysis.get("location") or "").strip()
+    lat, lon = report.get("latitude"), report.get("longitude")
+
+    target = get_by_code(db, analysis["duplicate_of"]) if analysis.get("is_duplicate") else None
+    if target is not None and target.status not in complaint_index.OPEN_STATUSES:
+        target = None  # closed since it was indexed; open a new incident instead
+
+    if target is not None:
+        incident, merged = target, True
+        incident.report_count += 1
+        incident.duplicate_score = max(incident.duplicate_score, int(round(analysis["duplicate_score"] * 100)))
+        incident.priority_score = max(
+            incident.priority_score,
+            priority_score(
+                incident.severity,
+                place_criticality(f"{incident.title} {incident.description} {incident.location}"),
+                incident.report_count,
+            ),
+        )
+        _add_history(
+            incident,
+            f"Duplicate report merged ({incident.report_count} reports, match {analysis['duplicate_score']:.0%})",
+        )
+    else:
+        merged = False
+        analysis["is_duplicate"], analysis["duplicate_of"] = False, None
+        incident = Incident(
+            title=title or analysis.get("subcategory") or analysis["category"],
+            description=description,
+            category=analysis["category"],
+            subcategory=analysis.get("subcategory") or "",
+            department=analysis["department"],
+            severity=analysis["severity"],
+            status="Pending",
+            officer="",
+            location=location,
+            latitude=lat,
+            longitude=lon,
+            priority_score=analysis["priority_score"],
+            confidence=int(round(float(analysis.get("confidence") or 0) * 100)),
+            duplicate_score=int(round(float(analysis.get("duplicate_score") or 0) * 100)),
+            sla_hours=analysis.get("sla_hours"),
+            report_count=1,
+            reporter_id=user.id if user else None,
+            history=[],
+        )
+        db.add(incident)
+        db.flush()
+        incident.code = f"INC-{CODE_OFFSET + incident.id}"
+        incident.map_x, incident.map_y = _map_position(incident.code)
+        _add_history(incident, "Incident submitted")
+        _add_history(incident, f"Automatically classified as {incident.category}")
+        _add_history(incident, f"Priority calculated: {incident.severity} ({incident.priority_score}/100)")
+        _add_history(incident, f"Routed to {incident.department} Department")
+
+    entry = IncidentReport(
+        incident_id=incident.id,
+        reporter_id=user.id if user else None,
+        title=title,
+        description=description,
+        location=location,
+        latitude=lat,
+        longitude=lon,
+        match_score=analysis["duplicate_score"] if merged else None,
+    )
+    db.add(entry)
+    db.commit()
+    db.refresh(incident)
+    db.refresh(entry)
+
+    _index_report(incident, entry)
+    return {"incident": incident, "merged": merged, "analysis": analysis}
+
+
+def _index_report(incident: Incident, entry: IncidentReport) -> bool:
+    return complaint_index.index_report(
+        entry.id,
+        complaint_index.report_document(entry.title or incident.title, entry.description, entry.location),
+        incident_code=incident.code,
+        category=incident.category,
+        status=incident.status,
+        latitude=entry.latitude if entry.latitude is not None else incident.latitude,
+        longitude=entry.longitude if entry.longitude is not None else incident.longitude,
+        created_at=entry.created_at,
+    )
+
+
+# ── Updating ──────────────────────────────────────────────────────────────────
+
+def update_incident(db: Session, incident: Incident, changes: Dict[str, Any], message: Optional[str]) -> Incident:
+    status_changed = "status" in changes and changes["status"] != incident.status
+    for field in ("status", "department", "officer", "severity"):
+        if field in changes and changes[field] is not None:
+            setattr(incident, field, changes[field])
+    if message:
+        _add_history(incident, message)
+    db.commit()
+    db.refresh(incident)
+    if status_changed:
+        complaint_index.set_incident_status(incident.code, incident.status)
+    return incident
+
+
+# ── Startup tasks ─────────────────────────────────────────────────────────────
+
+def seed_demo_incidents(db: Session) -> int:
+    """Insert the demo incidents once, into an empty table."""
+    if db.query(Incident).count() > 0:
+        return 0
+    for title, category, location, x, y, severity, status, officer, date, score, confidence in DEMO_INCIDENTS:
+        created = datetime.fromisoformat(date).replace(hour=10, minute=42, tzinfo=timezone.utc)
+        department = DEMO_DEPARTMENTS[category]
+        assigned = status != "Pending"
+        description = (
+            f"{title}. Reported by a resident; affects daily commute and public safety. "
+            "Requires on-site inspection."
+        )
+        history = [
+            ["10:42 AM", "Incident submitted"],
+            ["10:44 AM", f"Automatically classified as {category}"],
+            ["10:45 AM", f"Priority calculated: {severity}"],
+        ]
+        if assigned:
+            history += [["10:46 AM", f"Assigned to {department} Department"],
+                        ["11:20 AM", f"Field officer assigned: {officer}"]]
+        if status in ("In Progress", "Resolved", "Closed"):
+            history.append(["01:05 PM", "Work in progress"])
+        if status in ("Resolved", "Closed"):
+            history.append(["04:30 PM", "Marked resolved"])
+
+        incident = Incident(
+            title=title, description=description, category=category, subcategory="",
+            department=department, severity=severity, status=status,
+            officer=officer if assigned else "", location=location, map_x=x, map_y=y,
+            priority_score=score, confidence=confidence, duplicate_score=0,
+            report_count=1, history=history, created_at=created, updated_at=created,
+        )
+        db.add(incident)
+        db.flush()
+        incident.code = f"INC-{CODE_OFFSET + incident.id}"
+        db.add(IncidentReport(
+            incident_id=incident.id, title=title, description=description,
+            location=location, created_at=created,
+        ))
+    db.commit()
+    return len(DEMO_INCIDENTS)
+
+
+def sync_vector_index(db: Session) -> int:
+    """Make sure every stored report is in the vector database. Returns how many are indexed."""
+    indexed = 0
+    reports = db.query(IncidentReport).join(Incident).all()
+    for entry in reports:
+        if _index_report(entry.incident, entry):
+            indexed += 1
+    if reports:
+        logger.info(f"✅ Complaint index synced: {indexed}/{len(reports)} reports.")
+    return indexed
