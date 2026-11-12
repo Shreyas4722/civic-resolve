@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Select from '../../components/common/Select.jsx';
-import CityMap from '../../components/map/CityMap.jsx';
+import GoogleIncidentMap from '../../components/map/GoogleIncidentMap.jsx';
 import MapLegend from '../../components/map/MapLegend.jsx';
 import { CATS, PRI, STAT, DEPTS } from '../../data/constants.js';
 
@@ -63,7 +63,7 @@ export const IncidentMapPage = ({ c, base = 'citizen/reports' }) => {
         </label>
       </div>
 
-      <CityMap
+      <GoogleIncidentMap
         items={filteredIncidents}
         heat={heat}
         tall={true}

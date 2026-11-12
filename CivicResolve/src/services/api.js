@@ -1,7 +1,12 @@
 import { makeIncident, initialIncidentsRaw, initialNotifications, getNowTime } from '../data/mockData.js';
 
-// Base API configuration (Vite proxy forwards /api to backend:8000)
-const API_BASE = '/api/v1';
+// In development Vite proxies /api to FastAPI; production can supply the API origin.
+const API_BASE = (
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.VITE_API_HOST
+    ? `https://${import.meta.env.VITE_API_HOST}/api/v1`
+    : '/api/v1')
+).replace(/\/$/, '');
 
 // Token storage key
 const TOKEN_KEY = 'civicresolve_access_token';

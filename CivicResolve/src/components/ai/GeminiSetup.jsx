@@ -99,7 +99,7 @@ export function GeminiSetupModal({ onClose, onSuccess }) {
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               </svg>
-              Free tier: gemini-1.5-flash · 15 req/min · 1,500 req/day · no credit card
+              Free tier: gemini-2.5-flash · no credit card · keep billing disabled to stay free
             </div>
 
             <button className="gem-btn-primary" onClick={() => setStep(2)}>

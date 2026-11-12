@@ -9,10 +9,15 @@ class Settings(BaseSettings):
     DATABASE_URL: str = "sqlite:///./civicresolve.db"
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
     GEMINI_API_KEY: Optional[str] = None
+    GEMINI_MODEL: str = "gemini-2.5-flash"
 
     @property
     def cors_origins_list(self) -> List[str]:
-        return [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+        origins = [origin.strip() for origin in self.CORS_ORIGINS.split(",") if origin.strip()]
+        return [
+            origin if origin.startswith(("http://", "https://")) else f"https://{origin}"
+            for origin in origins
+        ]
 
     model_config = SettingsConfigDict(
         env_file=os.path.join(os.path.dirname(os.path.dirname(__file__)), ".env"),

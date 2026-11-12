@@ -9,6 +9,7 @@ from pydantic import BaseModel
 
 from app.ai.engine import ai_engine
 from app.ai.gemini_bridge import hybrid_chat, gemini_status, reset_gemini_client
+from app.ai import rag
 from app.config import settings
 from app.schemas.ai import (
     ChatRequest,
@@ -38,13 +39,13 @@ class SetApiKeyResponse(BaseModel):
 @router.post(
     "/chat",
     response_model=ChatResponse,
-    summary="Conversational civic assistant — powered by Gemini 1.5 Flash + local NLP fallback",
+    summary="Conversational civic assistant — powered by Gemini Flash + RAG + local NLP fallback",
 )
 async def chat_endpoint(req: ChatRequest):
     """
     Hybrid chat pipeline:
     1. Local NLP handles structured intents (tracking, drafting, helplines, SLA).
-    2. Gemini 1.5 Flash handles everything else for natural, empathetic conversation.
+    2. Gemini Flash (grounded with RAG-retrieved knowledge) handles everything else for natural, empathetic conversation.
     Falls back to local engine if Gemini is unavailable or rate-limited.
     """
     if not req.message or not req.message.strip():
@@ -127,7 +128,8 @@ def full_status_endpoint():
             "training_samples":    local["training_samples_count"],
         },
         "gemini_bridge": gem,
-        "active_model": "gemini-1.5-flash" if gem["available"] else "local-nlp-only",
+        "rag": rag.rag_status(),
+        "active_model": settings.GEMINI_MODEL if gem["available"] else "local-nlp-only",
         "hybrid_mode":  gem["available"],
     }
 
@@ -208,6 +210,7 @@ def knowledge_endpoint(query: str = ""):
             "faq_match":        faq,
             "helpline_match":   helpline,
             "classification":   classification,
+            "semantic_matches": rag.retrieve(query),
         }
     return {
         "metadata":  ai_engine.data.get("metadata", {}),
@@ -218,6 +221,12 @@ def knowledge_endpoint(query: str = ""):
 
 
 # ── Custom dataset upload ─────────────────────────────────────────────────────
+
+def _refresh_knowledge():
+    """Re-embed the knowledge base and rebuild Gemini's system prompt after new data arrives."""
+    rag.reindex_in_background()
+    reset_gemini_client()
+
 
 @router.post(
     "/dataset/upload",
@@ -231,6 +240,7 @@ async def upload_dataset_endpoint(file: UploadFile = File(...)):
         try:
             custom_data = json.loads(content.decode("utf-8"))
             stats = ai_engine.load_custom_dataset(custom_data)
+            _refresh_knowledge()
             return {
                 "status":        "success",
                 "message":       f"Ingested '{filename}' into AI knowledge base.",
@@ -253,6 +263,7 @@ async def upload_dataset_endpoint(file: UploadFile = File(...)):
                         "keywords": [w.strip() for w in q.split() if len(w) > 3],
                     })
             stats = ai_engine.load_custom_dataset({"citizen_charter_faqs": faqs})
+            _refresh_knowledge()
             return {
                 "status":        "success",
                 "message":       f"Parsed {len(faqs)} entries from '{filename}'.",

@@ -1,7 +1,7 @@
 """
 CivicResolve Gemini AI Bridge
 ──────────────────────────────────────────────────────────────────
-Wraps Google's gemini-1.5-flash model with a rich civic system
+Wraps Google's Gemini Flash model (settings.GEMINI_MODEL) with a rich civic system
 prompt trained on our municipal knowledge base.
 
 Strategy (Hybrid):
@@ -12,12 +12,13 @@ Strategy (Hybrid):
 
 Falls back to local engine gracefully if:
   - API key is absent / invalid
-  - Gemini rate limit hit (free tier: 15 rpm)
+  - Gemini rate limit hit (free tier)
   - Any network error
 """
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import os
@@ -25,6 +26,7 @@ from typing import Any, Dict, List, Optional
 
 from app.config import settings
 from app.ai.engine import ai_engine
+from app.ai import rag
 
 logger = logging.getLogger(__name__)
 
@@ -129,19 +131,21 @@ Is there a civic issue I can help you with today?"
 # ── Gemini client initialisation ──────────────────────────────────────────────
 
 try:
-    import google.generativeai as genai
+    from google import genai
+    from google.genai import types
     _GENAI_AVAILABLE = True
 except ImportError:
     _GENAI_AVAILABLE = False
-    logger.warning("google-generativeai not installed; Gemini bridge disabled.")
+    logger.warning("google-genai not installed; Gemini bridge disabled.")
 
-_gemini_model = None
+_gemini_client = None
+_gemini_config = None
 
-def _get_gemini_model():
-    """Lazy-init the Gemini model; returns None if unavailable."""
-    global _gemini_model
-    if _gemini_model is not None:
-        return _gemini_model
+def _get_gemini_client():
+    """Lazy-init the Gemini client; returns None if unavailable."""
+    global _gemini_client, _gemini_config
+    if _gemini_client is not None:
+        return _gemini_client
 
     if not _GENAI_AVAILABLE:
         return None
@@ -151,33 +155,33 @@ def _get_gemini_model():
         return None
 
     try:
-        genai.configure(api_key=api_key)
-        _gemini_model = genai.GenerativeModel(
-            model_name="gemini-1.5-flash",
+        _gemini_client = genai.Client(api_key=api_key)
+        _gemini_config = types.GenerateContentConfig(
             system_instruction=_build_system_prompt(),
-            generation_config={
-                "temperature": 0.7,
-                "top_p": 0.9,
-                "max_output_tokens": 512,
-            },
+            temperature=0.7,
+            top_p=0.9,
+            max_output_tokens=512,
             safety_settings=[
-                {"category": "HARM_CATEGORY_HARASSMENT",        "threshold": "BLOCK_ONLY_HIGH"},
-                {"category": "HARM_CATEGORY_HATE_SPEECH",       "threshold": "BLOCK_ONLY_HIGH"},
-                {"category": "HARM_CATEGORY_SEXUALLY_EXPLICIT", "threshold": "BLOCK_ONLY_HIGH"},
-                {"category": "HARM_CATEGORY_DANGEROUS_CONTENT", "threshold": "BLOCK_ONLY_HIGH"},
+                types.SafetySetting(category=c, threshold="BLOCK_ONLY_HIGH")
+                for c in (
+                    "HARM_CATEGORY_HARASSMENT",
+                    "HARM_CATEGORY_HATE_SPEECH",
+                    "HARM_CATEGORY_SEXUALLY_EXPLICIT",
+                    "HARM_CATEGORY_DANGEROUS_CONTENT",
+                )
             ],
         )
-        logger.info("✅ Gemini 1.5 Flash model initialized successfully.")
+        logger.info(f"✅ Gemini client initialized ({settings.GEMINI_MODEL}).")
     except Exception as e:
         logger.error(f"Gemini init failed: {e}")
-        _gemini_model = None
+        _gemini_client = None
 
-    return _gemini_model
+    return _gemini_client
 
 def reset_gemini_client():
-    """Force re-init (called after API key is updated at runtime)."""
-    global _gemini_model
-    _gemini_model = None
+    """Force re-init (called after API key is updated or the dataset changes)."""
+    global _gemini_client
+    _gemini_client = None
 
 # ── Context builder ───────────────────────────────────────────────────────────
 
@@ -237,8 +241,8 @@ async def hybrid_chat(
         return local_result
 
     # ── Step 3: Try Gemini for richer, more empathetic conversation ───────────
-    model = _get_gemini_model()
-    if model is None:
+    client = _get_gemini_client()
+    if client is None:
         # No API key configured — return local result as fallback
         return local_result
 
@@ -251,26 +255,38 @@ async def hybrid_chat(
             if draft else ""
         )
 
-        # Construct Gemini conversation history (last 8 turns)
-        gemini_history = []
-        for turn in history[-8:]:
-            role = "user" if turn.get("sender") == "user" else "model"
-            gemini_history.append({
-                "role": role,
-                "parts": [turn.get("text", "")]
-            })
+        # RAG: retrieve the most relevant knowledge-base chunks (local embeddings, off the event loop)
+        retrieved = await asyncio.to_thread(rag.retrieve, message)
+        kb_snippet = "\n---\n".join(r["text"] for r in retrieved) or "No specific match in the knowledge base."
 
-        # Append incident context to the current user message
+        # Construct Gemini conversation history (last 8 turns)
+        gemini_history = [
+            types.Content(
+                role="user" if turn.get("sender") == "user" else "model",
+                parts=[types.Part(text=turn.get("text", ""))],
+            )
+            for turn in history[-8:]
+        ]
+
+        # Append retrieved knowledge and incident context to the current user message
         enriched_message = (
             f"{message}"
             f"{draft_note}\n\n"
+            f"[Retrieved civic knowledge most relevant to this message — prefer these facts for SLAs, "
+            f"departments and helplines:\n{kb_snippet}]\n\n"
             f"[Current incident registry snapshot for tracking queries:\n{inc_snippet}]"
         )
 
         # Start a chat session with history
-        chat_session = model.start_chat(history=gemini_history)
-        gemini_response = chat_session.send_message(enriched_message)
-        gemini_text = gemini_response.text.strip()
+        chat_session = client.aio.chats.create(
+            model=settings.GEMINI_MODEL,
+            config=_gemini_config,
+            history=gemini_history,
+        )
+        gemini_response = await chat_session.send_message(enriched_message)
+        gemini_text = (gemini_response.text or "").strip()
+        if not gemini_text:
+            raise ValueError("empty response")
 
         # Build final response: Gemini text + local structured metadata
         return {
@@ -280,7 +296,7 @@ async def hybrid_chat(
             "draft":         local_result.get("draft"),
             "data":          local_result.get("data"),
             "quick_replies": local_result.get("quick_replies", []),
-            "powered_by":    "gemini-1.5-flash",
+            "powered_by":    f"{settings.GEMINI_MODEL}+rag" if retrieved else settings.GEMINI_MODEL,
         }
 
     except Exception as e:
@@ -295,15 +311,15 @@ async def hybrid_chat(
 def gemini_status() -> Dict[str, Any]:
     api_key = settings.GEMINI_API_KEY or os.environ.get("GEMINI_API_KEY")
     if not _GENAI_AVAILABLE:
-        return {"available": False, "reason": "google-generativeai not installed"}
+        return {"available": False, "reason": "google-genai not installed"}
     if not api_key:
         return {"available": False, "reason": "GEMINI_API_KEY not set"}
-    model = _get_gemini_model()
-    if model is None:
-        return {"available": False, "reason": "Failed to initialize model (invalid key?)"}
+    client = _get_gemini_client()
+    if client is None:
+        return {"available": False, "reason": "Failed to initialize client (invalid key?)"}
     return {
         "available": True,
-        "model":     "gemini-1.5-flash",
-        "free_tier": "1,500 requests/day · 15 RPM",
+        "model":     settings.GEMINI_MODEL,
+        "free_tier": "Free tier when billing is disabled on the Google project (rate-limited, no charges)",
         "reason":    "Ready",
     }

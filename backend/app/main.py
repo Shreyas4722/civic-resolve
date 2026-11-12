@@ -8,11 +8,14 @@ from app.routers.users import router as users_router
 from app.routers.ai import router as ai_router
 # Import models so Base.metadata knows about them
 from app.models import User, Department
+from app.ai import rag
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Ensure database tables exist
     Base.metadata.create_all(bind=engine)
+    # Build the RAG vector index (in-memory, local embeddings) without blocking startup
+    rag.reindex_in_background()
     yield
 
 app = FastAPI(

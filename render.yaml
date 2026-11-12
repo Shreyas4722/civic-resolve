@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: civicresolve-api
+    runtime: python
+    # Free plan: no persistent disk, so the SQLite file resets on every redeploy/restart.
+    # Point DATABASE_URL at a free hosted Postgres to keep data.
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        value: sqlite:///./civicresolve.db
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+
+  - type: web
+    name: civicresolve-frontend
+    runtime: static
+    rootDir: CivicResolve
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_HOST
+        fromService:
+          type: web
+          name: civicresolve-api
+          property: host
+      - key: VITE_GOOGLE_MAPS_API_KEY
+        sync: false
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
