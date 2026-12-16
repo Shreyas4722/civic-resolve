@@ -98,7 +98,7 @@ function IncidentHeatmap({ points }) {
   return null;
 }
 
-function IncidentMapContents({ items, onPick, heat, onLoaded }) {
+function IncidentMapContents({ items, onPick, heat, onLoaded, single }) {
   const [selected, setSelected] = useState(null);
   const status = useApiLoadingStatus();
   const points = useMemo(
@@ -115,8 +115,8 @@ function IncidentMapContents({ items, onPick, heat, onLoaded }) {
 
   return (
     <Map
-      defaultCenter={BENGALURU}
-      defaultZoom={12}
+      defaultCenter={(single && points[0]?.position) || BENGALURU}
+      defaultZoom={single && points[0] ? 16 : 12}
       gestureHandling="greedy"
       disableDefaultUI
       zoomControl
@@ -172,7 +172,7 @@ function IncidentMapContents({ items, onPick, heat, onLoaded }) {
   );
 }
 
-export function GoogleIncidentMap({ items = [], onPick, heat = false, tall = false }) {
+export function GoogleIncidentMap({ items = [], onPick, heat = false, tall = false, single = false }) {
   const [loadError, setLoadError] = useState('');
   const [loaded, setLoaded] = useState(false);
 
@@ -205,7 +205,7 @@ export function GoogleIncidentMap({ items = [], onPick, heat = false, tall = fal
   }
 
   return (
-    <div className={`card google-map-shell${tall ? ' google-map-shell-tall' : ''}`}>
+    <div className={`card google-map-shell${tall ? ' google-map-shell-tall' : ''}${single ? ' map-single' : ''}`}>
       {loadError ? (
         <div className="google-map-message" role="alert">
           {loadError}
@@ -225,6 +225,7 @@ export function GoogleIncidentMap({ items = [], onPick, heat = false, tall = fal
               items={items}
               onPick={onPick}
               heat={heat}
+              single={single}
               onLoaded={() => setLoaded(true)}
             />
           </APIProvider>

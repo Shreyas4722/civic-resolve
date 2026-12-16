@@ -1,7 +1,7 @@
 import React from 'react';
 import StatCard from '../../components/common/StatCard.jsx';
 import BarChart from '../../components/common/BarChart.jsx';
-import CityMap from '../../components/map/CityMap.jsx';
+import IncidentMap from '../../components/map/IncidentMap.jsx';
 import { DEPTS, CATS } from '../../data/constants.js';
 import { formatDate } from '../../utils/formatters.js';
 
@@ -91,7 +91,7 @@ export const AuthorityAnalytics = ({ c }) => {
       </div>
 
       <b>Geographic distribution</b>
-      <CityMap items={i} heat={true} />
+      <IncidentMap items={i} heat={true} />
     </div>
   );
 };

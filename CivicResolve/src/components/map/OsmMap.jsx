@@ -74,11 +74,11 @@ function popupFor(incident, onPick) {
   return box;
 }
 
-export function OsmIncidentMap({ items = [], onPick, heat = false, tall = false }) {
+export function OsmIncidentMap({ items = [], onPick, heat = false, tall = false, single = false }) {
   const box = useRef(null);
   const mapRef = useLeafletMap(box);
   const layer = useRef(null);
-  const fitted = useRef(false);
+  const fitted = useRef({ map: null, key: '' });
   const pickRef = useRef(onPick);
   pickRef.current = onPick;
 
@@ -107,17 +107,24 @@ export function OsmIncidentMap({ items = [], onPick, heat = false, tall = false 
         .bindPopup(() => popupFor(incident, pickRef.current && ((i) => pickRef.current(i))))
         .addTo(group);
     });
-    if (!fitted.current && points.length) {
-      map.fitBounds(L.latLngBounds(points.map((p) => p.at)), { padding: [40, 40], maxZoom: 15 });
-      fitted.current = true;
+    // Frame the incidents once; a single-incident map follows its incident.
+    const key = single ? points.map((p) => p.at.join()).join('|') : 'all';
+    // (Compare the map too: React can rebuild it, and a new map starts unframed.)
+    if (points.length && (fitted.current.map !== map || fitted.current.key !== key)) {
+      if (points.length === 1) map.setView(points[0].at, single ? 16 : 14);
+      else map.fitBounds(L.latLngBounds(points.map((p) => p.at)), { padding: [40, 40], maxZoom: 15 });
+      fitted.current = { map, key };
     }
   }); // redraw after every render: items and heat are cheap to redraw
 
   return (
-    <div className={`card google-map-shell${tall ? ' google-map-shell-tall' : ''}`}>
+    <div className={`card google-map-shell${tall ? ' google-map-shell-tall' : ''}${single ? ' map-single' : ''}`}>
       <div ref={box} className="google-incident-map osm-map" role="region" aria-label="Incident map" />
-      {items.length === 0 && <div className="google-map-empty">No incidents match these filters.</div>}
-      {missing > 0 && (
+      {items.length === 0 && !single && <div className="google-map-empty">No incidents match these filters.</div>}
+      {single && items.length > 0 && points.length === 0 && (
+        <div className="google-map-empty">This incident has no map position.</div>
+      )}
+      {missing > 0 && !single && (
         <div className="google-map-coordinate-note">
           {missing} {missing === 1 ? 'incident has' : 'incidents have'} no valid coordinates and
           cannot be shown.

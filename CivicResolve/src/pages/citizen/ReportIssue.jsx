@@ -4,6 +4,20 @@ import Badge from '../../components/common/Badge.jsx';
 import LocationPicker from '../../components/map/LocationPicker.jsx';
 import { CATS, PRI } from '../../data/constants.js';
 import api from '../../services/api.js';
+import { MAP_PROVIDER } from '../../components/map/googleMaps.js';
+import { addressFor } from '../../components/map/osm.js';
+
+const LOOKS_LIKE_COORDS = /^\s*-?\d+(\.\d+)?\s*,\s*-?\d+(\.\d+)?\s*$/;
+
+// A place name for reports whose location is still just numbers (typed coordinates, or
+// an address lookup that had not finished); keeps the numbers if none is found.
+async function withPlaceName(f) {
+  const lat = Number(f.lat);
+  const lng = Number(f.lng);
+  if (MAP_PROVIDER !== 'osm' || !LOOKS_LIKE_COORDS.test(f.loc) || !Number.isFinite(lat) || !Number.isFinite(lng)) return f;
+  const name = await addressFor(lat, lng);
+  return name ? { ...f, loc: name } : f;
+}
 
 // Open incidents already reported close to the chosen spot, so the citizen can see a
 // repeat before submitting. Submitting still works: a repeat is merged automatically.
@@ -82,7 +96,7 @@ export const ReportIssue = ({ c }) => {
   const submit = async () => {
     setBusy(true);
     try {
-      const n = await api.createIncident(f);
+      const n = await api.createIncident(await withPlaceName(f));
       await c.refresh();
       setDone(n);
       c.tst(n.merged ? 'Linked to existing incident ' + n.id : 'Incident submitted');

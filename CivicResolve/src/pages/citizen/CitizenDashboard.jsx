@@ -3,7 +3,7 @@ import Icon from '../../components/icons/Icon.jsx';
 import StatCard from '../../components/common/StatCard.jsx';
 import IncidentRow from '../../components/incidents/IncidentRow.jsx';
 import Empty from '../../components/common/Empty.jsx';
-import CityMap from '../../components/map/CityMap.jsx';
+import IncidentMap from '../../components/map/IncidentMap.jsx';
 import MapLegend from '../../components/map/MapLegend.jsx';
 
 import { useAuth } from '../../context/AuthContext.jsx';
@@ -65,7 +65,7 @@ export const CitizenDashboard = ({ c }) => {
         </div>
         <div className="grid gap-2 content-start">
           <b>Incidents near you</b>
-          <CityMap
+          <IncidentMap
             items={c.inc}
             onPick={(i) => c.go('citizen/reports/' + i.id)}
           />

@@ -3,7 +3,7 @@ import Icon from '../../components/icons/Icon.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
 import Badge from '../../components/common/Badge.jsx';
 import Empty from '../../components/common/Empty.jsx';
-import CityMap from '../../components/map/CityMap.jsx';
+import IncidentMap from '../../components/map/IncidentMap.jsx';
 import IncidentDetail from '../../components/incidents/IncidentDetail.jsx';
 
 export const OfficerTasks = ({ c, id }) => {
@@ -54,7 +54,7 @@ export const OfficerTasks = ({ c, id }) => {
           </div>
         </div>
 
-        <CityMap items={[i]} single={true} />
+        <IncidentMap items={[i]} single={true} />
 
         <div className="grid grid-cols-2 gap-2">
           {i.status === 'Assigned' &&

@@ -3,7 +3,7 @@ import Icon from '../icons/Icon.jsx';
 import Badge from '../common/Badge.jsx';
 import Select from '../common/Select.jsx';
 import Timeline from '../common/Timeline.jsx';
-import CityMap from '../map/CityMap.jsx';
+import IncidentMap from '../map/IncidentMap.jsx';
 import { PRI, STAT, DEPTS, OFFS } from '../../data/constants.js';
 import { formatDate } from '../../utils/formatters.js';
 
@@ -170,7 +170,7 @@ export const IncidentDetail = ({ i, c, manage, back }) => {
 
         {/* Right Column: Map, Evidence, Timeline */}
         <div className="lg:col-span-2 grid gap-4 content-start">
-          <CityMap items={[i]} single={true} />
+          <IncidentMap items={[i]} single={true} />
           <div className="card">
             <div className="lbl">Citizen evidence</div>
             <div

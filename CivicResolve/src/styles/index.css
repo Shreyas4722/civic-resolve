@@ -66,6 +66,11 @@ body {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
 }
 
+.google-map-shell.map-single {
+  height: 260px;
+  min-height: 260px;
+}
+
 .location-picker-map {
   height: 320px;
   min-height: 320px;

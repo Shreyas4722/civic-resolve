@@ -254,7 +254,8 @@ function OsmPicker({ value, onChange, notify }) {
       marker.current = null;
       return;
     }
-    if (!marker.current) {
+    if (!marker.current || !map.hasLayer(marker.current)) {
+      marker.current?.remove();
       marker.current = L.marker(point, { draggable: true, icon: PIN_ICON, title: 'Drag to the exact spot' }).addTo(map);
       marker.current.on('dragend', (e) => {
         const ll = e.target.getLatLng();
