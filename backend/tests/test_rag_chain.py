@@ -23,7 +23,7 @@ def test_chat_grounds_the_model_in_retrieved_data(client, citizen, monkeypatch):
     monkeypatch.setattr(llm, "get_chat_model", lambda: RunnableLambda(fake_model))
     monkeypatch.setattr(llm, "model_info", lambda: {"provider": "test", "model": "fake-model"})
 
-    res = client.post("/api/v1/ai/chat", json={
+    res = client.post("/api/v1/ai/chat", headers=citizen, json={
         "message": "Why has the whole lane in Malleshwaram had no water supply since Monday?",
         "history": [{"sender": "user", "text": "hello"}, {"sender": "assistant", "text": "Hi, how can I help?"}],
     })
@@ -42,8 +42,8 @@ def test_chat_grounds_the_model_in_retrieved_data(client, citizen, monkeypatch):
     assert "Malleshwaram" in prompt and "INC-" in prompt               # the stored complaint
 
 
-def test_chat_falls_back_to_local_engine_without_a_key(client):
-    res = client.post("/api/v1/ai/chat", json={"message": "What is the SLA for a pothole?"})
+def test_chat_falls_back_to_local_engine_without_a_key(client, citizen):
+    res = client.post("/api/v1/ai/chat", headers=citizen, json={"message": "What is the SLA for a pothole?"})
     assert res.status_code == 200
     assert res.json()["reply"]
     status = client.get("/api/v1/ai/status").json()

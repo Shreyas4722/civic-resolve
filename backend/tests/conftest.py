@@ -16,6 +16,7 @@ os.environ["CHROMA_DIR"] = f"{_tmp}/chroma"
 os.environ["GEMINI_API_KEY"] = ""
 os.environ["OPENAI_API_KEY"] = ""
 os.environ["FCC_BASE_URL"] = ""
+os.environ["SECRET_KEY"] = "test-only-secret-key-0123456789abcdefghijklmnop"
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest  # noqa: E402
@@ -93,3 +94,8 @@ def citizen(client):
 @pytest.fixture(scope="session")
 def authority(client):
     return _login(client, "authority@civicresolve.in", "Authority@123")
+
+
+@pytest.fixture(scope="session")
+def officer(client):
+    return _login(client, "officer@civicresolve.in", "Officer@123")

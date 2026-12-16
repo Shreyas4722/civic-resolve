@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Icon from '../../components/icons/Icon.jsx';
 import api from '../../services/api.js';
 import { GeminiSetupModal, GeminiStatusBadge } from '../../components/ai/GeminiSetup.jsx';
+import { useAuth } from '../../context/AuthContext.jsx';
 
 /* ─── Markdown-lite renderer ────────────────────────────────────────────── */
 function renderMarkdown(text) {
@@ -199,6 +200,9 @@ export const AIAssistant = ({ c }) => {
     data: null,
   };
 
+  // Only authorities may set the model's API key on the server, so only they see the setup form.
+  const { user } = useAuth();
+  const canSetKey = user?.role === 'AUTHORITY';
   const [msgs, setMsgs] = useState([WELCOME]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
@@ -225,7 +229,7 @@ export const AIAssistant = ({ c }) => {
       .then((s) => {
         setGeminiStatus(s.gemini_bridge);
         // Auto-prompt setup if Gemini is not connected yet (first visit)
-        if (!s.gemini_bridge?.available) {
+        if (canSetKey && !s.gemini_bridge?.available) {
           const dismissed = sessionStorage.getItem('gemini_setup_dismissed');
           if (!dismissed) setShowGeminiSetup(true);
         }
@@ -417,7 +421,7 @@ export const AIAssistant = ({ c }) => {
         <div className="ai-header-actions">
           <GeminiStatusBadge
             status={geminiStatus}
-            onClick={() => setShowGeminiSetup(true)}
+            onClick={canSetKey ? () => setShowGeminiSetup(true) : undefined}
           />
           {activeDraft && (
             <div className="ai-draft-pill">

@@ -183,15 +183,16 @@ export function GeminiStatusBadge({ status, onClick }) {
   const isConnected = status.available;
   // The Gemini key form only applies to Gemini; other providers are set on the server.
   const isGemini = !isConnected || status.provider === 'gemini';
+  // Without onClick the viewer cannot set a key (only authorities can), so don't invite them to.
   const label = !isConnected
-    ? 'Connect Gemini AI ✨'
+    ? onClick ? 'Connect Gemini AI ✨' : 'Built-in assistant'
     : { gemini: 'Gemini · Flash', fcc: 'Nemotron Ultra · NVIDIA', openai: 'OpenAI GPT' }[status.provider] ||
       status.model;
   return (
     <button
       className={`gem-badge ${isConnected ? 'gem-badge--on' : 'gem-badge--off'}`}
       onClick={isGemini ? onClick : undefined}
-      title={isConnected ? `Assistant model: ${status.model}` : `Click to connect Gemini AI`}
+      title={isConnected ? `Assistant model: ${status.model}` : onClick ? `Click to connect Gemini AI` : 'No AI model is connected on the server'}
     >
       <span className={`gem-badge-dot ${isConnected ? 'gem-badge-dot--on' : 'gem-badge-dot--off'}`} />
       {label}

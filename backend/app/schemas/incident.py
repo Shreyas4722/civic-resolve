@@ -15,7 +15,8 @@ class IncidentCreate(BaseModel):
 class IncidentUpdate(BaseModel):
     status: Optional[str] = None
     department: Optional[str] = None
-    officer: Optional[str] = None
+    officer: Optional[str] = None       # field officer's name; linked to their account when it matches one
+    officer_id: Optional[int] = None    # or the field officer's user id
     severity: Optional[str] = None
     message: Optional[str] = Field(default=None, max_length=300)  # line added to the incident history
 
@@ -30,6 +31,7 @@ class IncidentOut(BaseModel):
     severity: str
     status: str
     officer: str
+    officer_id: Optional[int] = None
     location: str
     latitude: Optional[float] = None
     longitude: Optional[float] = None

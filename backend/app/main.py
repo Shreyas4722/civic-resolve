@@ -1,8 +1,8 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.config import settings
-from app.database import engine, Base
+from app.config import settings, secret_key_problem, MIN_SECRET_KEY_LENGTH
+from app.database import engine, Base, add_missing_columns
 from app.routers.auth import router as auth_router
 from app.routers.users import router as users_router
 from app.routers.ai import router as ai_router
@@ -17,10 +17,25 @@ def _sync_complaint_index():
     with SessionLocal() as db:
         incident_service.sync_vector_index(db)
 
+def _check_secret_key():
+    """Refuse to start with a missing or guessable SECRET_KEY: anyone who knows it can forge
+    a login token for any account, including an authority account."""
+    problem = secret_key_problem(settings.SECRET_KEY)
+    if problem:
+        raise RuntimeError(
+            f"{problem} Set SECRET_KEY in backend/.env or the environment to a random value of at "
+            f"least {MIN_SECRET_KEY_LENGTH} characters, for example the output of: "
+            'python3 -c "import secrets; print(secrets.token_urlsafe(48))"'
+        )
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Ensure database tables exist
+    _check_secret_key()
+    # Ensure database tables exist, and add columns introduced after a database was created
     Base.metadata.create_all(bind=engine)
+    add_missing_columns()
+    with SessionLocal() as db:
+        incident_service.link_officers_by_name(db)
     # Demo incidents, so a fresh database is not empty
     if settings.SEED_DEMO_INCIDENTS:
         with SessionLocal() as db:

@@ -9,7 +9,10 @@ import IncidentDetail from '../../components/incidents/IncidentDetail.jsx';
 export const OfficerTasks = ({ c, id }) => {
   const { user } = useAuth();
   const me = user ? user.full_name : 'Field Officer';
-  const l = c.inc.filter((i) => i.officer === me);
+  // Incidents from the server are linked to the officer's account; offline demo data only has names.
+  const l = c.inc.filter((i) =>
+    i.officerId != null ? i.officerId === user?.id : i.officer === me
+  );
   const i = id && c.inc.find((x) => x.id === id);
 
   if (id) {

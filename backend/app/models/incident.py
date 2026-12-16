@@ -21,7 +21,8 @@ class Incident(Base):
     department = Column(String(100), index=True, nullable=False)
     severity = Column(String(20), nullable=False, default="Medium")
     status = Column(String(30), index=True, nullable=False, default="Pending")
-    officer = Column(String(150), nullable=False, default="")
+    officer = Column(String(150), nullable=False, default="")  # display name
+    officer_id = Column(Integer, ForeignKey("users.id"), nullable=True, index=True)  # assigned field officer account
     location = Column(String(255), nullable=False, default="")
     latitude = Column(Float, nullable=True)
     longitude = Column(Float, nullable=True)

@@ -71,8 +71,8 @@ def test_auto_picks_fcc_when_its_url_is_set(monkeypatch):
     assert llm.choose_provider() is None
 
 
-def test_chat_is_answered_by_nemotron_through_fcc(client, fcc_server):
-    res = client.post("/api/v1/ai/chat", json={
+def test_chat_is_answered_by_nemotron_through_fcc(client, citizen, fcc_server):
+    res = client.post("/api/v1/ai/chat", headers=citizen, json={
         "message": "Why has the whole lane in Malleshwaram had no water supply since Monday?",
         "history": [],
     })
@@ -92,7 +92,7 @@ def test_chat_is_answered_by_nemotron_through_fcc(client, fcc_server):
     assert "Malleshwaram" in sent["body"]["messages"][-1]["content"]
 
 
-def test_status_reports_the_fcc_model(client, fcc_server):
+def test_status_reports_the_fcc_model(client, citizen, fcc_server):
     status = client.get("/api/v1/ai/status").json()
     bridge = status["gemini_bridge"]
     assert bridge["available"] is True
@@ -100,12 +100,12 @@ def test_status_reports_the_fcc_model(client, fcc_server):
     assert bridge["model"] == settings.FCC_MODEL
 
 
-def test_falls_back_to_local_engine_when_fcc_is_down(client, monkeypatch):
+def test_falls_back_to_local_engine_when_fcc_is_down(client, citizen, monkeypatch):
     monkeypatch.setattr(settings, "FCC_BASE_URL", "http://127.0.0.1:9")  # nothing listens here
     monkeypatch.setattr(settings, "FCC_TIMEOUT_SECONDS", 3.0)
     llm.reset_chat_model()
     try:
-        res = client.post("/api/v1/ai/chat", json={
+        res = client.post("/api/v1/ai/chat", headers=citizen, json={
             "message": "Why has the whole lane in Malleshwaram had no water supply since Monday?",
         })
         assert res.status_code == 200

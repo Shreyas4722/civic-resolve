@@ -77,6 +77,7 @@ const toUiIncident = (i) => ({
   pri: i.severity,
   status: i.status,
   officer: i.officer || '',
+  officerId: i.officer_id ?? null,
   dept: i.department,
   date: (i.created_at || '').slice(0, 10),
   mine: i.mine ? 1 : 0,

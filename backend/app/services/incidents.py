@@ -14,13 +14,14 @@ import zlib
 from datetime import datetime, timezone
 from typing import Any, Dict, List, Optional, Tuple
 
+from sqlalchemy import func
 from sqlalchemy.orm import Session
 from sqlalchemy.orm.attributes import flag_modified
 
 from app.ai import complaint_index
 from app.ai.pipeline import priority_score, place_criticality, run_pipeline
 from app.models.incident import Incident, IncidentReport
-from app.models.user import User
+from app.models.user import User, UserRole
 
 logger = logging.getLogger(__name__)
 
@@ -72,6 +73,7 @@ def to_dict(incident: Incident, current_user: Optional[User] = None) -> Dict[str
         "severity": incident.severity,
         "status": incident.status,
         "officer": incident.officer or "",
+        "officer_id": incident.officer_id,
         "location": incident.location or "",
         "latitude": incident.latitude,
         "longitude": incident.longitude,
@@ -211,11 +213,36 @@ def _index_report(incident: Incident, entry: IncidentReport) -> bool:
 
 # ── Updating ──────────────────────────────────────────────────────────────────
 
+def find_field_officer(db: Session, name: Optional[str] = None, user_id: Optional[int] = None) -> Optional[User]:
+    """The active field officer with this id, or with exactly this name (only when the name is unique)."""
+    query = db.query(User).filter(User.role == UserRole.FIELD_OFFICER.value, User.is_active == True)  # noqa: E712
+    if user_id is not None:
+        return query.filter(User.id == user_id).first()
+    if not name or not name.strip():
+        return None
+    matches = query.filter(func.lower(User.full_name) == name.strip().lower()).limit(2).all()
+    return matches[0] if len(matches) == 1 else None
+
+
 def update_incident(db: Session, incident: Incident, changes: Dict[str, Any], message: Optional[str]) -> Incident:
+    """Apply changes the router has already authorised.
+
+    Assigning an officer by name links the incident to that officer's account when the name
+    matches exactly one active field officer; an unmatched name (or an empty one) leaves the
+    incident with no linked account, so no field officer can update it.
+    """
     status_changed = "status" in changes and changes["status"] != incident.status
-    for field in ("status", "department", "officer", "severity"):
+    for field in ("status", "department", "severity"):
         if field in changes and changes[field] is not None:
             setattr(incident, field, changes[field])
+    if changes.get("officer_id") is not None:
+        officer = find_field_officer(db, user_id=changes["officer_id"])
+        incident.officer_id = officer.id if officer else None
+        incident.officer = officer.full_name if officer else (changes.get("officer") or "")
+    elif changes.get("officer") is not None:
+        incident.officer = changes["officer"]
+        officer = find_field_officer(db, name=changes["officer"])
+        incident.officer_id = officer.id if officer else None
     if message:
         _add_history(incident, message)
     db.commit()
@@ -226,6 +253,19 @@ def update_incident(db: Session, incident: Incident, changes: Dict[str, Any], me
 
 
 # ── Startup tasks ─────────────────────────────────────────────────────────────
+
+def link_officers_by_name(db: Session) -> int:
+    """Link incidents assigned before officer_id existed to the officer's account, by name."""
+    linked = 0
+    for incident in db.query(Incident).filter(Incident.officer_id.is_(None), Incident.officer != "").all():
+        officer = find_field_officer(db, name=incident.officer)
+        if officer:
+            incident.officer_id = officer.id
+            linked += 1
+    if linked:
+        db.commit()
+    return linked
+
 
 def seed_demo_incidents(db: Session) -> int:
     """Insert the demo incidents once, into an empty table."""

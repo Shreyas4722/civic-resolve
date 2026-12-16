@@ -128,16 +128,26 @@ export function App() {
     window.scrollTo(0, 0);
   };
 
+  // A refused change (for example an officer updating someone else's incident) shows the
+  // server's reason instead of failing silently.
   const upd = async (i, p, m) => {
-    await api.updateIncident(i, p, m);
-    await refresh();
-    tst(m || 'Updated');
+    try {
+      await api.updateIncident(i, p, m);
+      await refresh();
+      tst(m || 'Updated');
+    } catch (e) {
+      tst(e.message || 'Could not update ' + i);
+    }
   };
 
   const act = async (fn, i, v) => {
-    await api[fn](i, v);
-    await refresh();
-    tst('Updated ' + i);
+    try {
+      await api[fn](i, v);
+      await refresh();
+      tst('Updated ' + i);
+    } catch (e) {
+      tst(e.message || 'Could not update ' + i);
+    }
   };
 
   const c = {

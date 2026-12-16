@@ -99,6 +99,12 @@ Citizen registration works without preloaded users. To enable the preconfigured 
 
 Incidents are stored in the backend database and shared between users. Eight demo incidents are inserted into an empty database on startup; set `SEED_DEMO_INCIDENTS=false` to turn that off. Notifications are still in-memory frontend data.
 
+### Access rules
+
+- **SECRET_KEY is required.** The API refuses to start when it is missing, shorter than 32 characters, or the old example value from this repository, because anyone who knows it can sign a login token for any account. Generate one with `python3 -c "import secrets; print(secrets.token_urlsafe(48))"` and put it in `backend/.env`. Render generates it automatically.
+- **AI endpoints.** `POST /api/v1/ai/chat` needs a login, since each message can use a paid or rate-limited model. `POST /api/v1/ai/key` and `POST /api/v1/ai/dataset/upload` are for authority accounts only: they change the model key and what the assistant tells citizens.
+- **Incident updates.** Authorities can change any field. A field officer can change only the status, and only on incidents assigned to their account. Assigning an officer by name links the incident to that officer's account when the name matches exactly one active field officer; send `officer_id` to choose the account directly.
+
 ### Local development
 
 From the repository root:

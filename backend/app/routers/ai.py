@@ -4,13 +4,15 @@ import io
 import os
 import logging
 
-from fastapi import APIRouter, HTTPException, UploadFile, File, status
+from fastapi import APIRouter, Depends, HTTPException, UploadFile, File, status
 from pydantic import BaseModel
 
 from app.ai.engine import ai_engine
 from app.ai.gemini_bridge import hybrid_chat, gemini_status, reset_gemini_client
 from app.ai import rag
 from app.config import settings
+from app.core.deps import get_current_user
+from app.core.rbac import require_authority
 from app.schemas.ai import (
     ChatRequest,
     ChatResponse,
@@ -40,6 +42,8 @@ class SetApiKeyResponse(BaseModel):
     "/chat",
     response_model=ChatResponse,
     summary="Conversational civic assistant — powered by Gemini Flash + RAG + local NLP fallback",
+    # Signed-in users only: each message can call a paid or rate-limited model.
+    dependencies=[Depends(get_current_user)],
 )
 async def chat_endpoint(req: ChatRequest):
     """
@@ -141,7 +145,8 @@ def full_status_endpoint():
 @router.post(
     "/key",
     response_model=SetApiKeyResponse,
-    summary="Set or update the Gemini API key at runtime (also persists to .env)",
+    summary="Set or update the Gemini API key at runtime (also persists to .env). Authority only",
+    dependencies=[Depends(require_authority)],
 )
 def set_api_key_endpoint(req: SetApiKeyRequest):
     """
@@ -232,7 +237,9 @@ def _refresh_knowledge():
 
 @router.post(
     "/dataset/upload",
-    summary="Hot-ingest a custom JSON or CSV dataset into the local AI knowledge base",
+    summary="Hot-ingest a custom JSON or CSV dataset into the local AI knowledge base. Authority only",
+    # Uploaded text becomes what the assistant tells citizens, so only authorities may add it.
+    dependencies=[Depends(require_authority)],
 )
 async def upload_dataset_endpoint(file: UploadFile = File(...)):
     content  = await file.read()

@@ -3,7 +3,9 @@ from typing import List, Optional
 import os
 
 class Settings(BaseSettings):
-    SECRET_KEY: str = "change-this-in-development-civicresolve-secret-key-2026"
+    # Signs every login token. Must be set to a long random value; the server refuses to start
+    # without one (see secret_key_problem below).
+    SECRET_KEY: str = ""
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 60
     DATABASE_URL: str = "sqlite:///./civicresolve.db"
@@ -62,5 +64,21 @@ class Settings(BaseSettings):
         env_file_encoding="utf-8",
         extra="ignore"
     )
+
+# Values that have been published in this repository, so anyone could sign tokens with them.
+_PUBLIC_SECRET_KEYS = {"change-this-in-development-civicresolve-secret-key-2026"}
+MIN_SECRET_KEY_LENGTH = 32
+
+
+def secret_key_problem(key: Optional[str]) -> Optional[str]:
+    """Why this SECRET_KEY is unsafe, or None when it is fine."""
+    if not key:
+        return "SECRET_KEY is not set."
+    if key in _PUBLIC_SECRET_KEYS:
+        return "SECRET_KEY is the example value published in this repository."
+    if len(key) < MIN_SECRET_KEY_LENGTH:
+        return f"SECRET_KEY is shorter than {MIN_SECRET_KEY_LENGTH} characters."
+    return None
+
 
 settings = Settings()
