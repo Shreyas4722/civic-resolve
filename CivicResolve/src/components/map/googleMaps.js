@@ -18,3 +18,8 @@ export const DARK_MAP_STYLES = [
 
 // Greater Bengaluru, used to bias address search towards the city.
 export const BENGALURU_BOUNDS = { north: 13.2, south: 12.73, east: 77.88, west: 77.34 };
+
+// Which map the app uses. Without a Google key it is always the free OpenStreetMap one.
+// VITE_MAP_PROVIDER=osm keeps OpenStreetMap even when a Google key is set.
+const forced = import.meta.env.VITE_MAP_PROVIDER?.trim().toLowerCase();
+export const MAP_PROVIDER = GOOGLE_MAPS_API_KEY && forced !== 'osm' ? 'google' : 'osm';

@@ -151,22 +151,22 @@ Or run only the database from the compose file: `docker compose up -d db`, with 
 
 Then start the backend and load the demo logins with `PYTHONPATH=backend backend/.venv/bin/python -m app.seed`. A hosted database must offer the PostGIS extension (Render Postgres, Neon and Supabase do); the server runs `CREATE EXTENSION IF NOT EXISTS postgis` at startup.
 
-### Google Maps
+### Maps: free OpenStreetMap, or Google Maps
 
-The incident map and the report form's location step use Google Maps. In the report form a citizen can:
+The incident map and the report form's location step work out of the box with **OpenStreetMap**: no key, no account and no billing. In the report form a citizen can:
 
-- press **Use my location** (browser GPS), which fills in the street address (Geocoding API);
-- search for an address or landmark (Places API (New), biased to Bengaluru);
+- press **Use my location** (browser GPS), which fills in the street address;
+- search for a street, landmark or area (biased to Bengaluru);
 - tap the map or drag the pin to the exact spot.
 
-It then lists open incidents already reported within 300 m.
+It then lists open incidents already reported within 300 m. The demo incidents carry the approximate centre of their locality so they appear on the map.
 
-Set up a key in the [Google Cloud console](https://console.cloud.google.com/google/maps-apis):
+| Job | OpenStreetMap (default) | Google Maps (optional) |
+| --- | --- | --- |
+| Map | [Leaflet](https://leafletjs.com) with OpenStreetMap tiles | Maps JavaScript API |
+| Search | [Photon](https://photon.komoot.io) | Places API (New) |
+| Street address for a point | [Nominatim](https://nominatim.org) | Geocoding API |
 
-1. Enable **Maps JavaScript API**, **Places API (New)** and **Geocoding API** on the project, and turn on billing (Google requires it; there is a monthly free allowance).
-2. Create an API key. Under **Application restrictions** choose **Websites** and add `http://localhost:5173/*` and your deployed site's address. Under **API restrictions** allow only the three APIs above.
-3. Put it in the repository-root `.env` as `VITE_GOOGLE_MAPS_API_KEY=...` and restart `npm run dev`. The root `.env` is ignored by Git. For Render, enter it as the `VITE_GOOGLE_MAPS_API_KEY` environment variable for `civicresolve-frontend`; Vite needs it at build time.
+The OpenStreetMap services are free, shared servers meant for light use: fine for development and demos. The app waits for a pause in typing before searching and spaces address lookups a second apart, as their [usage policies](https://operations.osmfoundation.org/policies/) ask. A public launch with many users needs a paid map provider or your own servers. The map shows the "© OpenStreetMap contributors" credit, which the data licence requires.
 
-Vite embeds `VITE_` variables in the frontend bundle, so this key is visible to anyone using the site. The website and API restrictions are what keep others from using it.
-
-Without a key, or if Google rejects it, the form still works: **Use my location** and the latitude and longitude fields fill in the point. The demo incidents carry the approximate centre of their locality so they appear on the map.
+**Google Maps (optional).** Google finds shops and landmarks by name better, but needs a Google Cloud project with billing turned on. To use it, enable Maps JavaScript API, Places API (New) and Geocoding API, create a key restricted to your site's addresses (`http://localhost:5173/*` for development) and to those three APIs, and put it in the repository-root `.env` as `VITE_GOOGLE_MAPS_API_KEY=...`. The app then uses Google automatically; if Google rejects the key it falls back to OpenStreetMap. `VITE_MAP_PROVIDER=osm` keeps OpenStreetMap even when a key is set. The key is embedded in the page, so its website and API restrictions are what keep others from using it.

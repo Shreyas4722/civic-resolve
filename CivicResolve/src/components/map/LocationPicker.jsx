@@ -1,14 +1,19 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { APIProvider, Map, Marker, useMap, useMapsLibrary } from '@vis.gl/react-google-maps';
+import L from 'leaflet';
 import Icon from '../icons/Icon.jsx';
 import {
   BENGALURU,
   BENGALURU_BOUNDS,
   DARK_MAP_STYLES,
   GOOGLE_MAPS_API_KEY,
+  MAP_PROVIDER,
 } from './googleMaps.js';
+import { PIN_ICON, useLeafletMap } from './OsmMap.jsx';
+import { addressFor, searchPlaces } from './osm.js';
 
-// Where a report happened: GPS, address search (Places API New) or a pin on the map.
+// Where a report happened: GPS, address search or a pin on the map. Uses Google Maps when
+// a key is configured, otherwise free OpenStreetMap services.
 // Calls onChange({ loc, lat, lng }) with lat/lng as strings, like the report form keeps them.
 
 const fixed = (n) => Number(n).toFixed(6);
@@ -205,39 +210,145 @@ function GooglePicker({ value, onChange, notify }) {
   );
 }
 
-// Without a Google key: GPS and typed coordinates still work.
-function BasicPicker({ value, onChange, notify }) {
+// Free OpenStreetMap version: Photon search, Nominatim addresses, Leaflet map. No key needed.
+function OsmPicker({ value, onChange, notify }) {
+  const [query, setQuery] = useState('');
+  const [results, setResults] = useState([]);
+  const [searching, setSearching] = useState(false);
   const [locating, setLocating] = useState(false);
+  const box = useRef(null);
+  const point = asPoint(value.lat, value.lng);
+  const mapRef = useLeafletMap(box, { center: point || BENGALURU, zoom: point ? 17 : 12 });
+  const marker = useRef(null);
+  const latest = useRef(0);
+
+  const choose = useCallback(
+    async (p, label) => {
+      const at = { lat: fixed(p.lat), lng: fixed(p.lng) };
+      onChange({ loc: label || coordsLabel(p), ...at });
+      if (label) return;
+      const ticket = ++latest.current; // ignore answers for points the user has moved away from
+      const address = await addressFor(Number(at.lat), Number(at.lng));
+      if (address && ticket === latest.current) onChange({ loc: address, ...at });
+    },
+    [onChange]
+  );
+  const chooseRef = useRef(choose);
+  chooseRef.current = choose;
+
+  // Tap the map to place the pin.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return undefined;
+    const onClick = (e) => chooseRef.current({ lat: e.latlng.lat, lng: e.latlng.lng });
+    map.on('click', onClick);
+    return () => map.off('click', onClick);
+  }, [mapRef]);
+
+  // Keep the draggable pin on the chosen point.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map) return;
+    if (!point) {
+      marker.current?.remove();
+      marker.current = null;
+      return;
+    }
+    if (!marker.current) {
+      marker.current = L.marker(point, { draggable: true, icon: PIN_ICON, title: 'Drag to the exact spot' }).addTo(map);
+      marker.current.on('dragend', (e) => {
+        const ll = e.target.getLatLng();
+        chooseRef.current({ lat: ll.lat, lng: ll.lng });
+      });
+    } else {
+      marker.current.setLatLng(point);
+    }
+    if (!map.getBounds().pad(-0.2).contains(point)) map.setView(point, Math.max(map.getZoom(), 16));
+  }, [mapRef, point?.lat, point?.lng]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Search after a pause in typing.
+  useEffect(() => {
+    if (query.trim().length < 3) {
+      setResults([]);
+      return undefined;
+    }
+    const ctrl = new AbortController();
+    const t = setTimeout(async () => {
+      setSearching(true);
+      try {
+        setResults(await searchPlaces(query.trim(), { signal: ctrl.signal }));
+      } catch (e) {
+        if (e.name !== 'AbortError') {
+          setResults([]);
+          notify('Address search is not responding. Tap the map or use your location instead.');
+        }
+      } finally {
+        if (!ctrl.signal.aborted) setSearching(false);
+      }
+    }, 450);
+    return () => {
+      clearTimeout(t);
+      ctrl.abort();
+    };
+  }, [query, notify]);
+
   const useGps = async () => {
     setLocating(true);
     try {
       const p = await currentPosition();
-      onChange({ loc: value.loc || coordsLabel(p), lat: fixed(p.lat), lng: fixed(p.lng) });
-      notify('Location found');
+      mapRef.current?.setView(p, 17);
+      await choose(p);
+      notify(p.accuracy > 100 ? `Location found (accurate to about ${Math.round(p.accuracy)} m). Drag the pin if needed.` : 'Location found');
     } catch (e) {
       notify(e.message);
     } finally {
       setLocating(false);
     }
   };
+
   return (
     <>
       <div className="flex gap-2">
-        <input
-          className="inp flex-1"
-          placeholder="Street, landmark or area"
-          value={value.loc}
-          onChange={(e) => onChange({ ...value, loc: e.target.value })}
-          aria-label="Location"
-        />
+        <div className="relative flex-1">
+          <input
+            className="inp"
+            placeholder="Search for a street, landmark or area"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            aria-label="Search for a location"
+            autoComplete="off"
+          />
+        </div>
         <button type="button" className="btn2" onClick={useGps} disabled={locating}>
           <Icon n="pin" />
           {locating ? 'Locating…' : 'Use my location'}
         </button>
       </div>
+      {(results.length > 0 || searching) && (
+        <div className="grid">
+          {searching && results.length === 0 && <div className="mut">Searching…</div>}
+          {results.map((r) => (
+            <button
+              key={r.id}
+              type="button"
+              className="nav"
+              onClick={() => {
+                setResults([]);
+                setQuery('');
+                mapRef.current?.setView([r.lat, r.lng], 17);
+                choose(r, r.label);
+              }}
+            >
+              {r.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="card google-map-shell location-picker-map">
+        <div ref={box} className="google-incident-map osm-map" role="region" aria-label="Choose the location on the map" />
+      </div>
       <div className="mut" style={{ fontSize: 12 }}>
-        Map search is off because no Google Maps key is set. Use your location or type the
-        coordinates below.
+        Tap the map or drag the pin to the exact spot.
       </div>
     </>
   );
@@ -247,7 +358,7 @@ export default function LocationPicker({ value, onChange, notify = () => {} }) {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    if (!GOOGLE_MAPS_API_KEY) return undefined;
+    if (MAP_PROVIDER !== 'google') return undefined;
     const previous = window.gm_authFailure;
     const handler = () => setFailed(true);
     window.gm_authFailure = handler;
@@ -256,16 +367,17 @@ export default function LocationPicker({ value, onChange, notify = () => {} }) {
     };
   }, []);
 
-  if (!GOOGLE_MAPS_API_KEY || failed) {
+  if (MAP_PROVIDER !== 'google' || failed) {
     return (
       <>
         {failed && (
           <div className="err">
-            Google Maps rejected the API key. Check its website restrictions and that Maps
-            JavaScript API, Places API (New) and Geocoding API are enabled.
+            Google Maps rejected the API key, so the free OpenStreetMap map is shown instead.
+            Check the key's website restrictions and that Maps JavaScript API, Places API (New)
+            and Geocoding API are enabled.
           </div>
         )}
-        <BasicPicker value={value} onChange={onChange} notify={notify} />
+        <OsmPicker value={value} onChange={onChange} notify={notify} />
       </>
     );
   }

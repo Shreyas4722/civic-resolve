@@ -43,6 +43,29 @@ body {
   background: #101827;
 }
 
+.osm-map {
+  height: 100%;
+  min-height: inherit;
+  z-index: 0; /* keep Leaflet's panes under the app's menus and toasts */
+}
+
+.osm-map .leaflet-popup-content {
+  color: #111827;
+  margin: 10px 12px;
+}
+
+/* The draggable report pin: a teal teardrop. */
+.osm-pin span {
+  display: block;
+  width: 26px;
+  height: 26px;
+  border-radius: 50% 50% 50% 0;
+  background: #0f766e;
+  border: 3px solid #ffffff;
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
 .location-picker-map {
   height: 320px;
   min-height: 320px;
