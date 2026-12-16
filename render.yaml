@@ -17,6 +17,13 @@ services:
         sync: false
       - key: GEMINI_MODEL
         value: gemini-2.5-flash
+      # Nemotron Ultra through an FCC server reachable from Render (see README)
+      - key: FCC_BASE_URL
+        sync: false
+      - key: FCC_API_KEY
+        sync: false
+      - key: FCC_MODEL
+        value: nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b
 
   - type: web
     name: civicresolve-frontend

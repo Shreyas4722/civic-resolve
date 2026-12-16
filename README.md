@@ -11,13 +11,33 @@ The backend has four AI parts, all under `backend/app/ai/`.
 | Vector database | `vector_store.py` | One Chroma database with two collections. `civic_kb` holds the knowledge base. `complaints` holds every citizen report. Stored on disk in `CHROMA_DIR`. |
 | RAG chain | `rag_chain.py` | LangChain chain for the assistant: retrieve knowledge and similar complaints, build the prompt, call the model. |
 | Incident pipeline | `pipeline.py` | LangChain chain run on every new report: classify, check duplicates, prioritize, route. |
-| Chat model | `llm.py` | Gemini when `GEMINI_API_KEY` is set, GPT when `OPENAI_API_KEY` is set. With no key the assistant uses the local engine. |
+| Chat model | `llm.py` | NVIDIA Nemotron Ultra through an FCC proxy when `FCC_BASE_URL` is set, GPT when `OPENAI_API_KEY` is set, Gemini when `GEMINI_API_KEY` is set. With none set the assistant uses the local engine. |
 
 **What happens to a report.** `POST /api/v1/incidents` runs the pipeline. The duplicate step searches the `complaints` collection for open incidents of the same category and scores each match from text similarity, distance and time. A report that scores above `DUP_THRESHOLD` is merged into the existing incident, which raises its report count and priority. Otherwise a new incident is opened. The report is saved in SQL and embedded into the vector database either way, and the original report is kept after a merge.
 
 **Embeddings** use Chroma's bundled all-MiniLM-L6-v2 model on the CPU. No key is needed and no text leaves the server.
 
 The weights and thresholds for duplicate detection and priority are settings in `backend/app/config.py` and can be overridden with environment variables.
+
+### Nemotron Ultra through FCC
+
+The assistant can run on NVIDIA's Nemotron Ultra (`nvidia/nemotron-3-ultra-550b-a55b`) through [Free Claude Code](https://github.com/Alishahryar1/free-claude-code) (FCC). FCC is a separate server that forwards requests to NVIDIA NIM. The backend calls FCC's OpenAI-compatible `/v1/chat/completions` endpoint.
+
+1. Install FCC and start it with `fcc-server`. It listens on port 8082.
+2. In FCC's Admin UI, open **Providers → NVIDIA NIM**, add an API key from [build.nvidia.com](https://build.nvidia.com/settings/api-keys), and keep `MODEL` set to `nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b`.
+3. Turn on **Proxy Authentication** in FCC's Admin UI. FCC listens on every network interface by default, so without it anyone who can reach port 8082 can use your NVIDIA key. Copy the proxy token.
+4. Set these for the backend:
+
+   ```sh
+   FCC_BASE_URL=http://127.0.0.1:8082   # http://host.docker.internal:8082 from Docker
+   FCC_API_KEY=<FCC proxy token>
+   ```
+
+5. Restart the backend. `GET /api/v1/ai/status` reports `"provider": "fcc"`, and the assistant header shows **Nemotron Ultra · NVIDIA**.
+
+`LLM_PROVIDER=auto` picks FCC whenever `FCC_BASE_URL` is set. Set `LLM_PROVIDER=gemini` or `openai` to switch back without removing it. If FCC is down or slow the assistant answers from the local engine. `FCC_MAX_TOKENS` (default 1024) and `FCC_TIMEOUT_SECONDS` (default 120) tune the call. Nemotron is a reasoning model; any `<think>` text in a reply is removed before it reaches the user.
+
+On Render, FCC must run somewhere the API service can reach, such as a small VM, with Proxy Authentication on. Set `FCC_BASE_URL` and `FCC_API_KEY` on the `civicresolve-api` service. NVIDIA's free API tier is rate-limited, so it suits demos rather than heavy traffic.
 
 ### Incident API
 

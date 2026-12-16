@@ -25,7 +25,7 @@ from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.runnables import Runnable, RunnableLambda, RunnablePassthrough
 
-from app.ai import complaint_index, rag
+from app.ai import complaint_index, llm, rag
 
 # A stored complaint is only shown to the model when it is at least this similar.
 MIN_COMPLAINT_SIMILARITY = 0.45
@@ -88,7 +88,7 @@ def build_rag_chain(chat_model) -> Runnable:
 
     Inputs: question, system_prompt, history (LangChain messages), draft_note, incidents.
     """
-    generate = PROMPT | chat_model | StrOutputParser()
+    generate = PROMPT | chat_model | StrOutputParser() | RunnableLambda(llm.strip_reasoning)
     return (
         RunnablePassthrough.assign(retrieved=RunnableLambda(retrieve_step).with_config(run_name="retrieve"))
         | RunnablePassthrough.assign(

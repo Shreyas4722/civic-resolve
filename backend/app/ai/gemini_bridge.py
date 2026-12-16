@@ -126,8 +126,8 @@ Is there a civic issue I can help you with today?"
 """
 
 # ── Assistant model (LangChain) ──────────────────────────────────────────────
-# The chat model is created in app.ai.llm. It is GPT when OPENAI_API_KEY is set
-# and Gemini when GEMINI_API_KEY is set.
+# The chat model is created in app.ai.llm: Nemotron Ultra through FCC when FCC_BASE_URL
+# is set, GPT when OPENAI_API_KEY is set, and Gemini when GEMINI_API_KEY is set.
 
 _system_prompt: Optional[str] = None
 
@@ -253,7 +253,7 @@ def gemini_status() -> Dict[str, Any]:
     """Status of the assistant model. The name is kept for the existing frontend."""
     provider = llm.choose_provider()
     if provider is None:
-        return {"available": False, "reason": "GEMINI_API_KEY not set"}
+        return {"available": False, "reason": "No assistant model configured (FCC_BASE_URL, OPENAI_API_KEY or GEMINI_API_KEY)"}
     if llm.get_chat_model() is None:
         return {"available": False, "reason": f"Failed to initialize model ({llm.init_error()})"}
     info = llm.model_info()
@@ -262,9 +262,9 @@ def gemini_status() -> Dict[str, Any]:
         "provider":  info.get("provider"),
         "model":     info.get("model"),
         "framework": "langchain",
-        "free_tier": (
-            "Free tier when billing is disabled on the Google project (rate-limited, no charges)"
-            if info.get("provider") == "gemini" else "OpenAI API usage is billed to the key's account"
-        ),
+        "free_tier": {
+            "gemini": "Free tier when billing is disabled on the Google project (rate-limited, no charges)",
+            "fcc": "NVIDIA NIM through the FCC proxy; the free NVIDIA tier is rate-limited",
+        }.get(info.get("provider"), "OpenAI API usage is billed to the key's account"),
         "reason":    "Ready",
     }

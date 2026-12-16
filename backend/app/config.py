@@ -11,10 +11,21 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: Optional[str] = None
     GEMINI_MODEL: str = "gemini-2.5-flash"
 
-    # Assistant model. "auto" picks GPT when OPENAI_API_KEY is set, otherwise Gemini.
-    LLM_PROVIDER: str = "auto"  # auto | openai | gemini
+    # Assistant model. "auto" picks FCC (Nemotron) when FCC_BASE_URL is set, then GPT when
+    # OPENAI_API_KEY is set, then Gemini.
+    LLM_PROVIDER: str = "auto"  # auto | fcc | openai | gemini
     OPENAI_API_KEY: Optional[str] = None
     OPENAI_MODEL: str = "gpt-4o-mini"
+
+    # NVIDIA Nemotron Ultra through a Free Claude Code (FCC) proxy server (fcc-server).
+    # FCC_BASE_URL is the FCC server, e.g. http://127.0.0.1:8082 ("/v1" is added when missing).
+    # FCC_API_KEY is FCC's proxy token (ANTHROPIC_AUTH_TOKEN in FCC, "freecc" by default);
+    # FCC ignores it unless Proxy Authentication is enabled there.
+    FCC_BASE_URL: Optional[str] = None
+    FCC_API_KEY: str = "freecc"
+    FCC_MODEL: str = "nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b"
+    FCC_MAX_TOKENS: int = 1024
+    FCC_TIMEOUT_SECONDS: float = 120.0
 
     # Vector database. A folder path keeps the index on disk; ":memory:" keeps it in RAM only.
     CHROMA_DIR: str = "./chroma_data"

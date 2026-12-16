@@ -14,6 +14,11 @@ services:
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4o-mini}
+      FCC_BASE_URL: ${FCC_BASE_URL:-}
+      FCC_API_KEY: ${FCC_API_KEY:-freecc}
+      FCC_MODEL: ${FCC_MODEL:-nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # lets the api container reach FCC on the host
     volumes:
       - civic_data:/data          # SQLite database and Chroma vector database
     restart: unless-stopped
