@@ -9,6 +9,8 @@ python-dotenv>=1.0.1
 python-multipart>=0.0.9
 email-validator>=2.1.0
 chromadb>=1.0.0
+# PostgreSQL driver (PostGIS database)
+psycopg[binary]>=3.2
 # tokenizers 1.x breaks Chroma's built-in embedding model
 tokenizers<1
 langchain-core>=1.0.0

@@ -190,6 +190,20 @@ export const api = {
     return wait(DB.find((x) => x.id === id));
   },
 
+  // Open incidents within radiusM metres of a point, nearest first (PostGIS on the server).
+  nearbyIncidents: async ({ lat, lng, radiusM = 300, category } = {}) => {
+    const la = toNumber(lat);
+    const ln = toNumber(lng);
+    if (!useBackend() || la === null || ln === null) return [];
+    const q = new URLSearchParams({ lat: la, lng: ln, radius_m: radiusM });
+    if (category) q.set('category', category);
+    try {
+      return (await request('/incidents/nearby?' + q)).map((i) => ({ ...toUiIncident(i), distanceM: i.distance_m }));
+    } catch {
+      return [];
+    }
+  },
+
   getNotifications: () => wait(NT.map((x) => ({ ...x }))),
 
   // Sends the report through the backend pipeline: classify -> duplicate check ->

@@ -30,6 +30,7 @@ merged reports, and E is the equity term for wards that under-report.
 
 from __future__ import annotations
 
+import logging
 import math
 import time
 from typing import Any, Callable, Dict, List, Optional
@@ -39,6 +40,8 @@ from langchain_core.runnables import Runnable, RunnableLambda
 from app.ai import complaint_index
 from app.ai.engine import ai_engine
 from app.config import settings
+
+logger = logging.getLogger(__name__)
 
 State = Dict[str, Any]
 
@@ -169,17 +172,40 @@ def classify_step(state: State) -> State:
 
 # ── Step 2: check duplicates ──────────────────────────────────────────────────
 
-def duplicate_step(state: State) -> State:
-    """Look for an open incident that this report repeats."""
+NearbyLookup = Callable[[float, float, float, Optional[str], Optional[str]], List[str]]
+
+
+def duplicate_step(state: State, nearby_lookup: Optional[NearbyLookup] = None) -> State:
+    """Look for an open incident that this report repeats.
+
+    Candidates come from two places: the reports whose wording is closest (vector search),
+    and, when the report has coordinates and a `nearby_lookup` is given, the open incidents
+    of the same category within DUP_MAX_DISTANCE_M of it (a PostGIS radius query). Both
+    are then scored the same way.
+    """
+    text = _report_text(state)
     candidates = complaint_index.search(
-        _report_text(state),
+        text,
         k=5,
         category=state["category"],
         open_only=True,
         exclude_incident=state.get("exclude_incident"),
     )
-
     lat, lon = state.get("latitude"), state.get("longitude")
+    if nearby_lookup is not None and lat is not None and lon is not None:
+        try:
+            codes = nearby_lookup(float(lat), float(lon), settings.DUP_MAX_DISTANCE_M,
+                                  state["category"], state.get("exclude_incident"))
+        except Exception as e:  # a failed spatial query must not stop the report
+            logger.warning(f"Nearby incident lookup failed ({type(e).__name__}: {e}).")
+            codes = []
+        known = {c["incident_code"] for c in candidates}
+        extra = [code for code in codes if code not in known]
+        if extra:
+            candidates += complaint_index.search(
+                text, k=len(extra), open_only=True, incident_codes=extra,
+            )
+
     now = time.time()
     scored = []
     for c in candidates:
@@ -262,21 +288,30 @@ def route_step(state: State) -> State:
 
 # ── The chain ─────────────────────────────────────────────────────────────────
 
-def build_pipeline(report_count_lookup: Optional[Callable[[str], int]] = None) -> Runnable:
+def build_pipeline(
+    report_count_lookup: Optional[Callable[[str], int]] = None,
+    nearby_lookup: Optional[NearbyLookup] = None,
+) -> Runnable:
     """Link the four steps into one LangChain chain.
 
     `report_count_lookup` returns how many reports an incident already has. The
     incident API passes a database lookup. Without it, counts start from zero.
+    `nearby_lookup(lat, lon, radius_m, category, exclude_code)` returns the codes of open
+    incidents near a point; the incident API passes a PostGIS query.
     """
     lookup = report_count_lookup or (lambda code: 0)
     return (
         RunnableLambda(classify_step).with_config(run_name="classify")
-        | RunnableLambda(duplicate_step).with_config(run_name="check_duplicates")
+        | RunnableLambda(lambda s: duplicate_step(s, nearby_lookup)).with_config(run_name="check_duplicates")
         | RunnableLambda(make_prioritize_step(lookup)).with_config(run_name="prioritize")
         | RunnableLambda(route_step).with_config(run_name="route")
     ).with_config(run_name="incident_pipeline")
 
 
-def run_pipeline(report: State, report_count_lookup: Optional[Callable[[str], int]] = None) -> State:
+def run_pipeline(
+    report: State,
+    report_count_lookup: Optional[Callable[[str], int]] = None,
+    nearby_lookup: Optional[NearbyLookup] = None,
+) -> State:
     """Run one report through the chain and return the final state."""
-    return build_pipeline(report_count_lookup).invoke(dict(report))
+    return build_pipeline(report_count_lookup, nearby_lookup).invoke(dict(report))

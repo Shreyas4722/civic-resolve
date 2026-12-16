@@ -1,6 +1,6 @@
-from typing import List
+from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy.orm import Session
 
 from app.ai import complaint_index
@@ -11,12 +11,14 @@ from app.database import get_db
 from app.models.user import User, UserRole
 from app.schemas.incident import (
     IncidentCreate,
+    IncidentNearby,
     IncidentOut,
     IncidentSubmitResponse,
     IncidentUpdate,
     PipelineResult,
     SimilarComplaint,
 )
+from app.services import geo
 from app.services import incidents as service
 
 router = APIRouter(prefix="/incidents", tags=["Incidents"])
@@ -79,6 +81,28 @@ def analyse_incident(
 @router.get("", response_model=List[IncidentOut], summary="List incidents, newest first")
 def list_incidents(db: Session = Depends(get_db), user: User = Depends(get_current_user)):
     return [service.to_dict(i, user) for i in service.list_incidents(db)]
+
+
+@router.get(
+    "/nearby",
+    response_model=List[IncidentNearby],
+    summary="Incidents within a radius of a point, nearest first (PostGIS on PostgreSQL)",
+)
+def nearby_incidents(
+    lat: float = Query(..., ge=-90, le=90),
+    lng: float = Query(..., ge=-180, le=180),
+    radius_m: float = Query(500, gt=0, le=10_000),
+    category: Optional[str] = None,
+    include_closed: bool = False,
+    limit: int = Query(20, ge=1, le=100),
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
+):
+    found = geo.nearby_incidents(
+        db, lat, lng, radius_m, category=category or None,
+        statuses=None if include_closed else geo.OPEN_STATUSES, limit=limit,
+    )
+    return [{**service.to_dict(f["incident"], user), "distance_m": f["distance_m"]} for f in found]
 
 
 @router.get("/{code}", response_model=IncidentOut, summary="Get one incident by its ID, e.g. INC-1042")

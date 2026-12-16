@@ -11,7 +11,10 @@ import sys
 import tempfile
 
 _tmp = tempfile.mkdtemp(prefix="civicresolve-tests-")
-os.environ["DATABASE_URL"] = f"sqlite:///{_tmp}/test.db"
+# Set TEST_DATABASE_URL to run the suite against PostgreSQL + PostGIS instead, e.g.
+#   TEST_DATABASE_URL=postgresql+psycopg://civic:civic@127.0.0.1:5432/civic_test
+# The tests empty that database first, so never point it at one whose data you need.
+os.environ["DATABASE_URL"] = os.environ.get("TEST_DATABASE_URL") or f"sqlite:///{_tmp}/test.db"
 os.environ["CHROMA_DIR"] = f"{_tmp}/chroma"
 os.environ["GEMINI_API_KEY"] = ""
 os.environ["OPENAI_API_KEY"] = ""
@@ -71,6 +74,10 @@ def client():
     from app.seed import seed_database
     from app.services import incidents as incident_service
 
+    from app.database import Base, engine
+
+    if engine.dialect.name == "postgresql":
+        Base.metadata.drop_all(bind=engine)  # start from empty tables, as the SQLite file does
     with TestClient(app) as c:
         seed_database()
         # Startup indexes in a background thread; do it again here so the tests don't race it.

@@ -8,22 +8,8 @@ import {
   useMap,
 } from '@vis.gl/react-google-maps';
 import { CATS } from '../../data/constants.js';
+import { BENGALURU, DARK_MAP_STYLES, GOOGLE_MAPS_API_KEY } from './googleMaps.js';
 
-const BENGALURU = { lat: 12.9716, lng: 77.5946 };
-const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY?.trim();
-
-const DARK_MAP_STYLES = [
-  { elementType: 'geometry', stylers: [{ color: '#18263b' }] },
-  { elementType: 'labels.text.fill', stylers: [{ color: '#b8c6d9' }] },
-  { elementType: 'labels.text.stroke', stylers: [{ color: '#101827' }] },
-  { featureType: 'administrative', elementType: 'geometry', stylers: [{ color: '#52647c' }] },
-  { featureType: 'landscape', elementType: 'geometry', stylers: [{ color: '#18263b' }] },
-  { featureType: 'poi', elementType: 'geometry', stylers: [{ color: '#20324a' }] },
-  { featureType: 'road', elementType: 'geometry', stylers: [{ color: '#34445c' }] },
-  { featureType: 'road', elementType: 'geometry.stroke', stylers: [{ color: '#25344a' }] },
-  { featureType: 'transit', elementType: 'geometry', stylers: [{ color: '#263850' }] },
-  { featureType: 'water', elementType: 'geometry', stylers: [{ color: '#0e1d31' }] },
-];
 
 const coordinate = (incident) => {
   const latitude = incident.lat ?? incident.latitude;

@@ -4,9 +4,29 @@
 # Keys are read from a .env file next to this file (copy docker.env.example to .env).
 
 services:
+  # PostgreSQL with PostGIS: stores users, incidents and the geotagged reports.
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: civicresolve
+      POSTGRES_USER: civic
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U civic -d civicresolve"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    restart: unless-stopped
+
   api:
     build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
+      DATABASE_URL: postgresql+psycopg://civic:${POSTGRES_PASSWORD}@db:5432/civicresolve
       SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY in .env}
       CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
       LLM_PROVIDER: ${LLM_PROVIDER:-auto}
@@ -20,7 +40,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"   # lets the api container reach FCC on the host
     volumes:
-      - civic_data:/data          # SQLite database and Chroma vector database
+      - civic_data:/data          # Chroma vector database
     restart: unless-stopped
 
   web:
@@ -37,3 +57,4 @@ services:
 
 volumes:
   civic_data:
+  pg_data:

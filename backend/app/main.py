@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.config import settings, secret_key_problem, MIN_SECRET_KEY_LENGTH
-from app.database import engine, Base, add_missing_columns
+from app.database import engine, Base, add_missing_columns, setup_postgis
 from app.routers.auth import router as auth_router
 from app.routers.users import router as users_router
 from app.routers.ai import router as ai_router
@@ -34,8 +34,10 @@ async def lifespan(app: FastAPI):
     # Ensure database tables exist, and add columns introduced after a database was created
     Base.metadata.create_all(bind=engine)
     add_missing_columns()
+    setup_postgis()  # PostgreSQL only: PostGIS points and spatial indexes
     with SessionLocal() as db:
         incident_service.link_officers_by_name(db)
+        incident_service.locate_demo_incidents(db)
     # Demo incidents, so a fresh database is not empty
     if settings.SEED_DEMO_INCIDENTS:
         with SessionLocal() as db:

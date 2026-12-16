@@ -48,6 +48,10 @@ class IncidentOut(BaseModel):
     updated_at: Optional[str] = None
 
 
+class IncidentNearby(IncidentOut):
+    distance_m: float
+
+
 class SimilarComplaint(BaseModel):
     incident_code: str
     similarity: float

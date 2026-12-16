@@ -20,6 +20,7 @@ from sqlalchemy.orm.attributes import flag_modified
 
 from app.ai import complaint_index
 from app.ai.pipeline import priority_score, place_criticality, run_pipeline
+from app.services import geo
 from app.models.incident import Incident, IncidentReport
 from app.models.user import User, UserRole
 
@@ -39,6 +40,17 @@ DEMO_INCIDENTS = [
     ("Road surface cracked near school", "Road Damage", "Jayanagar 4th Block", 22, 40, "Low", "Pending", "", "2026-09-24", 30, 85),
     ("Overflowing bins at bus stop", "Waste", "Whitefield Main Road", 90, 20, "Medium", "Closed", "Priya Nair", "2026-09-10", 50, 89),
 ]
+# Approximate centre of each demo locality, so the demo incidents appear on the map.
+DEMO_COORDINATES = {
+    "BTM Layout, Bengaluru": (12.9166, 77.6101),
+    "Koramangala 5th Block": (12.9352, 77.6245),
+    "Indiranagar": (12.9719, 77.6412),
+    "HSR Layout Sector 2": (12.9116, 77.6389),
+    "Electronic City Phase 1": (12.8452, 77.6602),
+    "Silk Board Junction": (12.9177, 77.6238),
+    "Jayanagar 4th Block": (12.9250, 77.5830),
+    "Whitefield Main Road": (12.9698, 77.7500),
+}
 DEMO_DEPARTMENTS = {
     "Road Damage": "Roads", "Waste": "Solid Waste", "Streetlight": "Electricity",
     "Water": "Water Supply", "Drainage": "Storm Drains", "Flooding": "Storm Drains",
@@ -111,9 +123,16 @@ def _report_count_lookup(db: Session):
 
 # ── Creating and merging ──────────────────────────────────────────────────────
 
+def _nearby_lookup(db: Session):
+    def lookup(lat: float, lon: float, radius_m: float, category: Optional[str], exclude: Optional[str]) -> List[str]:
+        found = geo.nearby_incidents(db, lat, lon, radius_m, category=category, exclude_code=exclude, limit=10)
+        return [f["incident"].code for f in found]
+    return lookup
+
+
 def analyse_report(db: Session, report: Dict[str, Any]) -> Dict[str, Any]:
     """Run the LangChain pipeline on a report without saving anything."""
-    return run_pipeline(report, _report_count_lookup(db))
+    return run_pipeline(report, _report_count_lookup(db), _nearby_lookup(db))
 
 
 def submit_report(db: Session, user: Optional[User], report: Dict[str, Any]) -> Dict[str, Any]:
@@ -292,10 +311,12 @@ def seed_demo_incidents(db: Session) -> int:
         if status in ("Resolved", "Closed"):
             history.append(["04:30 PM", "Marked resolved"])
 
+        lat, lon = DEMO_COORDINATES[location]
         incident = Incident(
             title=title, description=description, category=category, subcategory="",
             department=department, severity=severity, status=status,
             officer=officer if assigned else "", location=location, map_x=x, map_y=y,
+            latitude=lat, longitude=lon,
             priority_score=score, confidence=confidence, duplicate_score=0,
             report_count=1, history=history, created_at=created, updated_at=created,
         )
@@ -304,10 +325,28 @@ def seed_demo_incidents(db: Session) -> int:
         incident.code = f"INC-{CODE_OFFSET + incident.id}"
         db.add(IncidentReport(
             incident_id=incident.id, title=title, description=description,
-            location=location, created_at=created,
+            location=location, latitude=lat, longitude=lon, created_at=created,
         ))
     db.commit()
     return len(DEMO_INCIDENTS)
+
+
+def locate_demo_incidents(db: Session) -> int:
+    """Give demo incidents created before they had coordinates their locality's centre."""
+    titles = {t[0]: t[2] for t in DEMO_INCIDENTS}
+    fixed = 0
+    rows = db.query(Incident).filter(Incident.latitude.is_(None), Incident.title.in_(list(titles))).all()
+    for incident in rows:
+        if titles[incident.title] != incident.location:
+            continue
+        incident.latitude, incident.longitude = DEMO_COORDINATES[incident.location]
+        for report in incident.reports:
+            if report.latitude is None:
+                report.latitude, report.longitude = incident.latitude, incident.longitude
+        fixed += 1
+    if fixed:
+        db.commit()
+    return fixed
 
 
 def sync_vector_index(db: Session) -> int:

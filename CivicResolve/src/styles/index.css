@@ -43,6 +43,11 @@ body {
   background: #101827;
 }
 
+.location-picker-map {
+  height: 320px;
+  min-height: 320px;
+}
+
 .google-map-shell-tall {
   height: min(68vh, 620px);
   min-height: 400px;

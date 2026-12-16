@@ -106,8 +106,13 @@ def search(
     category: Optional[str] = None,
     open_only: bool = False,
     exclude_incident: Optional[str] = None,
+    incident_codes: Optional[List[str]] = None,
 ) -> List[Dict[str, Any]]:
     """Return the most similar stored reports, best first.
+
+    `incident_codes` limits the search to reports of those incidents (for example the ones
+    PostGIS found near the new report), so a nearby match is scored even when its wording
+    is not among the closest texts in the whole city.
 
     Each result: {"incident_code", "text", "similarity", "category", "status",
                   "lat", "lon", "created_ts"}. Several reports of one incident
@@ -125,6 +130,10 @@ def search(
             conditions.append({"category": category})
         if open_only:
             conditions.append({"open": True})
+        if incident_codes is not None:
+            if not incident_codes:
+                return []
+            conditions.append({"incident_code": {"$in": list(incident_codes)}})
         where = None
         if len(conditions) == 1:
             where = conditions[0]

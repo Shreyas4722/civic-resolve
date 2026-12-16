@@ -1,9 +1,40 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Icon from '../../components/icons/Icon.jsx';
 import Badge from '../../components/common/Badge.jsx';
-import CityMap from '../../components/map/CityMap.jsx';
+import LocationPicker from '../../components/map/LocationPicker.jsx';
 import { CATS, PRI } from '../../data/constants.js';
 import api from '../../services/api.js';
+
+// Open incidents already reported close to the chosen spot, so the citizen can see a
+// repeat before submitting. Submitting still works: a repeat is merged automatically.
+function NearbyReports({ lat, lng }) {
+  const [items, setItems] = useState([]);
+  useEffect(() => {
+    let live = true;
+    const t = setTimeout(async () => {
+      const found = await api.nearbyIncidents({ lat, lng, radiusM: 300 });
+      if (live) setItems(found);
+    }, 400);
+    return () => {
+      live = false;
+      clearTimeout(t);
+    };
+  }, [lat, lng]);
+  if (!items.length) return null;
+  return (
+    <div className="card" style={{ padding: 12 }}>
+      <b>Already reported within 300 m</b>
+      <div className="mut" style={{ fontSize: 12, marginBottom: 6 }}>
+        If yours is the same problem, submitting adds your report to that incident.
+      </div>
+      {items.slice(0, 5).map((i) => (
+        <div key={i.id} style={{ fontSize: 13, padding: '3px 0' }}>
+          <b>{i.id}</b> {i.title} <span className="mut">· {i.cat} · {i.status} · {Math.round(i.distanceM)} m away</span>
+        </div>
+      ))}
+    </div>
+  );
+}
 
 export const ReportIssue = ({ c }) => {
   const initialForm = {
@@ -23,7 +54,6 @@ export const ReportIssue = ({ c }) => {
   const [done, setDone] = useState(null);
   const [busy, setBusy] = useState(false);
   const [drag, setDrag] = useState(false);
-  const [q, setQ] = useState('');
 
   const set = (k, v) => setF((p) => ({ ...p, [k]: v }));
   const names = ['Describe', 'Evidence', 'Location', 'Severity', 'Review'];
@@ -133,13 +163,6 @@ export const ReportIssue = ({ c }) => {
     );
   }
 
-  const sugg = [
-    'BTM Layout, Bengaluru',
-    'Koramangala 5th Block',
-    'HSR Layout Sector 2',
-    'Indiranagar 80 Feet Road',
-    'Electronic City Phase 1',
-  ].filter((x) => x.toLowerCase().includes(q.toLowerCase()));
 
   return (
     <div className="max-w-2xl mx-auto grid gap-4">
@@ -280,69 +303,10 @@ export const ReportIssue = ({ c }) => {
 
         {s === 2 && (
           <>
-            <div className="flex gap-2">
-              <div className="relative flex-1">
-                <input
-                  className="inp"
-                  placeholder="Search location"
-                  value={q}
-                  onChange={(e) => setQ(e.target.value)}
-                />
-              </div>
-              <button
-                type="button"
-                className="btn2"
-                onClick={() => {
-                  setF((p) => ({
-                    ...p,
-                    loc: 'BTM Layout, Bengaluru',
-                    lat: '12.9166',
-                    lng: '77.6101',
-                  }));
-                  c.tst('Location detected');
-                }}
-              >
-                <Icon n="pin" />
-                Use current
-              </button>
-            </div>
-            {q && (
-              <div className="grid">
-                {sugg.map((x) => (
-                  <button
-                    key={x}
-                    type="button"
-                    className="nav"
-                    onClick={() => {
-                      setF((p) => ({
-                        ...p,
-                        loc: x,
-                        lat: '12.93',
-                        lng: '77.62',
-                      }));
-                      setQ('');
-                    }}
-                  >
-                    {x}
-                  </button>
-                ))}
-              </div>
-            )}
-            <CityMap
-              items={
-                f.loc
-                  ? [
-                      {
-                        id: 'new',
-                        title: 'New',
-                        cat: f.cat || 'Waste',
-                        x: 50,
-                        y: 30,
-                        pri: 'Low',
-                      },
-                    ]
-                  : []
-              }
+            <LocationPicker
+              value={{ loc: f.loc, lat: f.lat, lng: f.lng }}
+              onChange={(v) => setF((p) => ({ ...p, ...v }))}
+              notify={c.tst}
             />
             <div className="grid grid-cols-2 gap-3">
               <div>
@@ -366,6 +330,7 @@ export const ReportIssue = ({ c }) => {
               Selected: <b style={{ color: 'var(--ink)' }}>{f.loc || 'none'}</b>
             </div>
             {er.loc && <div className="err">{er.loc}</div>}
+            <NearbyReports lat={f.lat} lng={f.lng} />
           </>
         )}
 

@@ -3,7 +3,8 @@ services:
     name: civicresolve-api
     runtime: python
     # Free plan: no persistent disk, so the SQLite file resets on every redeploy/restart.
-    # Point DATABASE_URL at a free hosted Postgres to keep data.
+    # To keep data, set DATABASE_URL to a PostgreSQL database that has PostGIS available
+    # (Render Postgres, Neon and Supabase all do); the server runs CREATE EXTENSION postgis.
     plan: free
     buildCommand: pip install -r backend/requirements.txt
     startCommand: uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT

@@ -46,6 +46,7 @@ On Render, FCC must run somewhere the API service can reach, such as a small VM,
 | POST | `/api/v1/incidents` | Submit a report through the pipeline |
 | POST | `/api/v1/incidents/analyse` | Run the pipeline on a draft without saving |
 | GET | `/api/v1/incidents` | List incidents |
+| GET | `/api/v1/incidents/nearby?lat=&lng=&radius_m=` | Open incidents within a radius, nearest first (PostGIS) |
 | GET | `/api/v1/incidents/{id}` | One incident |
 | GET | `/api/v1/incidents/{id}/similar` | Similar incidents from the vector database |
 | PATCH | `/api/v1/incidents/{id}` | Update status, department or officer. Authority and field officers only |
@@ -62,18 +63,24 @@ python -m pytest tests
 
 The tests run offline. They replace the embedding model with a small word-hashing one and the chat model with a stand-in.
 
+They use a temporary SQLite file. To run them against PostgreSQL + PostGIS too, point `TEST_DATABASE_URL` at an empty test database (the tests delete its tables first):
+
+```sh
+TEST_DATABASE_URL=postgresql://civic:civic@127.0.0.1:5432/civic_test python -m pytest tests
+```
+
 ## Run with Docker
 
 ```sh
-cp docker.env.example .env      # then set SECRET_KEY and one model key
+cp docker.env.example .env      # then set SECRET_KEY, POSTGRES_PASSWORD and one model key
 docker compose up --build
 ```
 
-Open `http://localhost:8080`. The `web` container serves the built frontend with nginx and forwards `/api` to the `api` container. The SQLite database and the vector database are kept in the `civic_data` volume.
+Open `http://localhost:8080`. The `web` container serves the built frontend with nginx and forwards `/api` to the `api` container. The `db` container runs PostgreSQL with PostGIS; its data is kept in the `pg_data` volume, and the vector database in the `civic_data` volume.
 
 To load the demo logins: `docker compose exec api python -m app.seed`.
 
-The same two images run on any cloud host that runs containers. On a single VM, install Docker, clone the repository, create `.env` and run the two commands above.
+The same images run on any cloud host that runs containers. On a single VM, install Docker, clone the repository, create `.env` and run the two commands above.
 
 ## Deploy to Render
 
@@ -121,10 +128,45 @@ npm run backend
 
 The Vite development server proxies `/api` requests to `http://127.0.0.1:8000`. In production, `VITE_API_BASE_URL` supplies the full API base URL instead.
 
+### Geotagged reports: PostGIS
+
+Every report stores its latitude and longitude. On PostgreSQL the server also enables PostGIS and gives the `incidents` and `incident_reports` tables a `geog` column: a `geography(Point, 4326)` point that the database computes from the latitude and longitude, with a GIST spatial index. It uses this to:
+
+- find reports near a point (`GET /api/v1/incidents/nearby`), with `ST_DWithin`;
+- find duplicate candidates: open incidents of the same category within `DUP_MAX_DISTANCE_M` (1,500 m) are scored even when their wording differs from the new report.
+
+SQLite has no PostGIS, so on SQLite the same queries run in Python. Results are the same, but slower on large tables.
+
+To use PostgreSQL locally, install it with PostGIS, for example [Postgres.app](https://postgresapp.com) on a Mac (PostGIS is included), create a database and set `DATABASE_URL` in `backend/.env`:
+
+```sh
+psql -c "CREATE DATABASE civicresolve"
+```
+
+```sh
+DATABASE_URL=postgresql://<user>@127.0.0.1:5432/civicresolve
+```
+
+Or run only the database from the compose file: `docker compose up -d db`, with `POSTGRES_PASSWORD` set in the root `.env`, and publish its port by adding `ports: ["5432:5432"]` to the `db` service.
+
+Then start the backend and load the demo logins with `PYTHONPATH=backend backend/.venv/bin/python -m app.seed`. A hosted database must offer the PostGIS extension (Render Postgres, Neon and Supabase do); the server runs `CREATE EXTENSION IF NOT EXISTS postgis` at startup.
+
 ### Google Maps
 
-For local development, set `VITE_GOOGLE_MAPS_API_KEY` in the repository-root `.env` file and restart Vite. The root `.env` is ignored by Git. For Render, enter the key as the `VITE_GOOGLE_MAPS_API_KEY` environment variable for `civicresolve-frontend`; Vite needs it at build time.
+The incident map and the report form's location step use Google Maps. In the report form a citizen can:
 
-Vite embeds `VITE_` variables in the frontend bundle, so this key is visible to browser users and is not a server-side secret. Use a demo key restricted to the deployed site referrers and the Maps JavaScript API, and configure appropriate quotas in Google Cloud. Google may require billing to be enabled for Maps usage; configure that yourself. The app does not create keys or enable billing.
+- press **Use my location** (browser GPS), which fills in the street address (Geocoding API);
+- search for an address or landmark (Places API (New), biased to Bengaluru);
+- tap the map or drag the pin to the exact spot.
 
-Incidents without valid latitude/longitude are not placed on the map. The report form sends the latitude and longitude it collects, and the incident API stores them with each incident. The demo incidents have no coordinates. Do not infer coordinates from the incident's address text without geocoding it.
+It then lists open incidents already reported within 300 m.
+
+Set up a key in the [Google Cloud console](https://console.cloud.google.com/google/maps-apis):
+
+1. Enable **Maps JavaScript API**, **Places API (New)** and **Geocoding API** on the project, and turn on billing (Google requires it; there is a monthly free allowance).
+2. Create an API key. Under **Application restrictions** choose **Websites** and add `http://localhost:5173/*` and your deployed site's address. Under **API restrictions** allow only the three APIs above.
+3. Put it in the repository-root `.env` as `VITE_GOOGLE_MAPS_API_KEY=...` and restart `npm run dev`. The root `.env` is ignored by Git. For Render, enter it as the `VITE_GOOGLE_MAPS_API_KEY` environment variable for `civicresolve-frontend`; Vite needs it at build time.
+
+Vite embeds `VITE_` variables in the frontend bundle, so this key is visible to anyone using the site. The website and API restrictions are what keep others from using it.
+
+Without a key, or if Google rejects it, the form still works: **Use my location** and the latitude and longitude fields fill in the point. The demo incidents carry the approximate centre of their locality so they appear on the map.
