@@ -28,6 +28,12 @@ import api from './services/api.js';
 import { NAV } from './data/constants.js';
 import { useAuth } from './context/AuthContext.jsx';
 
+// The part of the app each role uses, its first page, and where one incident opens.
+const SECTION_FOR_ROLE = { CITIZEN: 'citizen', AUTHORITY: 'authority', FIELD_OFFICER: 'officer' };
+const HOME_PAGE = { citizen: 'dashboard', authority: 'overview', officer: 'tasks' };
+const DETAIL_PAGE = { citizen: 'reports', authority: 'incidents', officer: 'tasks' };
+const SHARED_PAGES = { citizen: ['map', 'notifications'], authority: ['map', 'notifications'] };
+
 export function App() {
   const [hash, setHash] = useState(
     typeof window !== 'undefined' ? window.location.hash : ''
@@ -91,14 +97,25 @@ export function App() {
 
   // Authenticated users trying to visit #login or #register → redirect to their dashboard
   if (isAuthenticated && isAuthPage) {
-    const role_ = authUser?.role;
-    if (role_ === 'AUTHORITY') window.location.hash = '#authority/overview';
-    else if (role_ === 'FIELD_OFFICER') window.location.hash = '#officer/tasks';
-    else window.location.hash = '#citizen/dashboard';
+    const section = SECTION_FOR_ROLE[authUser?.role] || 'citizen';
+    window.location.hash = `#${section}/${HOME_PAGE[section]}`;
     return null;
   }
 
-
+  // Each user sees only their own section, whatever the address says (an old bookmark, a
+  // shared link, the back button). A link to an incident opens that incident in their
+  // section. The backend checks the role on every request either way.
+  if (isAuthenticated) {
+    const section = SECTION_FOR_ROLE[authUser?.role] || 'citizen';
+    if (r[0] !== section) {
+      const incidentId = r.find((part) => /^INC-\d+$/i.test(part));
+      let target = section + '/' + HOME_PAGE[section];
+      if (incidentId) target = `${section}/${DETAIL_PAGE[section]}/${incidentId.toUpperCase()}`;
+      else if (SHARED_PAGES[section]?.includes(r[1])) target = `${section}/${r[1]}`;
+      window.location.replace('#' + target); // replace, so Back does not return to the wrong section
+      return null;
+    }
+  }
 
   const role =
     NAV[r[0]] || r[0] === 'officer' ? r[0] : 'citizen';
