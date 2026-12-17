@@ -108,3 +108,18 @@ def engine_categories() -> List[Dict[str, Any]]:
             }],
         })
     return out
+
+
+MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+
+def seasonal_factor(name_or_key: str, month: int) -> Optional[float]:
+    """How much more often this category is reported in `month` (1-12) than in an average
+    month, from BBMP's grievance history: 2.0 means twice the usual share. None when the
+    data has no monthly figures for the category (34 of the 40)."""
+    c = category(name_or_key)
+    pct = c.get("seasonality_pct") if c else None
+    if not pct or not 1 <= month <= 12:
+        return None
+    return pct[month - 1] / (100 / 12)
+

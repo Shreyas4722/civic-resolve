@@ -53,6 +53,10 @@ class Settings(BaseSettings):
     PRI_WEIGHT_CRITICALITY: float = 0.15
     PRI_WEIGHT_REPORTS: float = 0.1
     PRI_WEIGHT_EQUITY: float = 0.05
+    # Raise severity one level (never to Critical) when a complaint arrives in a month where
+    # its category is reported at least this many times more than in an average month
+    # (BBMP history: dengue in July-August, fallen trees in May, potholes in August).
+    SEASONAL_RAISE_FACTOR: float = 1.5
 
     @property
     def cors_origins_list(self) -> List[str]:

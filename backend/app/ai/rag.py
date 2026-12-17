@@ -23,6 +23,7 @@ import logging
 import threading
 from typing import Any, Dict, Iterator, List, Tuple
 
+from app import taxonomy
 from app.ai.engine import ai_engine
 from app.ai import vector_store
 from app.ai.vector_store import CHROMA_AVAILABLE as _CHROMA_AVAILABLE
@@ -40,14 +41,61 @@ _status: Dict[str, Any] = {"ready": False, "chunks": 0, "reason": "Not indexed y
 
 # ── Chunking ──────────────────────────────────────────────────────────────────
 
+BBMP_KNOWLEDGE = taxonomy.DATA_DIR / "bbmp_knowledge.md"
+MAX_CHUNK_CHARS = 1200
+
+
+def _bbmp_chunks() -> Iterator[Tuple[str, str, Dict[str, str]]]:
+    """BBMP grievance statistics (app/data/bbmp/bbmp_knowledge.md), one chunk per section.
+
+    A long section is split between its lines, and each part repeats the section heading
+    so a retrieved part still says what its figures are about.
+    """
+    if not BBMP_KNOWLEDGE.exists():
+        return
+    text = BBMP_KNOWLEDGE.read_text(encoding="utf-8")
+    intro, *sections = text.split("\n## ")
+    source = next((l for l in intro.splitlines() if l.startswith("Source:")), "")
+    for n, section in enumerate(sections):
+        heading, _, body = section.partition("\n")
+        parts, current = [], ""
+        for line in body.strip().splitlines():
+            if current and len(current) + len(line) > MAX_CHUNK_CHARS:
+                parts.append(current)
+                current = ""
+            current += line + "\n"
+        if current.strip():
+            parts.append(current)
+        for k, part in enumerate(parts):
+            yield (
+                f"bbmp:{n}:{k}",
+                f"BBMP grievance statistics, {heading.strip()}:\n{part.strip()}\n{source}",
+                {"type": "bbmp_stats", "section": heading.strip()},
+            )
+
+
+def _peak_months(c: Dict[str, Any]) -> str:
+    """For example: 'Reports peak in Jul (2.3x an average month), Aug (2.5x).'"""
+    cat = taxonomy.category(c.get("name", ""))
+    pct = cat.get("seasonality_pct") if cat else None
+    if not pct:
+        return ""
+    peaks = [(m, p / (100 / 12)) for m, p in zip(taxonomy.MONTHS, pct) if p / (100 / 12) >= 1.5]
+    if not peaks:
+        return ""
+    listed = ", ".join(f"{m} ({f:.1f}x an average month)" for m, f in peaks)
+    return f" In BBMP's history, reports peak in {listed}."
+
+
 def _iter_chunks() -> Iterator[Tuple[str, str, Dict[str, str]]]:
     """Yield (id, text, metadata) for every knowledge item currently loaded in the engine."""
+    yield from _bbmp_chunks()
     for c in ai_engine.categories:
         yield (
             f"cat:{c.get('id', c.get('name'))}",
             f"Category {c.get('name')}: handled by the {c.get('department')} department. "
             f"Default priority {c.get('default_priority')}, SLA {c.get('sla_hours')} hours. "
-            f"{c.get('sla_description', '')}",
+            f"{c.get('sla_description', '')}{_peak_months(c)}",
             {"type": "category", "category": str(c.get("name"))},
         )
         for s in c.get("subcategories", []):

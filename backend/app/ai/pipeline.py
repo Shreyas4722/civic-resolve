@@ -7,7 +7,7 @@ Every new report runs through one LangChain chain of four steps:
 
 Each step is a Runnable that takes the running state and returns it with its
 own results added, so the steps can be tested alone, reordered or replaced
-(for example, swapping the keyword classifier for a fine-tuned BERT model)
+(for example, swapping the trained classifier for a fine-tuned BERT model)
 without touching the others.
 
 Duplicate score for a new report i and a stored report j:
@@ -25,7 +25,9 @@ Priority score, scaled to 0-100:
     P = w1 * S + w2 * G + w3 * R + w4 * E
 
 S is severity, G is how critical the place is, R grows with the number of
-merged reports, and E is the equity term for wards that under-report.
+merged reports, and E is the equity term for wards that under-report. Severity
+is raised one level (never to Critical) when the report arrives in its
+category's peak month in BBMP's history (settings.SEASONAL_RAISE_FACTOR).
 """
 
 from __future__ import annotations
@@ -33,7 +35,8 @@ from __future__ import annotations
 import logging
 import math
 import time
-from typing import Any, Callable, Dict, List, Optional
+from datetime import datetime
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from langchain_core.runnables import Runnable, RunnableLambda
 
@@ -248,6 +251,25 @@ def duplicate_step(state: State, nearby_lookup: Optional[NearbyLookup] = None) -
 
 # ── Step 3: prioritize ────────────────────────────────────────────────────────
 
+RAISE_ONE_LEVEL = {"Low": "Medium", "Medium": "High"}
+
+
+def seasonal_severity(category: str, severity: str, month: int) -> Tuple[str, str]:
+    """Raise severity one level when the category is in its peak season.
+
+    Returns (severity, note); the note says why it was raised, or is empty.
+    """
+    factor = taxonomy.seasonal_factor(category, month)
+    if factor is None or factor < settings.SEASONAL_RAISE_FACTOR or severity not in RAISE_ONE_LEVEL:
+        return severity, ""
+    raised = RAISE_ONE_LEVEL[severity]
+    note = (
+        f"severity raised from {severity} to {raised}: {category} complaints are "
+        f"{factor:.1f}x as common in {taxonomy.MONTHS[month - 1]} as in an average month"
+    )
+    return raised, note
+
+
 def make_prioritize_step(report_count_lookup: Callable[[str], int]) -> Callable[[State], State]:
     def prioritize_step(state: State) -> State:
         """Score the incident from severity, place, number of reports and equity."""
@@ -255,14 +277,20 @@ def make_prioritize_step(report_count_lookup: Callable[[str], int]) -> Callable[
         report_count = existing + 1
         criticality = place_criticality(_report_text(state))
         equity = float(state.get("equity") or 0.0)
-        score = priority_score(state["severity"], criticality, report_count, equity)
+        severity, seasonal_note = seasonal_severity(
+            state["category"], state["severity"], state.get("month") or datetime.now().month
+        )
+        score = priority_score(severity, criticality, report_count, equity)
+        summary = f"score {score}/100 from {report_count} report(s)"
         return {
             **state,
+            "severity": severity,
+            "seasonal_note": seasonal_note,
             "report_count": report_count,
             "criticality": criticality,
             "equity": equity,
             "priority_score": score,
-            "steps": _trace(state, "prioritize", f"score {score}/100 from {report_count} report(s)"),
+            "steps": _trace(state, "prioritize", f"{summary}; {seasonal_note}" if seasonal_note else summary),
         }
 
     return prioritize_step

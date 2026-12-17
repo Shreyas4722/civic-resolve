@@ -197,6 +197,8 @@ def submit_report(db: Session, user: Optional[User], report: Dict[str, Any]) -> 
         wards.assign_ward(db, incident)
         _add_history(incident, "Incident submitted")
         _add_history(incident, f"Automatically classified as {incident.category}")
+        if analysis.get("seasonal_note"):
+            _add_history(incident, "Seasonal priority: " + analysis["seasonal_note"])
         _add_history(incident, f"Priority calculated: {incident.severity} ({incident.priority_score}/100)")
         _add_history(incident, f"Routed to {incident.department} Department")
 

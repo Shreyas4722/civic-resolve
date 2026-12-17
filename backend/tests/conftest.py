@@ -23,6 +23,8 @@ os.environ["SECRET_KEY"] = "test-only-secret-key-0123456789abcdefghijklmnop"
 # The tests are written around the eight small demo incidents; the BBMP sample data has
 # its own tests (test_bbmp_seed.py) in a separate database.
 os.environ["SEED_DATASET"] = "demo"
+# Seasonal priority depends on today's date; test_seasonal.py turns it on with a fixed month.
+os.environ["SEASONAL_RAISE_FACTOR"] = "1000"
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest  # noqa: E402

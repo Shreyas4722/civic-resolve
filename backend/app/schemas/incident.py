@@ -78,6 +78,7 @@ class PipelineResult(BaseModel):
     duplicate_score: float
     similar: List[SimilarComplaint] = Field(default_factory=list)
     steps: List[Dict[str, Any]] = Field(default_factory=list)
+    seasonal_note: str = ""  # why severity was raised for the season, if it was
 
 
 class IncidentSubmitResponse(BaseModel):
