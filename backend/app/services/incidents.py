@@ -21,7 +21,8 @@ from sqlalchemy.orm.attributes import flag_modified
 from app.ai import complaint_index
 from app.ai.pipeline import priority_score, place_criticality, run_pipeline
 from app import taxonomy
-from app.services import geo, wards
+from app.config import settings
+from app.services import bbmp_seed, geo, wards
 from app.models.incident import Incident, IncidentReport
 from app.models.user import User, UserRole
 
@@ -320,6 +321,7 @@ def seed_demo_incidents(db: Session) -> int:
             latitude=lat, longitude=lon,
             priority_score=score, confidence=confidence, duplicate_score=0,
             report_count=1, history=history, created_at=created, updated_at=created,
+            source="demo",
         )
         db.add(incident)
         db.flush()
@@ -330,6 +332,45 @@ def seed_demo_incidents(db: Session) -> int:
         ))
     db.commit()
     return len(DEMO_INCIDENTS)
+
+
+def seed_sample_incidents(db: Session) -> int:
+    """Fill an empty database with the sample incidents chosen by SEED_DATASET."""
+    if db.query(Incident).count() > 0:
+        return 0
+    if settings.SEED_DATASET.strip().lower() == "demo":
+        return seed_demo_incidents(db)
+    return bbmp_seed.import_incidents(db)
+
+
+def demo_incidents(db: Session) -> List[Incident]:
+    """The eight original demo incidents still in the database, untouched by real reports.
+
+    Older databases did not mark them (and some versions filed a few as the demo citizen's
+    own), so an unmarked one is recognised by its code together with that code's demo
+    title. One that a real report was merged into (more than one report) is kept.
+    """
+    expected = {f"INC-{CODE_OFFSET + n}": d[0] for n, d in enumerate(DEMO_INCIDENTS, start=1)}
+    candidates = db.query(Incident).filter(
+        (Incident.source == "demo")
+        | (Incident.source.is_(None) & Incident.code.in_(list(expected)))
+    ).all()
+    return [
+        i for i in candidates
+        if (i.source == "demo" or expected.get(i.code) == i.title) and len(i.reports) <= 1
+    ]
+
+
+def replace_demo_with_bbmp(db: Session) -> Dict[str, int]:
+    """Remove the eight demo incidents and add the BBMP sample incidents. Real reports
+    (anything a person submitted) are kept. Safe to run more than once."""
+    removed = 0
+    for incident in demo_incidents(db):
+        complaint_index.remove_incident(incident.code)
+        db.delete(incident)  # its reports go with it
+        removed += 1
+    db.commit()
+    return {"removed_demo": removed, "imported": bbmp_seed.import_incidents(db)}
 
 
 def rename_legacy_categories(db: Session) -> int:
@@ -371,8 +412,9 @@ def sync_vector_index(db: Session) -> int:
     """Make sure every stored report is in the vector database. Returns how many are indexed."""
     indexed = 0
     reports = db.query(IncidentReport).join(Incident).all()
+    already = complaint_index.indexed_ids()  # embedding is slow, so skip reports already stored
     for entry in reports:
-        if _index_report(entry.incident, entry):
+        if f"report:{entry.id}" in already or _index_report(entry.incident, entry):
             indexed += 1
     if reports:
         logger.info(f"✅ Complaint index synced: {indexed}/{len(reports)} reports.")

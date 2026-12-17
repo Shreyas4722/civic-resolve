@@ -32,8 +32,11 @@ class Settings(BaseSettings):
     # Vector database. A folder path keeps the index on disk; ":memory:" keeps it in RAM only.
     CHROMA_DIR: str = "./chroma_data"
 
-    # Insert the demo incidents into an empty database on startup.
+    # Fill an empty database with sample incidents on startup.
     SEED_DEMO_INCIDENTS: bool = True
+    # Which sample incidents: "bbmp" (552 incidents from the BBMP sample data, spread over
+    # Bengaluru's wards) or "demo" (the original 8).
+    SEED_DATASET: str = "bbmp"
 
     # Duplicate detection: s = a*text + b*exp(-d/d0) + g*exp(-dt/tau), merge when s >= threshold
     DUP_WEIGHT_TEXT: float = 0.6

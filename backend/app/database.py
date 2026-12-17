@@ -59,6 +59,7 @@ def add_missing_columns() -> None:
             "ward_no": "INTEGER",
             "ward": "VARCHAR(100)",
             "zone": "VARCHAR(60)",
+            "source": "VARCHAR(30)",
         },
     }
     inspector = inspect(engine)

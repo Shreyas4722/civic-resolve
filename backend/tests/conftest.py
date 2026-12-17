@@ -20,6 +20,9 @@ os.environ["GEMINI_API_KEY"] = ""
 os.environ["OPENAI_API_KEY"] = ""
 os.environ["FCC_BASE_URL"] = ""
 os.environ["SECRET_KEY"] = "test-only-secret-key-0123456789abcdefghijklmnop"
+# The tests are written around the eight small demo incidents; the BBMP sample data has
+# its own tests (test_bbmp_seed.py) in a separate database.
+os.environ["SEED_DATASET"] = "demo"
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pytest  # noqa: E402

@@ -1,17 +1,23 @@
-from app.database import engine, SessionLocal, Base
+from app.database import engine, SessionLocal, Base, add_missing_columns, setup_postgis
 from app.models.user import User, UserRole
 from app.models.department import Department
 from app.models.incident import Incident, IncidentReport
-from app.services.incidents import seed_demo_incidents
+from app.models.ward import Ward  # noqa: F401  (registers the table)
+from app.services import bbmp_seed
+from app.services import wards as ward_service
+from app.services.incidents import seed_sample_incidents
 from app.core.security import hash_password
 from app import taxonomy
 
 def seed_database():
     print("Creating tables if they do not exist...")
     Base.metadata.create_all(bind=engine)
+    add_missing_columns()
+    setup_postgis()
 
     db = SessionLocal()
     try:
+        ward_service.load_wards(db)
         # 1. Seed Departments
         # The 11 BBMP departments (app/data/bbmp/taxonomy.json); the app's original five
         # are removed.
@@ -87,26 +93,35 @@ def seed_database():
 
         db.commit()
 
-        # 3. Seed demo incidents and give the first five to the demo citizen,
-        #    so "My Reports" is not empty on a fresh install.
-        added = seed_demo_incidents(db)
-        print(f"Seeding demo incidents... {added} added")
+        # 3. Seed the sample incidents (SEED_DATASET: BBMP sample data or the eight demo
+        #    incidents) and give five to the demo citizen, so "My Reports" is not empty on
+        #    a fresh install. The demo field officer gets the South zone's active work.
+        added = seed_sample_incidents(db)
+        print(f"Seeding sample incidents... {added} added")
         citizen = db.query(User).filter(User.email == "citizen@civicresolve.in").first()
-        if citizen:
-            demo = (
+        if citizen and not db.query(Incident).filter(Incident.reporter_id == citizen.id).first():
+            samples = (
                 db.query(Incident)
-                .filter(Incident.reporter_id.is_(None), Incident.code.in_(
-                    ["INC-1042", "INC-1043", "INC-1044", "INC-1045", "INC-1046"]
-                ))
+                .filter(Incident.reporter_id.is_(None), Incident.source.in_(["demo", bbmp_seed.SOURCE]))
+                .order_by(Incident.created_at.desc() if bbmp_seed.already_imported(db) else Incident.id)
+                .limit(5)
                 .all()
             )
-            for incident in demo:
+            for incident in samples:
                 incident.reporter_id = citizen.id
-                db.query(IncidentReport).filter(
-                    IncidentReport.incident_id == incident.id,
-                    IncidentReport.reporter_id.is_(None),
-                ).update({"reporter_id": citizen.id})
+                first = (
+                    db.query(IncidentReport)
+                    .filter(IncidentReport.incident_id == incident.id)
+                    .order_by(IncidentReport.id)
+                    .first()
+                )
+                if first and first.reporter_id is None:
+                    first.reporter_id = citizen.id
             db.commit()
+            print(f"Gave {len(samples)} sample incidents to {citizen.email}")
+        handed = bbmp_seed.give_zone_to_officer(db)
+        if handed:
+            print(f"Gave {handed} {bbmp_seed.OFFICER_ZONE} zone incidents to the field officer")
 
         print("Database seeding completed successfully!")
     finally:

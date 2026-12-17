@@ -29,6 +29,7 @@ class Incident(Base):
     ward_no = Column(Integer, nullable=True, index=True)  # BBMP ward (nearest ward centre)
     ward = Column(String(100), nullable=True)
     zone = Column(String(60), nullable=True, index=True)
+    source = Column(String(30), nullable=True)  # "bbmp-sample" or "demo" for seeded data; empty for real reports
     map_x = Column(Float, nullable=True)  # position on the schematic city map, 0-100
     map_y = Column(Float, nullable=True)
     priority_score = Column(Integer, nullable=False, default=50)  # 0-100

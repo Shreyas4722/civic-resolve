@@ -84,6 +84,29 @@ def index_report(
         return False
 
 
+def remove_incident(incident_code: str) -> None:
+    """Remove all of an incident's reports from the vector database."""
+    col = _collection()
+    if col is None:
+        return
+    try:
+        col.delete(where={"incident_code": incident_code})
+    except Exception as e:
+        logger.warning(f"Could not remove {incident_code} ({type(e).__name__}: {e}).")
+
+
+def indexed_ids() -> set:
+    """The ids of every report already in the vector database."""
+    col = _collection()
+    if col is None:
+        return set()
+    try:
+        return set(col.get(include=[])["ids"])
+    except Exception as e:
+        logger.warning(f"Could not list indexed reports ({type(e).__name__}: {e}).")
+        return set()
+
+
 def set_incident_status(incident_code: str, status: str) -> None:
     """Keep the `open` flag in step with the incident's status."""
     col = _collection()

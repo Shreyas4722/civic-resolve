@@ -13,6 +13,7 @@ from app.models import User, Department, Incident, IncidentReport
 from app.ai import rag
 from app.database import SessionLocal
 from app.services import incidents as incident_service
+from app.services import bbmp_seed
 from app.services import wards as ward_service
 
 def _sync_complaint_index():
@@ -42,10 +43,11 @@ async def lifespan(app: FastAPI):
         incident_service.link_officers_by_name(db)
         incident_service.locate_demo_incidents(db)
         incident_service.rename_legacy_categories(db)
+        bbmp_seed.give_zone_to_officer(db)
     # Demo incidents, so a fresh database is not empty
     if settings.SEED_DEMO_INCIDENTS:
         with SessionLocal() as db:
-            incident_service.seed_demo_incidents(db)
+            incident_service.seed_sample_incidents(db)
     with SessionLocal() as db:
         ward_service.fill_missing_wards(db)  # incidents saved before wards existed
     # Build the knowledge index, then embed any stored reports that are missing from the
