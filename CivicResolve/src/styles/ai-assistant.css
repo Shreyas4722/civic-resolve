@@ -919,3 +919,30 @@
 .gem-spin {
   animation: ai-spin 0.9s linear infinite;
 }
+
+/* Location panel (opened by the Add Location / Change Location buttons) */
+.ai-location-panel {
+  padding: 12px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--card);
+  max-height: 55vh;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+.ai-location-head { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; font-size: 13px; }
+.ai-location-head span { color: #64748b; font-size: 12px; }
+.ai-location-panel .location-picker-map { height: 180px; min-height: 180px; }
+.ai-location-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+.ai-location-confirm {
+  background: var(--navy);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ai-location-confirm:disabled { opacity: 0.5; cursor: not-allowed; }
+.ai-location-selected { margin-top: 8px; font-size: 13px; color: #64748b; }
+.ai-location-selected b { color: var(--ink); }

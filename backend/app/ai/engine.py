@@ -47,6 +47,9 @@ def cosine_similarity(vec1: Counter, vec2: Counter) -> float:
         return 0.0
     return dot_product / (mag1 * mag2)
 
+# Button labels the chat sends when a citizen taps them; never a place name.
+LOCATION_BUTTON = re.compile(r"^\s*(add|change|set|pick)\s+location\s*$", re.IGNORECASE)
+
 class LocalCivicAIEngine:
     def __init__(self, dataset_path: str = DATASET_PATH):
         self.dataset_path = dataset_path
@@ -364,6 +367,23 @@ class LocalCivicAIEngine:
                     "intent": "cancel_report",
                     "action": "clear_draft",
                     "quick_replies": ["Report Pothole", "Waste Issue", "Emergency Helplines"],
+                }
+            # The "Add Location" / "Change Location" buttons are not a location:
+            # ask for one (the web app opens a location panel for these buttons).
+            elif LOCATION_BUTTON.match(text):
+                updated_draft = dict(active_draft)
+                updated_draft["loc"] = ""
+                updated_draft.pop("lat", None)
+                updated_draft.pop("lng", None)
+                return {
+                    "reply": (
+                        "📍 **Where is the problem?** Type a landmark or street "
+                        "(e.g. *'near Metro Pillar 128'* or *'5th Cross Koramangala'*)."
+                    ),
+                    "intent": "report_issue",
+                    "action": "draft_incident",
+                    "draft": updated_draft,
+                    "quick_replies": ["Add Location", "Discard"],
                 }
             # Providing location for draft that was missing location
             elif not active_draft.get("loc"):

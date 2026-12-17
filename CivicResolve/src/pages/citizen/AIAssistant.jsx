@@ -3,6 +3,10 @@ import Icon from '../../components/icons/Icon.jsx';
 import api from '../../services/api.js';
 import { GeminiSetupModal, GeminiStatusBadge } from '../../components/ai/GeminiSetup.jsx';
 import { useAuth } from '../../context/AuthContext.jsx';
+import LocationPicker from '../../components/map/LocationPicker.jsx';
+
+// Quick replies that open the location panel instead of being sent as a message.
+const LOCATION_BUTTON = /^\s*(add|change|set|pick)\s+location\s*$/i;
 
 /* ─── Markdown-lite renderer ────────────────────────────────────────────── */
 function renderMarkdown(text) {
@@ -154,6 +158,7 @@ function intentLabel(intent) {
     emergency_helpline: '📞 Helpline',
     confirm_report: '✅ Confirmed',
     cancel_report: '❌ Cancelled',
+    update_draft_location: '📍 Location added',
     greeting: '👋 Hello',
   };
   return map[intent] || intent;
@@ -212,6 +217,9 @@ export const AIAssistant = ({ c }) => {
   const [geminiStatus, setGeminiStatus] = useState(null);
   const [showGeminiSetup, setShowGeminiSetup] = useState(false);
   const [sessionId] = useState(() => Date.now().toString(36));
+  // Location panel: open while the citizen chooses where the problem is.
+  const [picking, setPicking] = useState(false);
+  const [picked, setPicked] = useState({ loc: '', lat: '', lng: '' });
 
   const endRef = useRef(null);
   const inputRef = useRef(null);
@@ -220,7 +228,7 @@ export const AIAssistant = ({ c }) => {
   // Scroll to bottom whenever messages change
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }, [msgs, loading]);
+  }, [msgs, loading, picking]);
 
   // Fetch AI engine stats + Gemini status on mount
   useEffect(() => {
@@ -247,6 +255,7 @@ export const AIAssistant = ({ c }) => {
       if (!trimmed || loading) return;
       setInput('');
       setError(null);
+      setPicking(false);
       inputRef.current?.focus();
 
       // Optimistically show user bubble
@@ -363,13 +372,56 @@ export const AIAssistant = ({ c }) => {
     }
   };
 
+  const openLocationPanel = () => {
+    setPicked({
+      loc: activeDraft?.loc || '',
+      lat: activeDraft?.lat ?? '',
+      lng: activeDraft?.lng ?? '',
+    });
+    setPicking(true);
+  };
+
+  // Put the chosen place into the draft, show the updated draft, and offer to submit.
+  const confirmLocation = () => {
+    const loc = (picked.loc || '').trim();
+    if (!loc || !activeDraft) return;
+    const updated = {
+      ...activeDraft,
+      loc,
+      lat: picked.lat === '' ? null : Number(picked.lat),
+      lng: picked.lng === '' ? null : Number(picked.lng),
+      title: `${activeDraft.cat || 'Civic issue'} at ${loc}`,
+    };
+    setActiveDraft(updated);
+    setPicking(false);
+    const userText = `📍 ${loc}`;
+    const botText =
+      `📍 **Location recorded:** *${loc}*\n\nHere is your updated draft. Would you like to **Submit** this report now?`;
+    historyRef.current.push({ sender: 'user', text: userText }, { sender: 'assistant', text: botText });
+    appendMsg({
+      id: `u-${Date.now()}`, role: 'user', text: userText, time: nowTime(),
+      draft: null, data: null, intent: null, quickReplies: [],
+    });
+    appendMsg({
+      id: `b-${Date.now()}`, role: 'bot', text: botText, intent: 'update_draft_location',
+      draft: updated, data: null, time: nowTime(),
+      quickReplies: ['Submit Report', 'Change Location', 'Discard'],
+    });
+  };
+
   const handleQuickReply = (text) => {
+    if (LOCATION_BUTTON.test(text) && activeDraft) {
+      openLocationPanel();
+      return;
+    }
+    setPicking(false);
     sendMessage(text);
   };
 
   const handleClearChat = () => {
     setMsgs([WELCOME]);
     setActiveDraft(null);
+    setPicking(false);
     historyRef.current = [];
     setError(null);
   };
@@ -465,6 +517,35 @@ export const AIAssistant = ({ c }) => {
         {loading && <TypingDots />}
         <div ref={endRef} />
       </div>
+
+      {/* ── Location panel ── */}
+      {picking && activeDraft && (
+        <div className="ai-location-panel" role="dialog" aria-label="Choose the location">
+          <div className="ai-location-head">
+            <strong>Where is the problem?</strong>
+            <span>Use your current location, search for a place, or tap the map and drag the pin.</span>
+          </div>
+          <LocationPicker value={picked} onChange={(v) => setPicked((p) => ({ ...p, ...v }))} notify={c.tst} />
+          <div className="ai-location-selected">
+            Selected: <b>{picked.loc || 'none yet'}</b>
+          </div>
+          <div className="ai-location-actions">
+            <button type="button" className="ai-qr-chip" onClick={() => setPicking(false)}>
+              Cancel
+            </button>
+            <button
+              type="button"
+              id="ai-location-confirm"
+              className="ai-location-confirm"
+              disabled={!picked.loc?.trim()}
+              onClick={confirmLocation}
+            >
+              Use this location
+            </button>
+          </div>
+          <div className="ai-hint">You can also type the landmark or street in the message box below.</div>
+        </div>
+      )}
 
       {/* ── Input area ── */}
       <div className="ai-input-area">
