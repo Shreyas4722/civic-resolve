@@ -2,7 +2,7 @@ import React from 'react';
 import StatCard from '../../components/common/StatCard.jsx';
 import BarChart from '../../components/common/BarChart.jsx';
 import IncidentTable from '../../components/incidents/IncidentTable.jsx';
-import { CATS, STAT, PRI, CL } from '../../data/constants.js';
+import { DEPTS, DEPT_COLOR, STAT, PRI, CL } from '../../data/constants.js';
 
 export const AuthorityOverview = ({ c }) => {
   const i = c.inc;
@@ -27,7 +27,7 @@ export const AuthorityOverview = ({ c }) => {
           c="#b45309"
         />
         <StatCard
-          l="Resolved today"
+          l="Resolved"
           v={i.filter((x) => x.status === 'Resolved').length}
           c="#15803d"
         />
@@ -35,14 +35,10 @@ export const AuthorityOverview = ({ c }) => {
 
       <div className="grid md:grid-cols-3 gap-3">
         <div className="card">
-          <b>By category</b>
+          <b>By department</b>
           <div className="mt-3">
             <BarChart
-              d={Object.keys(CATS).map((k) => [
-                k,
-                i.filter((x) => x.cat === k).length,
-                CATS[k][1],
-              ])}
+              d={DEPTS.map((d) => [d, i.filter((x) => x.dept === d).length, DEPT_COLOR[d]])}
             />
           </div>
         </div>

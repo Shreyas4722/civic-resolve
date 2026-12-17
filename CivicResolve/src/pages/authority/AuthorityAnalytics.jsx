@@ -64,14 +64,13 @@ export const AuthorityAnalytics = ({ c }) => {
         </div>
 
         <div className="card">
-          <b>Category distribution</b>
+          <b>Most reported categories (top 10 of 40)</b>
           <div className="mt-3">
             <BarChart
-              d={Object.keys(CATS).map((k) => [
-                k,
-                i.filter((x) => x.cat === k).length,
-                CATS[k][1],
-              ])}
+              d={Object.keys(CATS)
+                .map((k) => [k, i.filter((x) => x.cat === k).length, CATS[k][1]])
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10)}
             />
           </div>
         </div>

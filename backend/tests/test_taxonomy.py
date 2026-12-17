@@ -44,3 +44,11 @@ def test_old_incidents_are_renamed(client, authority):
     assert inc["category"] == "Pothole"
     assert inc["department"] == "Roads and Infrastructure"
     assert "renamed from Road Damage" in inc["history"][-1][1]
+
+
+def test_frontend_copy_matches():
+    """The frontend reads CivicResolve/src/data/taxonomy.json; it must equal the backend's."""
+    frontend = taxonomy.TAXONOMY_PATH.parents[3].parent / "CivicResolve" / "src" / "data" / "taxonomy.json"
+    assert frontend.read_text(encoding="utf-8") == taxonomy.TAXONOMY_PATH.read_text(encoding="utf-8"), (
+        "Copy backend/app/data/bbmp/taxonomy.json to CivicResolve/src/data/taxonomy.json"
+    )

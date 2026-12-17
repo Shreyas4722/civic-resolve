@@ -7,7 +7,7 @@ export const BarChart = ({ d }) => {
     <div className="grid gap-2">
       {d.map(([l, v, c]) => (
         <div key={l} className="flex items-center gap-2">
-          <span className="mut w-24 shrink-0 truncate" style={{ fontSize: 12 }}>
+          <span className="mut w-36 shrink-0 truncate" style={{ fontSize: 12 }} title={l}>
             {l}
           </span>
           <div

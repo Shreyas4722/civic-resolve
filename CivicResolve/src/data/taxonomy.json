@@ -1,0 +1,650 @@
+{
+  "source": "CivicResolve training data pack, built from BBMP citizen grievances (Vonter/bbmp-citizen-grievances, ODbL 1.0). See README.md in this folder.",
+  "departments": [
+    {
+      "name": "Advertisement",
+      "code": "ADV",
+      "color": "#db2777",
+      "description": "Banners, flex boards and hoardings"
+    },
+    {
+      "name": "Animal Husbandry",
+      "code": "ANH",
+      "color": "#a16207",
+      "description": "Stray and injured animals, dog bites"
+    },
+    {
+      "name": "Electrical",
+      "code": "ELE",
+      "color": "#ca8a04",
+      "description": "Streetlights, junction boxes and live wires"
+    },
+    {
+      "name": "Forest and Trees",
+      "code": "FOR",
+      "color": "#15803d",
+      "description": "Fallen trees, branches, snakes, monkeys and birds"
+    },
+    {
+      "name": "Health",
+      "code": "HLT",
+      "color": "#dc2626",
+      "description": "Mosquitoes, dengue, pollution and eateries"
+    },
+    {
+      "name": "Parks and Lakes",
+      "code": "PKL",
+      "color": "#0891b2",
+      "description": "Parks and lakes"
+    },
+    {
+      "name": "Roads and Infrastructure",
+      "code": "RDS",
+      "color": "#ea580c",
+      "description": "Potholes, footpaths, road cuttings, roadside drains and debris"
+    },
+    {
+      "name": "Sanitation",
+      "code": "SAN",
+      "color": "#64748b",
+      "description": "Public toilets and public urination"
+    },
+    {
+      "name": "Solid Waste Management",
+      "code": "SWM",
+      "color": "#7c3aed",
+      "description": "Garbage collection, dumps, burning and sweeping"
+    },
+    {
+      "name": "Storm Water Drain",
+      "code": "SWD",
+      "color": "#1d4ed8",
+      "description": "Storm water drains, overflow and sewage"
+    },
+    {
+      "name": "Town Planning",
+      "code": "TPL",
+      "color": "#0f766e",
+      "description": "Unauthorised construction and construction noise"
+    }
+  ],
+  "categories": [
+    {
+      "key": "illegal_banner",
+      "name": "Illegal banner or flex",
+      "department": "Advertisement",
+      "priority": "low",
+      "sla_hours": 168,
+      "bbmp_subcategories": [
+        "Flex and banners"
+      ],
+      "bbmp_grievances": 5106,
+      "seasonality_pct": null
+    },
+    {
+      "key": "unsafe_hoarding",
+      "name": "Unsafe hoarding",
+      "department": "Advertisement",
+      "priority": "high",
+      "sla_hours": 24,
+      "bbmp_subcategories": [
+        "Unsafe Hoardings"
+      ],
+      "bbmp_grievances": 674,
+      "seasonality_pct": null
+    },
+    {
+      "key": "dog_bite",
+      "name": "Dog bite",
+      "department": "Animal Husbandry",
+      "priority": "high",
+      "sla_hours": 24,
+      "bbmp_subcategories": [
+        "Stray/Rabid dog bite"
+      ],
+      "bbmp_grievances": 4821,
+      "seasonality_pct": null
+    },
+    {
+      "key": "injured_animal",
+      "name": "Injured animal",
+      "department": "Animal Husbandry",
+      "priority": "high",
+      "sla_hours": 24,
+      "bbmp_subcategories": [
+        "Animal Rescue - Not well - Requires attention",
+        "Fatally injured - Needs immediate attention"
+      ],
+      "bbmp_grievances": 8191,
+      "seasonality_pct": null
+    },
+    {
+      "key": "stray_cattle",
+      "name": "Stray cattle",
+      "department": "Animal Husbandry",
+      "priority": "low",
+      "sla_hours": 168,
+      "bbmp_subcategories": [
+        "Stray cattle related complaints"
+      ],
+      "bbmp_grievances": 1984,
+      "seasonality_pct": null
+    },
+    {
+      "key": "stray_dog_menace",
+      "name": "Stray dog menace",
+      "department": "Animal Husbandry",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Stray dog related complaints",
+        "Animal birth control/neutering of stray dogs",
+        "Anti Rabies Vaccination of stray dogs",
+        "shifting of the street dogs to other places"
+      ],
+      "bbmp_grievances": 35494,
+      "seasonality_pct": null
+    },
+    {
+      "key": "new_streetlight_required",
+      "name": "New streetlight required",
+      "department": "Electrical",
+      "priority": "low",
+      "sla_hours": 168,
+      "bbmp_subcategories": [
+        "Requirement For New Street Lights"
+      ],
+      "bbmp_grievances": 10543,
+      "seasonality_pct": null
+    },
+    {
+      "key": "open_junction_box_live_wire",
+      "name": "Open junction box or live wire",
+      "department": "Electrical",
+      "priority": "high",
+      "sla_hours": 24,
+      "bbmp_subcategories": [
+        "Open Electrical Junction Box",
+        "Earthing Issue relate to Electric Poles/Panel Boards"
+      ],
+      "bbmp_grievances": 3947,
+      "seasonality_pct": null
+    },
+    {
+      "key": "streetlight_not_working",
+      "name": "Streetlight not working",
+      "department": "Electrical",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Street Light Not Working"
+      ],
+      "bbmp_grievances": 429248,
+      "seasonality_pct": [
+        6.8,
+        6.6,
+        7.1,
+        6.5,
+        8.8,
+        9.4,
+        9.3,
+        9.4,
+        9.5,
+        10.0,
+        9.0,
+        7.5
+      ]
+    },
+    {
+      "key": "streetlight_on_daytime",
+      "name": "Streetlight on during the day",
+      "department": "Electrical",
+      "priority": "low",
+      "sla_hours": 168,
+      "bbmp_subcategories": [
+        "Street Lights Switched On During Day Time"
+      ],
+      "bbmp_grievances": 7196,
+      "seasonality_pct": null
+    },
+    {
+      "key": "fallen_tree",
+      "name": "Fallen tree",
+      "department": "Forest and Trees",
+      "priority": "high",
+      "sla_hours": 24,
+      "bbmp_subcategories": [
+        "Removal of dead/fallen trees"
+      ],
+      "bbmp_grievances": 28412,
+      "seasonality_pct": [
+        2.1,
+        2.7,
+        6.0,
+        6.7,
+        23.2,
+        17.1,
+        10.2,
+        9.1,
+        8.2,
+        7.8,
+        4.2,
+        2.7
+      ]
+    },
+    {
+      "key": "snake_monkey_bird",
+      "name": "Snake, monkey or bird",
+      "department": "Forest and Trees",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Issues related Snakes/Birds/Monkeys"
+      ],
+      "bbmp_grievances": 3520,
+      "seasonality_pct": null
+    },
+    {
+      "key": "tree_branch_obstruction",
+      "name": "Tree branches obstructing",
+      "department": "Forest and Trees",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "obstructions Branches / Trees."
+      ],
+      "bbmp_grievances": 30423,
+      "seasonality_pct": null
+    },
+    {
+      "key": "air_noise_pollution",
+      "name": "Air or noise pollution",
+      "department": "Health",
+      "priority": "low",
+      "sla_hours": 168,
+      "bbmp_subcategories": [
+        "Air/Noise pollution"
+      ],
+      "bbmp_grievances": 6164,
+      "seasonality_pct": null
+    },
+    {
+      "key": "dengue_case_reported",
+      "name": "Dengue case reported",
+      "department": "Health",
+      "priority": "high",
+      "sla_hours": 24,
+      "bbmp_subcategories": [
+        "Dengue positive"
+      ],
+      "bbmp_grievances": 17756,
+      "seasonality_pct": [
+        1.7,
+        1.1,
+        0.7,
+        1.3,
+        2.3,
+        4.0,
+        19.5,
+        21.2,
+        18.4,
+        15.2,
+        10.8,
+        3.8
+      ]
+    },
+    {
+      "key": "mosquito_menace",
+      "name": "Mosquito menace",
+      "department": "Health",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Increase in mosquito density",
+        "Fogging",
+        "Spraying"
+      ],
+      "bbmp_grievances": 18783,
+      "seasonality_pct": [
+        2.7,
+        4.6,
+        9.7,
+        9.1,
+        9.7,
+        13.1,
+        13.5,
+        13.6,
+        8.6,
+        7.1,
+        5.0,
+        3.3
+      ]
+    },
+    {
+      "key": "unhygienic_eatery",
+      "name": "Unhygienic eatery",
+      "department": "Health",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Unhygienic premises in Hotel etc",
+        "Mutton/Chicken/fish stall Unhygienic maintenance"
+      ],
+      "bbmp_grievances": 3178,
+      "seasonality_pct": null
+    },
+    {
+      "key": "lake_pollution",
+      "name": "Lake pollution",
+      "department": "Parks and Lakes",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Lake not maintained properly"
+      ],
+      "bbmp_grievances": 1221,
+      "seasonality_pct": null
+    },
+    {
+      "key": "park_maintenance",
+      "name": "Park maintenance",
+      "department": "Parks and Lakes",
+      "priority": "low",
+      "sla_hours": 168,
+      "bbmp_subcategories": [
+        "Issues Related to Parks/Medians/Circles/Island.",
+        "Gym/Children Play equipment in the parks",
+        "Environmental protection"
+      ],
+      "bbmp_grievances": 5757,
+      "seasonality_pct": null
+    },
+    {
+      "key": "construction_debris",
+      "name": "Construction debris on road",
+      "department": "Roads and Infrastructure",
+      "priority": "low",
+      "sla_hours": 168,
+      "bbmp_subcategories": [
+        "Debris Removal / Construction Material"
+      ],
+      "bbmp_grievances": 26760,
+      "seasonality_pct": null
+    },
+    {
+      "key": "footpath_damaged",
+      "name": "Damaged footpath",
+      "department": "Roads and Infrastructure",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Footpath"
+      ],
+      "bbmp_grievances": 14018,
+      "seasonality_pct": null
+    },
+    {
+      "key": "footpath_encroachment",
+      "name": "Footpath encroachment",
+      "department": "Roads and Infrastructure",
+      "priority": "low",
+      "sla_hours": 168,
+      "bbmp_subcategories": [
+        "footpath encroachment",
+        "Encroachment"
+      ],
+      "bbmp_grievances": 26757,
+      "seasonality_pct": null
+    },
+    {
+      "key": "overhanging_cables",
+      "name": "Overhanging cables",
+      "department": "Roads and Infrastructure",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Overhanging cables"
+      ],
+      "bbmp_grievances": 1914,
+      "seasonality_pct": null
+    },
+    {
+      "key": "pothole",
+      "name": "Pothole",
+      "department": "Roads and Infrastructure",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Potholes"
+      ],
+      "bbmp_grievances": 54005,
+      "seasonality_pct": [
+        5.0,
+        6.1,
+        5.6,
+        4.2,
+        7.6,
+        8.8,
+        8.8,
+        13.4,
+        12.1,
+        12.1,
+        9.0,
+        7.3
+      ]
+    },
+    {
+      "key": "road_cutting_not_restored",
+      "name": "Road cutting not restored",
+      "department": "Roads and Infrastructure",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Road cutting",
+        "Without permission digging of road"
+      ],
+      "bbmp_grievances": 15391,
+      "seasonality_pct": null
+    },
+    {
+      "key": "roadside_drain_blocked",
+      "name": "Roadside drain blocked",
+      "department": "Roads and Infrastructure",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Road side drains"
+      ],
+      "bbmp_grievances": 36593,
+      "seasonality_pct": null
+    },
+    {
+      "key": "water_leakage_on_road",
+      "name": "Water leakage on road",
+      "department": "Roads and Infrastructure",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "water leakage on road",
+        "Water related issue"
+      ],
+      "bbmp_grievances": 3594,
+      "seasonality_pct": null
+    },
+    {
+      "key": "water_stagnation",
+      "name": "Water stagnation",
+      "department": "Roads and Infrastructure",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "water stagnation"
+      ],
+      "bbmp_grievances": 11857,
+      "seasonality_pct": [
+        2.3,
+        2.4,
+        4.1,
+        4.4,
+        18.9,
+        9.7,
+        8.1,
+        11.2,
+        12.8,
+        16.8,
+        5.4,
+        3.9
+      ]
+    },
+    {
+      "key": "public_toilet_issue",
+      "name": "Public toilet problem",
+      "department": "Sanitation",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Public toilet(s) blockage"
+      ],
+      "bbmp_grievances": 898,
+      "seasonality_pct": null
+    },
+    {
+      "key": "public_urination",
+      "name": "Public urination",
+      "department": "Sanitation",
+      "priority": "low",
+      "sla_hours": 168,
+      "bbmp_subcategories": [
+        "Urination in Public/Open Defecation"
+      ],
+      "bbmp_grievances": 2165,
+      "seasonality_pct": null
+    },
+    {
+      "key": "dead_animal",
+      "name": "Dead animal",
+      "department": "Solid Waste Management",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Dead animal(s)"
+      ],
+      "bbmp_grievances": 14943,
+      "seasonality_pct": null
+    },
+    {
+      "key": "dustbin_overflow",
+      "name": "Dustbin overflowing",
+      "department": "Solid Waste Management",
+      "priority": "low",
+      "sla_hours": 168,
+      "bbmp_subcategories": [
+        "Public dustbins not cleaned",
+        "Segregation of waste is not done"
+      ],
+      "bbmp_grievances": 5045,
+      "seasonality_pct": null
+    },
+    {
+      "key": "garbage_burning",
+      "name": "Garbage burning",
+      "department": "Solid Waste Management",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Burning of Garbage in Open Space"
+      ],
+      "bbmp_grievances": 10595,
+      "seasonality_pct": null
+    },
+    {
+      "key": "garbage_dump",
+      "name": "Garbage dump",
+      "department": "Solid Waste Management",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Garbage dump",
+        "Garbage transfer not as per norms & area not kept clean"
+      ],
+      "bbmp_grievances": 156226,
+      "seasonality_pct": null
+    },
+    {
+      "key": "garbage_vehicle_not_arrived",
+      "name": "Garbage vehicle not arrived",
+      "department": "Solid Waste Management",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Garbage vehicle not arrived"
+      ],
+      "bbmp_grievances": 147813,
+      "seasonality_pct": null
+    },
+    {
+      "key": "sweeping_not_done",
+      "name": "Sweeping not done",
+      "department": "Solid Waste Management",
+      "priority": "low",
+      "sla_hours": 168,
+      "bbmp_subcategories": [
+        "Sweeping not done"
+      ],
+      "bbmp_grievances": 33633,
+      "seasonality_pct": null
+    },
+    {
+      "key": "sewage_in_drain",
+      "name": "Sewage in storm drain",
+      "department": "Storm Water Drain",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Sewerage water left in SWD",
+        "Sewage inflow to lake"
+      ],
+      "bbmp_grievances": 3204,
+      "seasonality_pct": null
+    },
+    {
+      "key": "swd_blocked_overflow",
+      "name": "Storm water drain blocked or overflowing",
+      "department": "Storm Water Drain",
+      "priority": "medium",
+      "sla_hours": 72,
+      "bbmp_subcategories": [
+        "Maintenance of SWD",
+        "Garbage thrown in storm water drain"
+      ],
+      "bbmp_grievances": 6473,
+      "seasonality_pct": null
+    },
+    {
+      "key": "construction_noise",
+      "name": "Construction noise",
+      "department": "Town Planning",
+      "priority": "low",
+      "sla_hours": 168,
+      "bbmp_subcategories": [
+        "Noise during Building Construction"
+      ],
+      "bbmp_grievances": 919,
+      "seasonality_pct": null
+    },
+    {
+      "key": "unauthorized_construction",
+      "name": "Unauthorised construction",
+      "department": "Town Planning",
+      "priority": "low",
+      "sla_hours": 168,
+      "bbmp_subcategories": [
+        "UnAuthorised Constructions",
+        "UnAuthorised Building Constructions",
+        "Construction not done as per approved plan (Building Bye Law Violations)"
+      ],
+      "bbmp_grievances": 11298,
+      "seasonality_pct": null
+    }
+  ]
+}

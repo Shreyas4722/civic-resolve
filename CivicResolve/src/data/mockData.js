@@ -50,14 +50,14 @@ export const makeIncident = (a) => {
 };
 
 export const initialIncidentsRaw = [
-  ['INC-1042', 'Large pothole on Main Road', 'Road Damage', 'BTM Layout, Bengaluru', 34, 22, 'High', 'In Progress', 'Rahul Verma', '2026-09-22', 1, 82, 94, 18],
-  ['INC-1043', 'Garbage accumulation near market', 'Waste', 'Koramangala 5th Block', 58, 30, 'Medium', 'Assigned', 'Priya Nair', '2026-09-21', 1, 55, 91, 12],
-  ['INC-1044', 'Broken streetlight on 80 Feet Road', 'Streetlight', 'Indiranagar', 70, 14, 'Medium', 'Pending', '', '2026-09-23', 1, 48, 88, 31],
-  ['INC-1045', 'Water leakage from main pipeline', 'Water', 'HSR Layout Sector 2', 46, 44, 'High', 'Assigned', 'Imran Sheikh', '2026-09-20', 1, 76, 93, 9],
-  ['INC-1046', 'Blocked drainage outside apartment', 'Drainage', 'Electronic City Phase 1', 80, 50, 'High', 'Resolved', 'Anita Rao', '2026-09-15', 1, 71, 90, 22],
-  ['INC-1047', 'Waterlogging on service road', 'Flooding', 'Silk Board Junction', 52, 52, 'Critical', 'In Progress', 'Rahul Verma', '2026-09-23', 0, 94, 96, 41],
-  ['INC-1048', 'Road surface cracked near school', 'Road Damage', 'Jayanagar 4th Block', 22, 40, 'Low', 'Pending', '', '2026-09-24', 0, 30, 85, 6],
-  ['INC-1049', 'Overflowing bins at bus stop', 'Waste', 'Whitefield Main Road', 90, 20, 'Medium', 'Closed', 'Priya Nair', '2026-09-10', 0, 50, 89, 15],
+  ['INC-1042', 'Large pothole on Main Road', 'Pothole', 'BTM Layout, Bengaluru', 34, 22, 'High', 'In Progress', 'Rahul Verma', '2026-09-22', 1, 82, 94, 18],
+  ['INC-1043', 'Garbage accumulation near market', 'Garbage dump', 'Koramangala 5th Block', 58, 30, 'Medium', 'Assigned', 'Priya Nair', '2026-09-21', 1, 55, 91, 12],
+  ['INC-1044', 'Broken streetlight on 80 Feet Road', 'Streetlight not working', 'Indiranagar', 70, 14, 'Medium', 'Pending', '', '2026-09-23', 1, 48, 88, 31],
+  ['INC-1045', 'Water leakage from main pipeline', 'Water leakage on road', 'HSR Layout Sector 2', 46, 44, 'High', 'Assigned', 'Imran Sheikh', '2026-09-20', 1, 76, 93, 9],
+  ['INC-1046', 'Blocked drainage outside apartment', 'Roadside drain blocked', 'Electronic City Phase 1', 80, 50, 'High', 'Resolved', 'Anita Rao', '2026-09-15', 1, 71, 90, 22],
+  ['INC-1047', 'Waterlogging on service road', 'Water stagnation', 'Silk Board Junction', 52, 52, 'Critical', 'In Progress', 'Rahul Verma', '2026-09-23', 0, 94, 96, 41],
+  ['INC-1048', 'Road surface cracked near school', 'Pothole', 'Jayanagar 4th Block', 22, 40, 'Low', 'Pending', '', '2026-09-24', 0, 30, 85, 6],
+  ['INC-1049', 'Overflowing bins at bus stop', 'Garbage dump', 'Whitefield Main Road', 90, 20, 'Medium', 'Closed', 'Priya Nair', '2026-09-10', 0, 50, 89, 15],
 ];
 
 export const initialNotifications = [

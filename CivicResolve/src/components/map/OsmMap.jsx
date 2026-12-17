@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
-import { CATS } from '../../data/constants.js';
+import { colorFor } from '../../data/constants.js';
 import { BENGALURU } from './googleMaps.js';
 import { OSM_ATTRIBUTION, OSM_TILES } from './osm.js';
 
@@ -100,7 +100,7 @@ export function OsmIncidentMap({ items = [], onPick, heat = false, tall = false,
         radius: 7,
         color: '#ffffff',
         weight: 2,
-        fillColor: CATS[incident.cat ?? incident.category]?.[1] || '#0f766e',
+        fillColor: colorFor(incident),
         fillOpacity: 1,
       })
         .bindTooltip(incident.title || incident.id)

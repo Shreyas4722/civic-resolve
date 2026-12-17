@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Icon from '../icons/Icon.jsx';
 import Badge from '../common/Badge.jsx';
 import Select from '../common/Select.jsx';
@@ -6,9 +6,20 @@ import Timeline from '../common/Timeline.jsx';
 import IncidentMap from '../map/IncidentMap.jsx';
 import { PRI, STAT, DEPTS, OFFS } from '../../data/constants.js';
 import { formatDate } from '../../utils/formatters.js';
+import api from '../../services/api.js';
 
 export const IncidentDetail = ({ i, c, manage, back }) => {
   const [note, setNote] = useState('');
+  // The real field officer accounts, so assigning one gives that officer the task.
+  // The fixed sample names are used only when the list cannot be loaded (offline mode).
+  const [officers, setOfficers] = useState(null);
+  useEffect(() => {
+    if (!manage) return;
+    api
+      .getFieldOfficers()
+      .then((list) => setOfficers(list.map((o) => o.full_name)))
+      .catch(() => setOfficers(null));
+  }, [manage]);
 
   if (!i) {
     return (
@@ -54,6 +65,7 @@ export const IncidentDetail = ({ i, c, manage, back }) => {
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
               {F('Category', i.cat)}
               {F('Location', i.loc)}
+              {F('Ward', i.ward ? `${i.ward} (${i.zone} zone)` : '')}
               {F('Submitted', formatDate(i.date))}
               {F('Department', i.dept)}
               {F('Officer', i.officer)}
@@ -109,7 +121,9 @@ export const IncidentDetail = ({ i, c, manage, back }) => {
                       l="Officer"
                       v={i.officer}
                       all="Unassigned"
-                      o={OFFS}
+                      o={[
+                        ...new Set([...(officers || OFFS), ...(i.officer ? [i.officer] : [])]),
+                      ]}
                       set={(v) => v && c.act('assignOfficer', i.id, v)}
                     />
                   </div>

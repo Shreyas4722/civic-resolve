@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import Icon from '../../components/icons/Icon.jsx';
 import Badge from '../../components/common/Badge.jsx';
 import LocationPicker from '../../components/map/LocationPicker.jsx';
-import { CATS, PRI } from '../../data/constants.js';
+import { CATS_BY_DEPT, PRI } from '../../data/constants.js';
 import api from '../../services/api.js';
 import { MAP_PROVIDER } from '../../components/map/googleMaps.js';
 import { addressFor } from '../../components/map/osm.js';
@@ -70,6 +70,24 @@ export const ReportIssue = ({ c }) => {
   const [drag, setDrag] = useState(false);
 
   const set = (k, v) => setF((p) => ({ ...p, [k]: v }));
+  const [suggesting, setSuggesting] = useState(false);
+  const [hint, setHint] = useState('');
+
+  // The trained classifier picks one of BBMP's 40 categories from the description.
+  const suggest = async () => {
+    setSuggesting(true);
+    const r = await api.suggestCategory(f.title, f.desc);
+    setSuggesting(false);
+    if (!r) {
+      setHint('No suggestion available right now; please choose a category.');
+      return;
+    }
+    set('cat', r.category);
+    setHint(
+      `Suggested: ${r.category} (${r.department}), ${Math.round(r.confidence * 100)}% confident. ` +
+        'Change it if it is wrong.'
+    );
+  };
   const names = ['Describe', 'Evidence', 'Location', 'Severity', 'Review'];
 
   const val = () => {
@@ -233,29 +251,36 @@ export const ReportIssue = ({ c }) => {
               {er.desc && <div className="err">{er.desc}</div>}
             </div>
             <div>
-              <label className="lbl">Category</label>
-              <div className="flex flex-wrap gap-2">
-                {Object.keys(CATS).map((k) => (
-                  <button
-                    key={k}
-                    type="button"
-                    className="btn2"
-                    aria-pressed={f.cat === k}
-                    style={
-                      f.cat === k
-                        ? {
-                            background: 'var(--accbg)',
-                            borderColor: 'var(--acc)',
-                            color: 'var(--acc)',
-                          }
-                        : {}
-                    }
-                    onClick={() => set('cat', k)}
-                  >
-                    {k}
-                  </button>
-                ))}
+              <label className="lbl" htmlFor="report-category">Category</label>
+              <div className="flex flex-wrap gap-2 items-center">
+                <select
+                  id="report-category"
+                  className="inp"
+                  style={{ flex: '1 1 260px' }}
+                  value={f.cat}
+                  onChange={(e) => set('cat', e.target.value)}
+                >
+                  <option value="">Choose a category</option>
+                  {CATS_BY_DEPT.map(([dept, names]) => (
+                    <optgroup key={dept} label={dept}>
+                      {names.map((n) => (
+                        <option key={n} value={n}>
+                          {n}
+                        </option>
+                      ))}
+                    </optgroup>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className="btn2"
+                  disabled={suggesting || f.desc.trim().length < 15}
+                  onClick={suggest}
+                >
+                  {suggesting ? 'Suggesting…' : 'Suggest from my description'}
+                </button>
               </div>
+              {hint && <div className="mut" style={{ fontSize: 12, marginTop: 4 }}>{hint}</div>}
               {er.cat && <div className="err">{er.cat}</div>}
             </div>
           </>

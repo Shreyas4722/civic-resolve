@@ -7,7 +7,7 @@ import {
   useApiLoadingStatus,
   useMap,
 } from '@vis.gl/react-google-maps';
-import { CATS } from '../../data/constants.js';
+import { colorFor } from '../../data/constants.js';
 import { BENGALURU, DARK_MAP_STYLES, GOOGLE_MAPS_API_KEY } from './googleMaps.js';
 
 
@@ -126,7 +126,7 @@ function IncidentMapContents({ items, onPick, heat, onLoaded, single }) {
     >
       {heat && points.length > 0 && <IncidentHeatmap points={points} />}
       {points.map(({ incident, position }) => {
-        const color = CATS[incident.cat ?? incident.category]?.[1] || '#0f766e';
+        const color = colorFor(incident);
         return (
           <Marker
             key={incident.id}

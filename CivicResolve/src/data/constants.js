@@ -1,19 +1,31 @@
-export const CATS = {
-  'Road Damage': ['Roads', '#b45309'],
-  Waste: ['Solid Waste', '#7c3aed'],
-  Streetlight: ['Electricity', '#ca8a04'],
-  Water: ['Water Supply', '#0369a1'],
-  Drainage: ['Storm Drains', '#0f766e'],
-  Flooding: ['Storm Drains', '#1d4ed8'],
-};
+import taxonomy from './taxonomy.json';
 
-export const DEPTS = [
-  'Roads',
-  'Solid Waste',
-  'Electricity',
-  'Water Supply',
-  'Storm Drains',
-];
+// BBMP's 40 complaint categories and 11 departments. taxonomy.json is a copy of
+// backend/app/data/bbmp/taxonomy.json; a backend test checks the two are identical.
+export const TAXONOMY = taxonomy;
+
+// Department name -> colour. Categories use their department's colour on maps and
+// charts: 40 different colours could not be told apart.
+export const DEPT_COLOR = Object.fromEntries(taxonomy.departments.map((d) => [d.name, d.color]));
+
+export const DEPTS = taxonomy.departments.map((d) => d.name);
+
+// Category name -> [department, colour]
+export const CATS = Object.fromEntries(
+  taxonomy.categories.map((c) => [c.name, [c.department, DEPT_COLOR[c.department]]])
+);
+
+// [[department, [category names]], ...] for grouped pickers
+export const CATS_BY_DEPT = DEPTS.map((d) => [
+  d,
+  taxonomy.categories.filter((c) => c.department === d).map((c) => c.name),
+]);
+
+// The colour for an incident's dot or bar, from its category or department.
+export const colorFor = (incident) =>
+  CATS[incident.cat ?? incident.category]?.[1] ||
+  DEPT_COLOR[incident.dept ?? incident.department] ||
+  '#0f766e';
 
 export const OFFS = [
   'Rahul Verma',

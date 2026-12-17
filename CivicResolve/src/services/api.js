@@ -79,6 +79,8 @@ const toUiIncident = (i) => ({
   officer: i.officer || '',
   officerId: i.officer_id ?? null,
   dept: i.department,
+  ward: i.ward || '',
+  zone: i.zone || '',
   date: (i.created_at || '').slice(0, 10),
   mine: i.mine ? 1 : 0,
   score: i.priority_score,
@@ -205,6 +207,21 @@ export const api = {
   },
 
   getNotifications: () => wait(NT.map((x) => ({ ...x }))),
+
+  // Asks the backend's classifier which category a draft report belongs to. Nothing is
+  // saved. Returns { category, department, confidence } or null when it cannot answer.
+  suggestCategory: async (title, desc) => {
+    if (!useBackend()) return null;
+    try {
+      const r = await request('/incidents/analyse', {
+        method: 'POST',
+        body: JSON.stringify({ title: title || '', description: desc || title || '' }),
+      });
+      return { category: r.category, department: r.department, confidence: r.confidence };
+    } catch {
+      return null;
+    }
+  },
 
   // Sends the report through the backend pipeline: classify -> duplicate check ->
   // prioritize -> route. A report that repeats an open incident is merged into it;
