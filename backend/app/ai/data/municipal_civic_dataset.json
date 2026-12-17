@@ -334,6 +334,11 @@
       "question": "What should I do if a live high-voltage electric wire snaps on the road?",
       "keywords": ["live wire emergency", "snapped wire", "electric shock on road", "wire fallen"],
       "answer": "Keep a safe perimeter of at least 10 meters (30 feet) away from the cable. Do not touch water puddles nearby. Call 1912 (Electricity Board) or 112 (Police Emergency) immediately. You can also report it here with the exact landmark to trigger critical alert dispatch."
+    },
+    {
+      "question": "There is no water supply in my area, or a sewage line is overflowing. Who handles it?",
+      "keywords": ["no water supply", "water outage", "drinking water", "sewage overflow", "bwssb"],
+      "answer": "Drinking water supply and sewerage lines in Bengaluru are run by BWSSB (the water board), not BBMP, so they are not one of BBMP's complaint categories. Call the BWSSB helpline 1916 (toll-free, 24x7) for no water supply, low pressure, contaminated water or sewage overflow. Water leaking onto a road, or water stagnating on a road, can be reported here."
     }
   ],
   "training_intents": [

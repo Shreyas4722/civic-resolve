@@ -1,0 +1,244 @@
+ward_no,ward_name,zone,lat,lon,area_km2
+1,Kempegowda,Yelahanka,13.115076,77.599161,10.41
+2,Chowdeswari,Yelahanka,13.121913,77.578892,7.0
+3,Someshwara,Yelahanka,13.103724,77.574374,3.89
+4,Atturu Layout,Yelahanka,13.095731,77.555048,5.17
+5,Yelahanka Satellite Town,Yelahanka,13.091345,77.587716,4.07
+17,Shettihalli,Yelahanka,13.064464,77.513493,6.53
+20,Mallasandra,Dasarahalli,13.054804,77.515264,1.22
+59,Mattikere,Yelahanka,13.032896,77.561135,0.91
+60,Aramane Nagara,East,13.015332,77.577051,7.51
+61,Malleswaram,West,13.014428,77.561628,1.82
+37,Chanakya,Yelahanka,13.025463,77.555142,0.54
+41,Peenya,East,13.028391,77.52682,2.88
+23,Nelagadderanahalli,Dasarahalli,13.022592,77.505607,4.69
+53,Nandini Layout,West,13.015885,77.535036,0.96
+50,Marappana Palya,West,13.017752,77.54634,1.91
+62,Subramanya Nagar,West,13.007002,77.557133,0.95
+64,Kadu Malleshwara,West,13.002375,77.568511,1.37
+65,Rajamahal Guttahalli,East,13.00138,77.579092,0.72
+119,New Bayappanahalli,East,12.989132,77.631091,3.67
+132,Dattatreya Temple,West,12.996543,77.574164,0.72
+134,Subhash Nagar,West,12.982608,77.568729,1.32
+63,Gayithri Nagar,West,12.997427,77.560516,0.65
+26,Hegganahalli,Dasarahalli,13.003193,77.50905,1.51
+27,Sunkadakatte,Dasarahalli,12.997855,77.501048,1.25
+45,Vijayanagara Krishnadevaraya,West,12.98516,77.515269,2.97
+56,Shankar Matt,West,12.997595,77.533632,0.75
+57,Shakthi Ganapathi Nagar,West,12.993852,77.530966,0.67
+58,Vrisabhavathi Nagar,West,12.988873,77.525938,0.79
+145,Kamakshipalya,West,12.986987,77.534276,1.0
+144,Basaveshwara Nagar,West,12.991526,77.542491,0.84
+143,Shivanagara,West,12.988242,77.549704,0.74
+141,Rajaji Nagar,West,12.994213,77.550776,0.83
+142,Sriramamandir,West,12.983751,77.555927,1.06
+140,Prakash Nagar,West,12.993128,77.558243,0.57
+139,Dayananda Nagar,West,12.991084,77.564235,0.45
+135,Okalipuram,West,12.982813,77.563861,0.83
+133,Gandhinagar,West,12.981299,77.575763,1.93
+130,Bharathi Nagar,East,12.988908,77.610615,0.67
+131,Ulsoor,East,12.97985,77.619192,1.87
+120,Hoysala Nagar,East,12.979899,77.637195,1.57
+125,Konena Agrahara,East,12.957198,77.657932,0.9
+138,Chickpete,East,12.970482,77.577288,0.72
+137,Cottonpete,West,12.970318,77.56628,0.76
+136,Binnipete,South,12.971881,77.559137,0.78
+33,Kengeri,RRNagar,12.923632,77.486336,2.58
+210,Basavanagudi,South,12.937298,77.56886,1.12
+212,Srinivasa Nagar,South,12.942213,77.557105,0.72
+213,Srinagar,South,12.942599,77.552625,0.84
+214,Girinagar,South,12.939046,77.544936,1.42
+34,Bande Mutt,RRNagar,12.913542,77.482954,6.43
+243,Kudlu,Bommanahalli,12.888793,77.65877,3.35
+106,Hudi,Mahadevapura,12.994981,77.722395,9.05
+115,Bellanduru,Mahadevapura,12.939102,77.672906,9.54
+114,Marathahalli,Mahadevapura,12.942594,77.696798,4.27
+107,Garudachar Playa,Mahadevapura,12.99068,77.700622,2.33
+122,New Thippasandra,East,12.976438,77.660126,2.64
+123,Jalakanteshwara Nagara,Mahadevapura,12.979987,77.674375,1.47
+51,Nagapura,West,13.00414,77.548455,1.73
+54,Jai Maruthinagara,West,13.007934,77.532942,0.59
+55,Puneet Rajkumar,West,13.001934,77.533647,0.66
+129,Sampangiram Nagar,East,12.975556,77.596931,3.56
+121,Old Thippasandra,East,12.973721,77.646974,2.07
+124,Jeevanbhima Nagar,East,12.959117,77.650172,2.48
+40,Veeramadakari,East,13.041729,77.535092,5.56
+93,HAL Airport,Mahadevapura,12.957159,77.672609,7.32
+42,Lakshmi Devi Nagar,RRNagar,13.014715,77.525427,0.81
+31,Doddagollarahatti,RRNagar,12.968982,77.481448,7.4
+32,Ullal,RRNagar,12.941459,77.488859,5.18
+21,T Dasarahalli,Dasarahalli,13.044958,77.513389,1.1
+22,Chokkasandra,Dasarahalli,13.038067,77.505536,2.21
+24,Rajagopal Nagar,East,13.023129,77.517821,1.87
+25,Rajeshwari Nagar,Dasarahalli,13.010224,77.513341,1.21
+43,Ranadheera Kanteerava,RRNagar,13.006351,77.524465,1.04
+44,Veera Sindhura Lakshamana,Dasarahalli,12.998224,77.515476,1.39
+46,Sir M. Vishweshwaraiah,RRNagar,12.979549,77.502535,3.67
+47,Nalvadi Krishnaraja Wadior Park,RRNagar,12.957349,77.495466,3.42
+36,Chatrapati Shivaji,West,13.02576,77.54332,1.73
+48,Jnana Bharathi,RRNagar,12.943959,77.513149,10.0
+49,Rajarajeshwari Nagar,RRNagar,12.914163,77.521595,7.58
+117,C V Raman Nagar,East,12.991293,77.658123,3.06
+118,Lal Bahadur Nagar,East,12.999711,77.649815,3.8
+211,Hanumanth Nagar,South,12.944343,77.561372,1.17
+52,Mahalakshimpuram,West,13.008598,77.541718,0.95
+216,Vidyapeeta,South,12.930287,77.557362,0.85
+215,Katriguppe,South,12.931194,77.550113,0.97
+224,Anjanapura,Bommanahalli,12.858264,77.564423,11.27
+181,Shantala Nagar,East,12.969452,77.606943,4.15
+200,Yediyur,South,12.934473,77.576091,1.16
+167,Jagajivanaram Nagar,West,12.964549,77.559015,0.69
+218,Subramanyapura,Bommanahalli,12.897161,77.534292,8.75
+229,Ibluru,Bommanahalli,12.909189,77.654968,3.44
+228,Naganathapura,Bommanahalli,12.873278,77.66357,4.89
+71,Chamundi Nagara,East,13.025271,77.59615,0.66
+239,Hulimavu,Bommanahalli,12.876122,77.601999,4.73
+169,Devaraj Urs Nagar,West,12.960763,77.548627,0.46
+241,Puttenahalli - Sarakki Lake,Bommanahalli,12.898933,77.583185,1.35
+179,Jogupalya,East,12.973027,77.631091,1.18
+178,Domlur,East,12.963651,77.636324,2.28
+222,RBI layout,Bommanahalli,12.889256,77.580061,1.84
+161,Attiguppe,South,12.959713,77.530063,1.41
+160,Bapuji Nagar,South,12.959139,77.543238,0.46
+39,Kanneshwara Rama,Yelahanka,13.046991,77.548799,2.28
+168,Padarayanapura,West,12.962538,77.552853,0.51
+220,Yelachenahalli,Bommanahalli,12.902369,77.568113,1.02
+38,J P Park,Yelahanka,13.035691,77.550988,1.38
+166,Chalavadipalya,West,12.963854,77.566968,0.44
+236,Devarachikkanahalli,Bommanahalli,12.891976,77.622319,1.8
+157,Vijayanagar,South,12.972407,77.548298,0.55
+231,Mangammanapalya,Bommanahalli,12.900994,77.639202,1.07
+221,Konanakunte,Bommanahalli,12.881361,77.561679,4.53
+238,Arakere,Bommanahalli,12.886405,77.606119,2.33
+242,Jaraganahalli,Bommanahalli,12.900216,77.57496,0.75
+223,Chunchaghatta,Bommanahalli,12.877493,77.581169,2.97
+230,Agara,Bommanahalli,12.913467,77.6443,3.65
+205,Vikram Nagar,South,12.903418,77.556993,1.26
+225,Gottigere,Bommanahalli,12.854632,77.58476,4.79
+201,Umamaheshwara,South,12.924958,77.573939,1.25
+204,Kumaraswamy Layout,South,12.910765,77.564415,1.02
+156,Kempapura Agrahara,South,12.972426,77.555605,0.34
+187,Adugodi,South,12.935747,77.616689,2.08
+98,Kacharkanahalli,East,13.018627,77.628381,1.64
+185,Ejipura,South,12.942245,77.62815,1.06
+99,HRBR Layout,East,13.019552,77.637502,2.1
+74,Kaval Bairasandra,East,13.021584,77.60444,2.11
+176,Someshwara Nagar,South,12.936318,77.596071,1.48
+175,Ashoka Pillar,South,12.941145,77.585107,1.7
+188,Lakkasandra,South,12.944275,77.607677,1.79
+177,Hombegowda Nagara,East,12.949168,77.596768,1.09
+174,Vishveshwara Puram,South,12.950229,77.580123,2.5
+100,Banasavadi,East,13.013827,77.651138,2.64
+94,Hennur,East,13.036585,77.629415,3.59
+80,Pulikeshinagar,East,12.996693,77.610575,2.23
+12,Kodigehalli,Yelahanka,13.055879,77.574264,2.45
+8,Jakkuru,Yelahanka,13.067996,77.61733,11.69
+7,Thanisandra,Yelahanka,13.06071,77.634006,4.15
+10,Kempapura,East,13.049838,77.594092,5.88
+9,Amrutahalli,East,13.060119,77.603774,3.97
+103,Maruthi Seva Nagar,East,12.998794,77.632835,1.8
+197,Shakambari Nagar,South,12.917492,77.581359,2.23
+79,Sagayarapuram,East,13.005695,77.616815,0.8
+101,Kammanahalli,East,13.008867,77.637792,0.82
+75,Kushal Nagar,East,13.022269,77.613363,0.9
+102,Lingarajapura,East,13.006054,77.625489,1.44
+97,Venkateshpura,East,13.014676,77.619587,0.6
+77,Devara Jeevanahalli,East,13.013752,77.606555,0.41
+76,Muneshwara Nagar,East,13.014863,77.612405,0.52
+78,S K Garden,East,13.007924,77.608314,0.96
+195,Tilak Nagar,South,12.926476,77.598271,0.71
+194,Gurappanapalya,South,12.920394,77.604502,0.69
+196,Byrasandra,South,12.927597,77.588199,2.21
+191,Jakkasandra,South,12.920582,77.630949,1.53
+189,Suddagunte Palya,South,12.931993,77.606373,1.49
+173,Sunkenahalli,South,12.949065,77.567379,1.49
+186,Koramangala,South,12.932433,77.628059,3.24
+6,Kogilu,Yelahanka,13.102741,77.626981,16.36
+170,Azad Nagar,West,12.95474,77.554021,0.68
+165,Chamrajapet,West,12.96026,77.567426,1.56
+96,Kadugondanahalli,East,13.024773,77.620437,1.32
+110,Whitefield,Mahadevapura,12.966273,77.731733,11.04
+30,Herohalli,RRNagar,12.989292,77.491667,2.91
+28,Dodda Bidarakallu,Dasarahalli,13.027955,77.486944,8.26
+219,Vasanthpura,Bommanahalli,12.892463,77.552399,3.48
+232,HSR - Singasandra,Bommanahalli,12.894816,77.639952,3.28
+116,Doddakanahalli,Bommanahalli,12.909497,77.677551,12.64
+159,Hampi Nagar,South,12.961934,77.539505,1.21
+158,Hosahalli,South,12.969064,77.54512,0.71
+164,Avalahalli,West,12.949887,77.546462,1.07
+162,Gali Anjenaya Temple,South,12.950971,77.535949,1.18
+163,Veerabhadranagar,South,12.943034,77.535642,1.49
+172,Dharmaraya Swamy Temple,South,12.963118,77.582764,1.36
+171,Sudham Nagara,South,12.957199,77.585363,1.07
+180,Agaram,East,12.942593,77.639831,10.29
+109,AECS Layout,Mahadevapura,12.963279,77.70945,2.41
+108,Dodda Nekkundi,Mahadevapura,12.971777,77.697542,5.91
+104,Kadugodi,Mahadevapura,12.992606,77.765663,5.39
+105,Belathur,Mahadevapura,12.873695,77.89878,2.96
+235,Bommanahalli,Bommanahalli,12.902434,77.622155,0.97
+234,Hongasandra,Bommanahalli,12.897691,77.627383,0.66
+233,Rupenaagrahara,Bommanahalli,12.889012,77.63695,2.96
+237,Bilekhalli,Bommanahalli,12.899376,77.609694,3.05
+240,Vinayakanagar,South,12.898402,77.594846,2.5
+209,Hosakerehalli,South,12.929777,77.538161,0.89
+207,Kamakya Nagar,South,12.921126,77.549961,0.78
+208,Deen Dayalu,South,12.923263,77.543321,0.8
+95,Nagavara,East,13.03263,77.618651,0.96
+16,Kammagondanahalli,Yelahanka,13.077318,77.528461,4.38
+126,Ramaswamy Palya,East,13.001965,77.601669,0.96
+127,Jayamahal,East,12.996511,77.599212,1.37
+128,Vasanth Nagar,East,12.987497,77.587801,4.37
+190,Madivala,South,12.926038,77.613094,1.03
+192,BTM Layout,South,12.915909,77.61508,1.48
+193,N S Palya,Bommanahalli,12.911028,77.606204,1.37
+66,Radhakrishna Temple,East,13.038287,77.570596,1.96
+67,Sanjaya Nagar,East,13.036806,77.581216,3.12
+68,Vishwanath Nagenahalli,East,13.037722,77.60334,1.02
+70,Hebbala,East,13.033084,77.592286,1.33
+72,Ganga Nagar,East,13.023139,77.589185,0.88
+73,Jayachamarajendra  Nagar,East,13.016411,77.593126,1.53
+69,Manorayanapalya,East,13.03262,77.602109,0.82
+15,Kuvempunagar,Yelahanka,13.071671,77.542802,7.4
+13,Dodda Bommasandra,Yelahanka,13.056287,77.560641,4.48
+11,Byatarayanapura,Yelahanka,13.077766,77.579226,9.87
+14,Vidyaranyapura,Yelahanka,13.074178,77.558296,2.24
+18,Bagalakunte,Yelahanka,13.0568,77.49878,1.96
+111,Hagadur,Mahadevapura,12.970768,77.763451,6.68
+112,Varthuru,Mahadevapura,12.933235,77.738678,22.49
+113,Munnekollala,Mahadevapura,12.934614,77.708013,9.45
+199,Sarakki,South,12.90827,77.584472,1.55
+198,J P Nagar,South,12.912239,77.594716,1.95
+81,Horamavu,Mahadevapura,13.053528,77.6515,11.94
+82,Babusab Palya,East,13.025607,77.650468,2.72
+83,Kalkere,Mahadevapura,13.034225,77.673415,8.04
+87,Medahalli,Mahadevapura,13.023921,77.703209,3.3
+84,Ramamurthy Nagara,Mahadevapura,13.013458,77.670777,2.0
+85,Vijinapura,Mahadevapura,13.004974,77.670294,1.49
+86,K R Puram,Mahadevapura,13.013071,77.693511,4.45
+88,Basavanapura,Mahadevapura,13.013327,77.715655,5.03
+89,Devasandra,Mahadevapura,13.000616,77.691786,2.85
+91,A Narayanapura,Mahadevapura,12.993716,77.670739,1.67
+90,Mahadevapura,Mahadevapura,12.987381,77.684184,3.68
+92,Vijnana Nagar,Mahadevapura,12.96957,77.674823,2.07
+227,Begur,Bommanahalli,12.871156,77.637998,7.16
+226,Kalena Agrahara,Bommanahalli,12.85957,77.607682,10.38
+217,Uttarahalli,Bommanahalli,12.90981,77.546651,1.34
+206,Padmanabha Nagar,South,12.91601,77.558165,1.21
+202,Ganesh Mandir,South,12.924383,77.563552,1.67
+203,Banashankari Temple,South,12.912956,77.570396,0.58
+146,Dr. Raj Kumar,West,12.978649,77.547286,1.32
+147,Agrahara Dasarahalli,West,12.981522,77.5399,0.69
+149,Kaveripura,West,12.981319,77.524311,1.12
+148,Govindaraja Nagar,West,12.977354,77.533675,0.82
+150,Marenahalli,West,12.972476,77.530862,0.86
+151,Maruthi Mandir,West,12.966623,77.52834,0.81
+152,Mudalapalya,West,12.97244,77.522032,0.64
+153,Nagarabhavi,West,12.959465,77.517676,1.42
+154,Chandra Layout,RRNagar,12.950172,77.520376,1.61
+155,Nayandahalli,RRNagar,12.942989,77.521431,1.08
+19,Defence Colony,Dasarahalli,13.050536,77.505259,1.62
+35,Hemmigepura,RRNagar,12.880452,77.51178,33.06
+182,Shanthi Nagar,East,12.955591,77.599331,1.26
+183,Neelasandra,East,12.957565,77.60834,1.88
+184,Vannarapete,East,12.956262,77.618302,0.68
+29,Vidyamanyanagar,RRNagar,13.001433,77.485427,5.02

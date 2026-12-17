@@ -37,6 +37,7 @@ from typing import Any, Callable, Dict, List, Optional
 
 from langchain_core.runnables import Runnable, RunnableLambda
 
+from app import taxonomy
 from app.ai import complaint_index
 from app.ai.engine import ai_engine
 from app.config import settings
@@ -48,9 +49,6 @@ State = Dict[str, Any]
 SEVERITIES = ["Low", "Medium", "High", "Critical"]
 SEVERITY_VALUE = {"Low": 0.3, "Medium": 0.55, "High": 0.8, "Critical": 1.0}
 
-# Categories the report form offers that the dataset files under another name.
-EXTRA_DEPARTMENTS = {"Flooding": "Storm Drains"}
-
 # Stand-in for geospatial criticality until ward and point-of-interest data is loaded.
 CRITICAL_PLACES = {
     1.0: ["school", "hospital", "clinic", "college", "anganwadi"],
@@ -61,17 +59,13 @@ CRITICAL_PLACES = {
 # ── Helpers ───────────────────────────────────────────────────────────────────
 
 def department_for(category: str) -> Optional[str]:
-    for c in ai_engine.categories:
-        if c.get("name") == category:
-            return c.get("department")
-    return EXTRA_DEPARTMENTS.get(category)
+    """The department that handles a category (BBMP taxonomy)."""
+    return taxonomy.department_for(category)
 
 
 def default_sla_for(category: str) -> int:
-    for c in ai_engine.categories:
-        if c.get("name") == category:
-            return int(c.get("sla_hours") or 48)
-    return 24 if category in EXTRA_DEPARTMENTS else 48
+    """Response-time target in hours for a category."""
+    return taxonomy.sla_hours_for(category)
 
 
 def haversine_m(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -142,7 +136,7 @@ def classify_step(state: State) -> State:
 
     chosen = (state.get("category") or "").strip()
     if chosen and department_for(chosen):
-        category = chosen
+        category = taxonomy.category(chosen)["name"]  # also accepts a key or an old name
         agrees = predicted["category"] == chosen
         subcategory = predicted["subcategory"] if agrees else ""
         confidence = predicted["confidence"] if agrees else 0.5
@@ -278,7 +272,7 @@ def make_prioritize_step(report_count_lookup: Callable[[str], int]) -> Callable[
 
 def route_step(state: State) -> State:
     """Pick the department that owns this category."""
-    department = department_for(state["category"]) or "Roads"
+    department = department_for(state["category"]) or "Roads and Infrastructure"
     return {
         **state,
         "department": department,

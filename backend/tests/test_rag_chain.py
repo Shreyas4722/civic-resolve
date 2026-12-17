@@ -24,14 +24,14 @@ def test_chat_grounds_the_model_in_retrieved_data(client, citizen, monkeypatch):
     monkeypatch.setattr(llm, "model_info", lambda: {"provider": "test", "model": "fake-model"})
 
     res = client.post("/api/v1/ai/chat", headers=citizen, json={
-        "message": "Why has the whole lane in Malleshwaram had no water supply since Monday?",
+        "message": "Our whole lane in Malleshwaram has had no water supply since Monday. Who handles water supply?",
         "history": [{"sender": "user", "text": "hello"}, {"sender": "assistant", "text": "Hi, how can I help?"}],
     })
     assert res.status_code == 200, res.text
     body = res.json()
     assert body["reply"] == "Your lane's water outage is already on record."
     assert body["powered_by"] == "fake-model+rag"
-    assert any(s["type"] == "complaint" for s in body["sources"])
+    assert any(s["type"] == "complaint" for s in body["sources"]), body["sources"]
     assert any(s["type"] != "complaint" for s in body["sources"])
 
     messages = seen["messages"]

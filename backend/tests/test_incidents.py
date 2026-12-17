@@ -8,7 +8,7 @@ API = "/api/v1/incidents"
 POTHOLE = {
     "title": "Deep pothole near Forum Mall",
     "description": "There is a deep pothole on Hosur Road near Forum Mall. Two bikes skidded today.",
-    "category": "Road Damage",
+    "category": "Pothole",
     "severity": "High",
     "location": "Hosur Road, Koramangala",
     "latitude": 12.9346,
@@ -35,8 +35,8 @@ def test_new_report_opens_an_incident(client, citizen):
     body = res.json()
     assert body["merged"] is False
     inc = body["incident"]
-    assert inc["category"] == "Road Damage"
-    assert inc["department"] == "Roads"
+    assert inc["category"] == "Pothole"
+    assert inc["department"] == "Roads and Infrastructure"
     assert inc["status"] == "Pending"
     assert inc["report_count"] == 1
     assert inc["mine"] is True
@@ -51,7 +51,7 @@ def test_repeat_report_is_merged(client, citizen):
     repeat = {
         "title": "Pothole on Hosur Road near Forum Mall",
         "description": "Deep pothole on Hosur Road near Forum Mall, bikes are skidding.",
-        "category": "Road Damage",
+        "category": "Pothole",
         "location": "Hosur Road, Koramangala",
         "latitude": 12.9347,
         "longitude": 77.6114,
@@ -86,15 +86,15 @@ def test_different_problem_is_not_merged(client, citizen):
     }
     body = client.post(API, json=other, headers=citizen).json()
     assert body["merged"] is False
-    assert body["incident"]["category"] == "Streetlight"
-    assert body["incident"]["department"] == "Electricity"
+    assert body["incident"]["category"] == "Streetlight not working"
+    assert body["incident"]["department"] == "Electrical"
 
 
 def test_analyse_saves_nothing(client, citizen):
     before = len(client.get(API, headers=citizen).json())
     res = client.post(f"{API}/analyse", json={"description": "Garbage dump overflowing near the market"}, headers=citizen)
     assert res.status_code == 200
-    assert res.json()["department"] == "Solid Waste"
+    assert res.json()["department"] == "Solid Waste Management"
     assert len(client.get(API, headers=citizen).json()) == before
 
 
@@ -121,7 +121,7 @@ def test_similar_endpoint_uses_the_vector_database(client, citizen):
 
 def test_knowledge_retrieval(client):
     hits = rag.retrieve("pothole on the main road")
-    assert hits and any("Road Damage" in h["text"] for h in hits)
+    assert hits and any("Pothole" in h["text"] for h in hits)
     status = client.get("/api/v1/ai/status").json()
     assert status["rag"]["vector_db"] == "chromadb (persistent)"
     assert status["rag"]["collections"]["complaints"] >= 8
@@ -133,7 +133,7 @@ def test_pipeline_is_a_langchain_chain():
     assert isinstance(chain, Runnable)
     out = chain.invoke({"title": "", "description": "Live wire hanging from the pole near the school"})
     assert out["severity"] == "Critical"
-    assert out["department"] == "Electricity"
+    assert out["department"] == "Electrical"
     assert out["criticality"] == 1.0
 
 

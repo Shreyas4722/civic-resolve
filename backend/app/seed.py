@@ -4,6 +4,7 @@ from app.models.department import Department
 from app.models.incident import Incident, IncidentReport
 from app.services.incidents import seed_demo_incidents
 from app.core.security import hash_password
+from app import taxonomy
 
 def seed_database():
     print("Creating tables if they do not exist...")
@@ -12,13 +13,13 @@ def seed_database():
     db = SessionLocal()
     try:
         # 1. Seed Departments
-        departments_data = [
-            ("Roads", "RDS", "Road maintenance, potholes, and street damage"),
-            ("Solid Waste", "SWD", "Waste collection, garbage overflow, and public sanitation"),
-            ("Electricity", "ELE", "Streetlights, wiring, and electrical infrastructure"),
-            ("Water Supply", "WTR", "Pipeline leakage, water quality, and supply faults"),
-            ("Storm Drains", "STM", "Drain blockage, urban flooding, and stormwater management"),
-        ]
+        # The 11 BBMP departments (app/data/bbmp/taxonomy.json); the app's original five
+        # are removed.
+        departments_data = [(d["name"], d["code"], d["description"]) for d in taxonomy.departments()]
+        for old in db.query(Department).filter(Department.name.in_(list(taxonomy.LEGACY_DEPARTMENTS))).all():
+            db.delete(old)
+            print(f"  - Removed old department: {old.name}")
+        db.flush()
 
         print("Seeding departments...")
         for name, code, desc in departments_data:

@@ -59,7 +59,15 @@ class LocalCivicAIEngine:
                 "training_intents": [],
             }
 
-        self.categories = self.data.get("categories", [])
+        # Complaint categories are BBMP's 40 types (app/data/bbmp/taxonomy.json). The old
+        # dataset's example complaints are renamed to them.
+        from app import taxonomy
+
+        self.categories = taxonomy.engine_categories()
+        for intent in self.data.get("training_intents", []):
+            c = taxonomy.category(intent.get("category", ""))
+            if c:
+                intent["category"], intent["department"] = c["name"], c["department"]
         self.helplines = self.data.get("helplines", [])
         self.faqs = self.data.get("citizen_charter_faqs", [])
         self.training_intents = self.data.get("training_intents", [])
@@ -178,8 +186,8 @@ class LocalCivicAIEngine:
         else:
             title = sub_name
 
-        category_name = best_category.get("name", "Road Damage") if best_category else "Road Damage"
-        department_name = best_category.get("department", "Roads") if best_category else "Roads"
+        category_name = best_category.get("name", "Pothole") if best_category else "Pothole"
+        department_name = best_category.get("department", "Roads and Infrastructure") if best_category else "Roads and Infrastructure"
         sla_hours = best_subcategory.get("sla_hours") or (best_category.get("sla_hours", 48) if best_category else 48)
 
         return {

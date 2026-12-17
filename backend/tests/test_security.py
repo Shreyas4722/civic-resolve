@@ -110,7 +110,7 @@ def test_officer_can_update_status_once_assigned_by_name(client, citizen, author
 
 @pytest.mark.parametrize("change", [
     {"officer": "Someone Else"},
-    {"department": "Roads"},
+    {"department": "Roads and Infrastructure"},
     {"severity": "Low"},
     {"status": "Resolved", "severity": "Low"},
 ])

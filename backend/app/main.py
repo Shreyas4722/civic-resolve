@@ -38,6 +38,7 @@ async def lifespan(app: FastAPI):
     with SessionLocal() as db:
         incident_service.link_officers_by_name(db)
         incident_service.locate_demo_incidents(db)
+        incident_service.rename_legacy_categories(db)
     # Demo incidents, so a fresh database is not empty
     if settings.SEED_DEMO_INCIDENTS:
         with SessionLocal() as db:

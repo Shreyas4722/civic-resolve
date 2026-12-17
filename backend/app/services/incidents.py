@@ -20,6 +20,7 @@ from sqlalchemy.orm.attributes import flag_modified
 
 from app.ai import complaint_index
 from app.ai.pipeline import priority_score, place_criticality, run_pipeline
+from app import taxonomy
 from app.services import geo
 from app.models.incident import Incident, IncidentReport
 from app.models.user import User, UserRole
@@ -31,14 +32,14 @@ CODE_OFFSET = 1041  # the first incident is INC-1042, matching the original demo
 # The demo incidents the frontend used to keep in memory.
 # code, title, category, location, map_x, map_y, severity, status, officer, date, score, confidence
 DEMO_INCIDENTS = [
-    ("Large pothole on Main Road", "Road Damage", "BTM Layout, Bengaluru", 34, 22, "High", "In Progress", "Rahul Verma", "2026-09-22", 82, 94),
-    ("Garbage accumulation near market", "Waste", "Koramangala 5th Block", 58, 30, "Medium", "Assigned", "Priya Nair", "2026-09-21", 55, 91),
-    ("Broken streetlight on 80 Feet Road", "Streetlight", "Indiranagar", 70, 14, "Medium", "Pending", "", "2026-09-23", 48, 88),
-    ("Water leakage from main pipeline", "Water", "HSR Layout Sector 2", 46, 44, "High", "Assigned", "Imran Sheikh", "2026-09-20", 76, 93),
-    ("Blocked drainage outside apartment", "Drainage", "Electronic City Phase 1", 80, 50, "High", "Resolved", "Anita Rao", "2026-09-15", 71, 90),
-    ("Waterlogging on service road", "Flooding", "Silk Board Junction", 52, 52, "Critical", "In Progress", "Rahul Verma", "2026-09-23", 94, 96),
-    ("Road surface cracked near school", "Road Damage", "Jayanagar 4th Block", 22, 40, "Low", "Pending", "", "2026-09-24", 30, 85),
-    ("Overflowing bins at bus stop", "Waste", "Whitefield Main Road", 90, 20, "Medium", "Closed", "Priya Nair", "2026-09-10", 50, 89),
+    ("Large pothole on Main Road", "Pothole", "BTM Layout, Bengaluru", 34, 22, "High", "In Progress", "Rahul Verma", "2026-09-22", 82, 94),
+    ("Garbage accumulation near market", "Garbage dump", "Koramangala 5th Block", 58, 30, "Medium", "Assigned", "Priya Nair", "2026-09-21", 55, 91),
+    ("Broken streetlight on 80 Feet Road", "Streetlight not working", "Indiranagar", 70, 14, "Medium", "Pending", "", "2026-09-23", 48, 88),
+    ("Water leakage from main pipeline", "Water leakage on road", "HSR Layout Sector 2", 46, 44, "High", "Assigned", "Imran Sheikh", "2026-09-20", 76, 93),
+    ("Blocked drainage outside apartment", "Roadside drain blocked", "Electronic City Phase 1", 80, 50, "High", "Resolved", "Anita Rao", "2026-09-15", 71, 90),
+    ("Waterlogging on service road", "Water stagnation", "Silk Board Junction", 52, 52, "Critical", "In Progress", "Rahul Verma", "2026-09-23", 94, 96),
+    ("Road surface cracked near school", "Pothole", "Jayanagar 4th Block", 22, 40, "Low", "Pending", "", "2026-09-24", 30, 85),
+    ("Overflowing bins at bus stop", "Garbage dump", "Whitefield Main Road", 90, 20, "Medium", "Closed", "Priya Nair", "2026-09-10", 50, 89),
 ]
 # Approximate centre of each demo locality, so the demo incidents appear on the map.
 DEMO_COORDINATES = {
@@ -50,10 +51,6 @@ DEMO_COORDINATES = {
     "Silk Board Junction": (12.9177, 77.6238),
     "Jayanagar 4th Block": (12.9250, 77.5830),
     "Whitefield Main Road": (12.9698, 77.7500),
-}
-DEMO_DEPARTMENTS = {
-    "Road Damage": "Roads", "Waste": "Solid Waste", "Streetlight": "Electricity",
-    "Water": "Water Supply", "Drainage": "Storm Drains", "Flooding": "Storm Drains",
 }
 
 
@@ -292,7 +289,7 @@ def seed_demo_incidents(db: Session) -> int:
         return 0
     for title, category, location, x, y, severity, status, officer, date, score, confidence in DEMO_INCIDENTS:
         created = datetime.fromisoformat(date).replace(hour=10, minute=42, tzinfo=timezone.utc)
-        department = DEMO_DEPARTMENTS[category]
+        department = taxonomy.department_for(category)
         assigned = status != "Pending"
         description = (
             f"{title}. Reported by a resident; affects daily commute and public safety. "
@@ -329,6 +326,23 @@ def seed_demo_incidents(db: Session) -> int:
         ))
     db.commit()
     return len(DEMO_INCIDENTS)
+
+
+def rename_legacy_categories(db: Session) -> int:
+    """Move incidents stored under the app's original six categories to the BBMP ones.
+
+    Each old category maps to one BBMP category (taxonomy.LEGACY_CATEGORIES), and the
+    department follows from it. Returns how many incidents changed.
+    """
+    rows = db.query(Incident).filter(Incident.category.in_(list(taxonomy.LEGACY_CATEGORIES))).all()
+    for incident in rows:
+        new = taxonomy.category(incident.category)
+        _add_history(incident, f"Category renamed from {incident.category} to {new['name']} (BBMP categories)")
+        incident.category, incident.department = new["name"], new["department"]
+        incident.sla_hours = incident.sla_hours or new["sla_hours"]
+    if rows:
+        db.commit()
+    return len(rows)
 
 
 def locate_demo_incidents(db: Session) -> int:
