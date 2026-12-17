@@ -1,0 +1,612 @@
+text,label,priority
+"Dear BBMP team, Piling work next door goes on till midnight. Location: 12th Cross, 10th Main, Lingarajapura. I have complained before but nothing happened.",construction_noise,low
+"Dry dead tree near the school, very risky for children. Location: 16th Cross, 12th Main, Srinagar. jaldi karo please",fallen_tree,high
+"Respected Sir/Madam, A dead dog is lying on the roadside since yesterday and it has started smelling. Location: Hegganahalli main road. Please look into this matter urgently.",dead_animal,high
+Fogging was promised but has not happened in our ward this month at Dodda Nekkundi main road. This has been the case since two weeks.,mosquito_menace,medium
+"Branches have grown into our compound and onto the roof at 11th Cross, 8th Main, Dayananda Nagar. This has been the case from many days.",tree_branch_obstruction,medium
+the big hoarding on top of the building is tilted and my fall in the wind opposite the government school in basavanagudi. since yesterday,unsafe_hoarding,high
+"The retaining wall of the storm drain has collapsed near the primary health centre, Mattikere.",swd_blocked_overflow,high
+"Someone got a mild shock touching the street light pole, there is an earthing problem. Location: opposite the water tank in Dr. Raj Kumar.",open_junction_box_live_wire,high
+"Sir, Rain water is stagnating on the road for days and is breeding mosquitoes. Location: near the lake bund, Agrahara Dasarahalli. This has been the case for over a week. Please look into this matter urgently.",water_stagnation,high
+"The road was dug for a pipeline and has not been restored properly near the government school, Basavanapura.",road_cutting_not_restored,high
+"Respected Sir/Madam, The footpath tiles are broken and uneven, an elderly person tripped and fell near the ATM, Kaval Bairasandra. Problem since two weeks. It is right next to a school. Please look into this matter urgently.",footpath_damaged,high
+"To the concerned officer, The footpath is full of litter, no sweeping is happening in this area. Location: 9th Cross, 10th Main, Lakkasandra. This has been the case since yesterday. Please look into this matter urgently.",sweeping_not_done,medium
+"The new road was laid but no street lights were fixed on it near the Darshini hotel, Puneet Rajkumar. Problem since yesterday.",new_streetlight_required,low
+"Please sir, swalpa bega Dry dead tree near the school, very risky for children near the Darshini hotel, Lingarajapura. Problem for a month now. swalpa nodi",fallen_tree,high
+"Waste was collected but the area is left dirty and scattered after transfer. Location: 10th Cross, 11th Main, Bilekhalli. This has been the case for a month now.",garbage_dump,medium
+"To the concerned officer, Rain water is stagnating on the road for days and is breeding mosquitoes near the playground, Shankar Matt. Thank you.",water_stagnation,medium
+"Piling work next door goes on till midnight near the community hall, Vijinapura. It is right next to a school.",construction_noise,medium
+dust from the stone crushing unit is covering all the houses at k r puram main road.,air_noise_pollution,low
+"To the concerned officer, The footpath tiles are broken and uneven, an elderly person tripped and fell near the post office, Herohalli. This has been the case since two weeks. I have complained before but nothing happened.",footpath_damaged,high
+"Bhai, None of the lights on this stretch are glowing after the recent rain. Location: opposite the playground in Hosahalli. Problem for over a week. bahut problem hai",streetlight_not_working,medium
+"Cows are blocking the junction every evening. Location: opposite the police station in Gurappanapalya. Problem since two weeks. Please treat this as urgent, it is dangerous.",stray_cattle,medium
+"Dear BBMP team, Monkeys are entering houses and snatching food, children are scared. Location: 7th Cross, 8th Main, Jalakanteshwara Nagara. Thank you.",snake_monkey_bird,high
+"Number of strays has increased a lot, please do animal birth control. Location: 16th Cross, 2nd Main, Marathahalli. This has been the case since two weeks.",stray_dog_menace,medium
+"none of tthe lights on this strtch are glowing after the recent rain near the temple, s k garden. for a month now",streetlight_not_working,medium
+Dust from the stone crushing unit is covering all the houses at Dodda Bommasandra main road. This has been the case since last Monday.,air_noise_pollution,low
+"Anna, The footpath is full of litter, no sweeping is happening in this area. Location: near the government school, N S Palya. This has been the case since yesterday. An elderly person almost fell here yesterday. swalpa nodi",sweeping_not_done,medium
+a dead dog is lying on the roadside since yesterday and it has started smelling. location: puttenahalli - sarakki lake main road. since last monday,dead_animal,medium
+"there is a deep pothole in the middle of the road and tw-wheelers are falling at night. location: near the lake bund, jalakanteshwara nagara. from many days",pothole,medium
+"Sir, Drain slabs are broken and the open drain is a danger to pedestrians at 6th Cross, 3rd Main, Ganesh Mandir. Thank you.",roadside_drain_blocked,high
+"None of the lights on this stretch are glowing after the recent rain at 2nd Cross, 2nd Main, Suddagunte Palya. This has been the case since last Monday.",streetlight_not_working,medium
+"A puppy with a deep wound on its leg needs urgent treatment. Location: 6th Cross, 9th Main, Bagalakunte. This has been the case from many days.",injured_animal,high
+"dust from the stone crushing unit is covering all the houses. location: 3rd cross, 11th main, hennur. since yesterday",air_noise_pollution,low
+Branches have grown into our compound and onto the roof at Chanakya main road. This has been the case since yesterday.,tree_branch_obstruction,medium
+"Bhai, Cable wires are lying on the road after they fell from the pole near the community hall, Sanjaya Nagar. Small children use this road every day. kuch karo please",overhanging_cables,high
+"To the concerned officer, Garbage van skipped our lane again, wet waste is rotting inside the house. Location: near the lake bund, Mattikere. This has been the case since yesterday. I have complained before but nothing happened.",garbage_vehicle_not_arrived,medium
+"garbag van skipped our lane again, wet waste is rotting inside the house near the vegetable market, veera sindhura lakshamana. from many days",garbage_vehicle_not_arrived,medium
+rain water is stagnating on the road foor days and is breeding mosquitoes at garudachar playa main road. from many days,water_stagnation,medium
+"Garbage van skipped our lane again, wet waste is rotting inside the house. Location: Kammanahalli main road. Problem since last Monday.",garbage_vehicle_not_arrived,medium
+fogging was promised but has not happened in our ward this month. for over a week,mosquito_menace,medium
+"the poole light at the corner of our lane is ded, chain snatching risk is high becaause it i so dark. location: near the community hall, aecs layout. for a month now",streetlight_not_working,medium
+"Yaar, Piling work next door goes on till midnight. Location: Kempegowda main road. Problem from many days. bahut problem hai",construction_noise,low
+"Dry dead tree near the school, very risky for children at Pulikeshinagar main road. This has been the case for a month now. thumba problem aagide",fallen_tree,high
+"Dear BBMP team, Number of strays has increased a lot, please do animal birth control. Location: 13th Cross, 11th Main, Munnekollala. Please look into this matter urgently.",stray_dog_menace,high
+"To the concerned officer, Lights are glowing at 2 in the afternoon, please check the timer switch near the bus stop, Dodda Bommasandra. Please look into this matter urgently.",streetlight_on_daytime,medium
+"branches have grown into our compound and onto the roof. location: near the darshini hotel, sir m. vishweshwaraiah. since yesterday",tree_branch_obstruction,medium
+"Black spot cleared last month has again filled up with garbage. Location: 8th Cross, 3rd Main, Padarayanapura. Problem for a month now.",garbage_dump,medium
+"Anna, The footpath tiles are broken and uneven, an elderly person tripped and fell near the metro station, Munnekollala. swalpa nodi",footpath_damaged,high
+"the new road was laid but no street lights were fixed on it near the railway underpass, radhakrishna temple. since yesterday",new_streetlight_required,low
+"Sir, The pole light at the corner of our lane is dead, chain snatching risk is high because it is so dark. Location: opposite the primary health centre in Dattatreya Temple. Problem for the past 3 days. I have complained before but nothing happened.",streetlight_not_working,medium
+"Please sir, swalpa bega Dry dead tree near the school, very risky for children. Location: opposite the post office in Mangammanapalya. Problem for over a week. thumba problem aagide",fallen_tree,high
+"To the concerned officer, The big hoarding on top of the building is tilted and may fall in the wind at Hombegowda Nagara main road. This has been the case from many days. It is right next to a school. Please look into this matter urgently.",unsafe_hoarding,high
+None of the lights on this stretch are glowing after the recent rain opposite the medical shop in Hoysala Nagar. An elderly person almost fell here yesterday.,streetlight_not_working,high
+"Number of strays has increased a lot, please do animal birth control at 13th Cross, 12th Main, Kuvempunagar. Small children use this road every day.",stray_dog_menace,high
+"The footpath tiles are broken and uneven, an elderly person tripped and fell. Location: Pulikeshinagar main road.",footpath_damaged,high
+"Open defecation is happening near the railway track behind our houses at 10th Cross, 3rd Main, Vishwanath Nagenahalli. This has been the case from many days.",public_urination,low
+"a huge flex board has been put up on the footpath without permission. location: 18th cross, 4th main, jeevanbhima nagar. since last monday",illegal_banner,low
+"Respected Sir/Madam, Waste was collected but the area is left dirty and scattered after transfer. Location: 6th Cross, 12th Main, Yelahanka Satellite Town. Problem for the past 3 days. Please look into this matter urgently.",garbage_dump,high
+"Waste was collected but the area is left dirty and scattered after transfer. Location: 4th Cross, 1st Main, Ullal. Problem since last Monday.",garbage_dump,medium
+"The footpath tiles are broken and uneven, an elderly person tripped and fell near the metro station, Vishveshwara Puram. This has been the case for the past 3 days. Please treat this as urgent, it is dangerous.",footpath_damaged,high
+"black spot cleared last month has again filled up with garbage at 7th cross, 12th main, mudalapalya. since yesterday",garbage_dump,medium
+"Dear BBMP team, Garbage van skipped our lane again, wet waste is rotting inside the house near the medical shop, Nalvadi Krishnaraja Wadior Park. Request you to resolve this at the earliest.",garbage_vehicle_not_arrived,medium
+"broken concrete pieces from the road work are lying on the roadside at 6th cross, 5th main, someshwara. since last monday",construction_debris,low
+"Sir, None of the lights on this stretch are glowing after the recent rain at 1st Cross, 4th Main, Govindaraja Nagar. Problem since last Monday. Please look into this matter urgently.",streetlight_not_working,high
+The retaining wall of the storm drain has collapsed. Location: Gayithri Nagar main road.,swd_blocked_overflow,high
+"my neighbour's child has been admitted with dengue, mosquitoes are breeding nearby.",dengue_case_reported,high
+Rain water is stagnating on the road for days and is breeding mosquitoes. This has been the case since two weeks.,water_stagnation,medium
+"black spot cleared last month has again filled up with garbage. location: 16th cross, 10th main, konena agrahara. small children use this road every day.",garbage_dump,high
+"Sir please, Waste was collected but the area is left dirty and scattered after transfer. Location: Pulikeshinagar main road. This has been the case for the past 3 days. bahut problem hai",garbage_dump,medium
+"Sir, Drain slabs are broken and the open drain is a danger to pedestrians. Location: Okalipuram main road. Problem since yesterday. Kindly take necessary action.",roadside_drain_blocked,high
+"Someone got a mild shock touching the street light pole, there is an earthing problem. Location: Muneshwara Nagar main road. Problem from many days.",open_junction_box_live_wire,high
+"my neighbour's child has been admitted with dengue, mosquitoes are breeding nearby at 4th cross, 5th main, byrasandra.",dengue_case_reported,high
+"Number of strays has increased a lot, please do animal birth control at 6th Cross, 8th Main, Hebbala. Problem from many days.",stray_dog_menace,medium
+Unauthorised commercial construction is happening in a residential area at Hombegowda Nagara main road. This has been the case for over a week.,unauthorized_construction,low
+"The road was dug for a pipeline and has not been restored properly at 14th Cross, 5th Main, Rajeshwari Nagar.",road_cutting_not_restored,medium
+"The litter bin on the footpath is broken and waste is all over the place. Location: 14th Cross, 6th Main, Yelachenahalli. Problem since two weeks.",dustbin_overflow,low
+"none of the lighs on this stretch are glowing after the recent rain at 10th cross, 6th main, whitefield. for a month now",streetlight_not_working,medium
+Waste was collected but the area is left dirty and scattered after transfer at Babusab Palya main road.,garbage_dump,medium
+"cows are blocking the unction every evening. location: near the bus stop, new bayappanahalli.",stray_cattle,low
+Cars are parked permanently on the footpath outside the showroom.,footpath_encroachment,low
+"Drain slabs are broken and the open drain is a danger to pedestrians near the BMTC depot, Puttenahalli - Sarakki Lake. This has been the case from many days.",roadside_drain_blocked,high
+"Sir, The footpath is full of litter, no sweeping is happening in this area at 8th Cross, 5th Main, Aramane Nagara. Request you to resolve this at the earliest.",sweeping_not_done,low
+There is a deep pothole in the middle of the road and two-wheelers are falling at night. This has been the case for a month now.,pothole,medium
+"A stray dog bit my son near the park this morning. Location: near the police station, Cottonpete. This has been the case since last Monday.",dog_bite,high
+"Black spot cleared last month has again filled up with garbage at 14th Cross, 6th Main, Devaraj Urs Nagar.",garbage_dump,medium
+"cars are parked permanently on the footpath outside the showroom. location: 3rd cross, 7th main, j p park. someone got injured because of this.",footpath_encroachment,medium
+"A puppy with a deep wound on its leg needs urgent treatment near the medical shop, Munnekollala. Problem for the past 3 days. There was an accident here last night. kuch karo please",injured_animal,high
+"Dry dead tree near the school, very risky for children. Location: opposite the ration shop in Bagalakunte.",fallen_tree,high
+"The footpath is full of litter, no sweeping is happening in this area. Location: opposite the ATM in Sanjaya Nagar.",sweeping_not_done,low
+"The pole light at the corner of our lane is dead, chain snatching risk is high because it is so dark. Location: near the ATM, Sanjaya Nagar. This has been the case since yesterday.",streetlight_not_working,medium
+"The public toilet near the market is blocked and overflowing near the Darshini hotel, Garudachar Playa.",public_toilet_issue,medium
+"Dear BBMP team, Waste was collected but the area is left dirty and scattered after transfer near the government school, Bilekhalli. This has been the case for the past 3 days. Someone got injured because of this. Please look into this matter urgently.",garbage_dump,high
+"Garbage van skipped our lane again, wet waste is rotting inside the house opposite the temple in Kaveripura. Small children use this road every day.",garbage_vehicle_not_arrived,high
+"Dry dead tree near the school, very risky for children opposite the primary health centre in Devarachikkanahalli. This has been the case since two weeks.",fallen_tree,high
+None of the lights on this stretch are glowing after the recent rain. Location: S K Garden main road. kuch karo please,streetlight_not_working,medium
+"The lake is covered with weeds and garbage is floating everywhere. Location: 5th Cross, 2nd Main, Attiguppe. Problem for a month now.",lake_pollution,medium
+"Sir please, Branches have grown into our compound and onto the roof. Location: near the community hall, Jogupalya. jaldi karo please",tree_branch_obstruction,medium
+"Number of strays has increased a lot, please do animal birth control. This has been the case for over a week.",stray_dog_menace,medium
+Branches have grown into our compound and onto the roof at Ganesh Mandir main road. This has been the case from many days.,tree_branch_obstruction,medium
+Workers are burning dry leaves and garbage on the roadside early in the morning at Chowdeswari main road.,garbage_burning,medium
+Dust from the stone crushing unit is covering all the houses. Location: Hosakerehalli main road. This has been the case from many days.,air_noise_pollution,low
+"The pole light at the corner of our lane is dead, chain snatching risk is high because it is so dark. Location: Mahalakshimpuram main road.",streetlight_not_working,medium
+rain water is stagnating on the road for days and is breeding mosquitoes. location: opposite the metro station in naganathapura. for the past 3 days an elderly person almost fell here yesterday.,water_stagnation,high
+Pothole near the speed breaker is causing traffic jams every morning. Location: Devaraj Urs Nagar main road. Problem for over a week.,pothole,medium
+A puppy with a deep wound on its leg needs urgent treatment. Problem since yesterday.,injured_animal,high
+the big hoardiing on top of the building is tilted and may fall in the wind. for a month now,unsafe_hoarding,high
+"Dear BBMP team, There is a deep pothole in the middle of the road and two-wheelers are falling at night near the mosque, Kamakya Nagar. Kindly take necessary action.",pothole,medium
+"the footpaath is full of litter, no sweeping is happening in this area. location: near the police station, vijayanagara krishnadevaraya. for the past 3 days",sweeping_not_done,low
+"To the concerned officer, Cars are parked permanently on the footpath outside the showroom. Location: Hudi main road. I have complained before but nothing happened.",footpath_encroachment,low
+"Respected Sir/Madam, Branches have grown into our compound and onto the roof. Location: near the metro station, Domlur. This has been the case for a month now. Please look into this matter urgently.",tree_branch_obstruction,high
+there is a deep pothole in the midddle of the road and two-wheellers are falling at night. location: jogupalya main road. small children use this road every day.,pothole,high
+"Dear BBMP team, The big hoarding on top of the building is tilted and may fall in the wind at Rajarajeshwari Nagar main road. This has been the case since two weeks. I have complained before but nothing happened.",unsafe_hoarding,high
+"A dead dog is lying on the roadside since yesterday and it has started smelling. Location: 15th Cross, 6th Main, Okalipuram. An elderly person almost fell here yesterday. kuch karo please",dead_animal,high
+"Respected Sir/Madam, Cows are blocking the junction every evening. Location: opposite the ATM in Gandhinagar. This has been the case since last Monday. Thank you.",stray_cattle,low
+"The retaining wall of the storm drain has collapsed. Location: near the post office, Sunkenahalli. This has been the case from many days. thumba problem aagide",swd_blocked_overflow,high
+"Respected Sir/Madam, Pothole near the speed breaker is causing traffic jams every morning at Bapuji Nagar main road. Kindly take necessary action.",pothole,medium
+"there is a deep pothole in the miiddle of the road and two-wheelers are falling at night. location: near the atm, suddagunte palya. for over a week",pothole,medium
+untreated sewagge from the apartment is connected to the storm drain opposite the police station in horamavu. since yesterday,sewage_in_drain,medium
+Drain slabs are broken and the open drain is a danger to pedestrians opposite the primary health centre in Kadu Malleshwara. This has been the case for a month now. Small children use this road every day.,roadside_drain_blocked,high
+"Respected Sir/Madam, Piling work next door goes on till midnight. Location: 13th Cross, 5th Main, Puneet Rajkumar. This has been the case for over a week. Thank you.",construction_noise,low
+"Respected Sir/Madam, The footpath is full of litter, no sweeping is happening in this area. Location: opposite the primary health centre in Bilekhalli. This has been the case since last Monday. I have complained before but nothing happened.",sweeping_not_done,low
+"Number of strays has increased a lot, please do animal birth control. Location: opposite the ration shop in Kammagondanahalli.",stray_dog_menace,medium
+"none of the lights on this stretch are glowing after the recent rain near the water tank, doddakanahalli. from many days",streetlight_not_working,medium
+"garbage van skipped our lane again, wet waste is rotting insiide the house. location: near the darshini hotel, ibluru. from many days",garbage_vehicle_not_arrived,medium
+"Drain slabs are broken and the open drain is a danger to pedestrians at 1st Cross, 11th Main, Chandra Layout.",roadside_drain_blocked,high
+Rain water is stagnating on the road for days and is breeding mosquitoes. This has been the case for the past 3 days.,water_stagnation,medium
+"black spot cleared last month has again filled up with garbage near the apartment main gate, malleswaram.",garbage_dump,medium
+"Garbage van skipped our lane again, wet waste is rotting inside the house. Location: Devaraj Urs Nagar main road.",garbage_vehicle_not_arrived,medium
+The lake is covered with weeds and garbage is floating everywhere. Problem since last Monday.,lake_pollution,medium
+"Anna, A pipe burst near our gate, lot of water getting wasted at 16th Cross, 4th Main, Banashankari Temple. This has been the case for the past 3 days. swalpa nodi",water_leakage_on_road,medium
+"a puppy with a dee wound on its leg needs urgent treatment near the atm, sir m. vishweshwaraiah. for a month now",injured_animal,high
+"Swalpa Pothole near the speed breaker is causing traffic jams every morning. Location: near the park, Basavanapura. bega maadi please",pothole,medium
+"Dear BBMP team, Workers are burning dry leaves and garbage on the roadside early in the morning. Location: Chandra Layout main road. This has been the case for over a week. I have complained before but nothing happened.",garbage_burning,medium
+"Respected Sir/Madam, The pole light at the corner of our lane is dead, chain snatching risk is high because it is so dark at 15th Cross, 3rd Main, Subhash Nagar. This has been the case for the past 3 days. Please look into this matter urgently.",streetlight_not_working,high
+"Sir, The big hoarding on top of the building is tilted and may fall in the wind. Location: Rajeshwari Nagar main road. This has been the case since yesterday. Thank you.",unsafe_hoarding,high
+"Unauthorised commercial construction is happening in a residential area. Location: near the mosque, Devasandra.",unauthorized_construction,low
+"To the concerned officer, Children's play equipment in the park is rusted and the swing is broken. Location: opposite the temple in Okalipuram. This has been the case for a month now. I have complained before but nothing happened.",park_maintenance,medium
+The new road was laid but no street lights were fixed on it. Location: opposite the mosque in J P Park. Problem from many days.,new_streetlight_required,low
+"The footpath is full of litter, no sweeping is happening in this area near the vegetable market, Manorayanapalya.",sweeping_not_done,low
+"The pole light at the corner of our lane is dead, chain snatching risk is high because it is so dark near the bus stop, Sarakki.",streetlight_not_working,medium
+"A puppy with a deep wound on its leg needs urgent treatment. Location: near the police station, Vishveshwara Puram. Problem for a month now.",injured_animal,high
+"Cars are parked permanently on the footpath outside the showroom near the park, Varthuru. This has been the case since last Monday.",footpath_encroachment,low
+"Sir, The lake is covered with weeds and garbage is floating everywhere at 13th Cross, 10th Main, Dodda Bidarakallu. Problem since last Monday. Kindly take necessary action.",lake_pollution,medium
+"Swalpa A huge flex board has been put up on the footpath without permission near the lake bund, Subramanyapura. This has been the case since two weeks. thumba problem aagide",illegal_banner,low
+"Dear BBMP team, Garbage van skipped our lane again, wet waste is rotting inside the house at 18th Cross, 12th Main, Begur. This has been the case for a month now. I have complained before but nothing happened.",garbage_vehicle_not_arrived,medium
+"Cable wires are lying on the road after they fell from the pole at 13th Cross, 1st Main, Sagayarapuram. This has been the case since yesterday.",overhanging_cables,high
+"pothole near the speed breaker is causing traffic jams eevery morning near the vegetable market, nandini layout.",pothole,medium
+Waste was collected but the area is left dirty and scattered after transfer at Jeevanbhima Nagar main road. Problem for the past 3 days.,garbage_dump,medium
+"The footpath tiles are broken and uneven, an elderly person tripped and fell near the primary health centre, Sampangiram Nagar. This has been the case for the past 3 days. An elderly person almost fell here yesterday.",footpath_damaged,high
+"my neighbour' child has beenn admitted with denge, mosquitoes are breeding nearby at muneshwara nagar main road.",dengue_case_reported,high
+"To the concerned officer, Drain slabs are broken and the open drain is a danger to pedestrians at 7th Cross, 8th Main, Madivala. This has been the case since last Monday. I have complained before but nothing happened.",roadside_drain_blocked,high
+"Respected Sir/Madam, The public toilet near the market is blocked and overflowing at 10th Cross, 4th Main, Bharathi Nagar. This has been the case for the past 3 days. Request you to resolve this at the earliest.",public_toilet_issue,medium
+"The hotel kitchen is very unhygienic, rats are seen near the food. Location: 16th Cross, 1st Main, Chowdeswari.",unhygienic_eatery,medium
+Workers are burning dry leaves and garbage on the roadside early in the morning. Problem for over a week. kuch karo please,garbage_burning,medium
+"pothole near the speed breaker is causing traffic jams every morning. location: 4th cross, 10th main, vishwanath nagenahalli. since last monday",pothole,medium
+Fogging was promised but has not happened in our ward this month at Agara main road. This has been the case since yesterday. thumba problem aagide,mosquito_menace,medium
+"a pipe burst near our gate, lot of water getting asted at 2nd cross, 11th main, dodda nekkundi. for over a week",water_leakage_on_road,medium
+"dry dead tree near the school, very risky for children. location: near the railway underpass, bande mutt.",fallen_tree,high
+"garbage van skipped our lane again, wet waste is rotting inside the house. location: 8th cross, 8th main, marathahalli. for over a week",garbage_vehicle_not_arrived,medium
+"Piling work next door goes on till midnight. Location: 1st Cross, 2nd Main, Gayithri Nagar.",construction_noise,low
+"To the concerned officer, Broken concrete pieces from the road work are lying on the roadside. Location: near the playground, Azad Nagar. This has been the case from many days. An elderly person almost fell here yesterday. Please look into this matter urgently.",construction_debris,medium
+"Dear BBMP team, A dead dog is lying on the roadside since yesterday and it has started smelling. Location: near the post office, Kaveripura. This has been the case for over a week. Thank you.",dead_animal,medium
+the road was dug fo a pipeline and has not been restored properly. since two weeks an elderly person almost fell here yesterday.,road_cutting_not_restored,high
+"To the concerned officer, Workers are burning dry leaves and garbage on the roadside early in the morning. Location: near the bakery, Marappana Palya. Thank you.",garbage_burning,medium
+"To the concerned officer, My neighbour's child has been admitted with dengue, mosquitoes are breeding nearby at Kadu Malleshwara main road. Problem for the past 3 days. Kindly take necessary action.",dengue_case_reported,high
+"monkeys are entering houss and snatching food, childrn are scared near the primary health centre, vijayanagar. since yesterday",snake_monkey_bird,medium
+"Cable wires are lying on the road after they fell from the pole. Location: 12th Cross, 6th Main, Devasandra. It is right next to a school.",overhanging_cables,high
+"Garbage van skipped our lane again, wet waste is rotting inside the house. Location: near the bus stop, Nalvadi Krishnaraja Wadior Park. Problem since last Monday.",garbage_vehicle_not_arrived,medium
+The big hoarding on top of the building is tilted and may fall in the wind. Location: opposite the BMTC depot in Sampangiram Nagar.,unsafe_hoarding,high
+"unauthorised commercial construction is happening in a residential area at 14th cross, 4th main, kogilu. for a month now",unauthorized_construction,low
+"Untreated sewage from the apartment is connected to the storm drain. Location: 6th Cross, 2nd Main, Subramanya Nagar.",sewage_in_drain,medium
+"Please sir, swalpa bega None of the lights on this stretch are glowing after the recent rain at 14th Cross, 11th Main, Agrahara Dasarahalli. This has been the case since last Monday. It is right next to a school. swalpa nodi",streetlight_not_working,high
+waste was collected but the ara is left dirty and scaatteredd after transfer.,garbage_dump,medium
+"the litteer biin on the footpath is broken and wate iss all oveer the place at 18th cross, 4th main, shantala nagar.",dustbin_overflow,low
+puppy with a deep wound o its leg needs urgentt treatment. location: opposite the bmtc depot in sampangiram nagar. for a month now,injured_animal,high
+"To the concerned officer, Number of strays has increased a lot, please do animal birth control. Location: near the park, Padmanabha Nagar. Problem since yesterday. Request you to resolve this at the earliest.",stray_dog_menace,medium
+"gaarbage van skipped our lane again, wet waste is rotting inside the house at madivala main road. for over a week",garbage_vehicle_not_arrived,medium
+"Branches have grown into our compound and onto the roof at 7th Cross, 8th Main, Attiguppe. This has been the case since yesterday.",tree_branch_obstruction,medium
+"The footpath tiles are broken and uneven, an elderly person tripped and fell. Location: 17th Cross, 8th Main, Maruthi Seva Nagar. Problem since last Monday. jaldi karo please",footpath_damaged,high
+"Unauthorised commercial construction is happening in a residential area. Location: near the ration shop, Jeevanbhima Nagar.",unauthorized_construction,low
+The new road was laid but no street lights were fixed on it. This has been the case since last Monday. An elderly person almost fell here yesterday.,new_streetlight_required,medium
+"The litter bin on the footpath is broken and waste is all over the place near the petrol bunk, Konanakunte. Problem for a month now. kuch karo please",dustbin_overflow,low
+"Respected Sir/Madam, Cows are blocking the junction every evening. Problem since two weeks. Kindly take necessary action.",stray_cattle,low
+"There is a deep pothole in the middle of the road and two-wheelers are falling at night near the police station, Vijnana Nagar. Problem since yesterday.",pothole,medium
+"The footpath tiles are broken and uneven, an elderly person tripped and fell at 14th Cross, 6th Main, Jai Maruthinagara.",footpath_damaged,high
+"waste was collecte but the area is left irty and scattered aftter transfer. location: 6th cross, 12th main, atturu layout. since last monday",garbage_dump,medium
+Pothole near the speed breaker is causing traffic jams every morning. Location: opposite the temple in Kanneshwara Rama.,pothole,medium
+"Respected Sir/Madam, Workers are burning dry leaves and garbage on the roadside early in the morning. Location: opposite the ATM in Banasavadi. This has been the case for the past 3 days. Please look into this matter urgently.",garbage_burning,high
+The litter bin on the footpath is broken and waste is all over the place. Problem since yesterday.,dustbin_overflow,low
+"drain slabs are broken and the open drain is a danger to pedesttrians. location: near the government school, peenya. for a month now someone got injured because of this.",roadside_drain_blocked,high
+"The pole light at the corner of our lane is dead, chain snatching risk is high because it is so dark near the government school, Veeramadakari. Problem for over a week.",streetlight_not_working,high
+"Respected Sir/Madam, Drain slabs are broken and the open drain is a danger to pedestrians. Location: opposite the primary health centre in Dodda Bidarakallu. I have complained before but nothing happened.",roadside_drain_blocked,high
+"Dear BBMP team, A dead dog is lying on the roadside since yesterday and it has started smelling. Location: near the church, Malleswaram. Problem since yesterday. Thank you.",dead_animal,medium
+"To the concerned officer, The litter bin on the footpath is broken and waste is all over the place. Location: near the community hall, Kuvempunagar. Problem from many days. I have complained before but nothing happened.",dustbin_overflow,low
+"none of the lights on this stretch are glowing after the recent rain near the medical shop, banasavadi. for over a week",streetlight_not_working,medium
+"Black spot cleared last month has again filled up with garbage at 4th Cross, 9th Main, Dodda Bommasandra.",garbage_dump,medium
+"Dear BBMP team, Monkeys are entering houses and snatching food, children are scared at 10th Cross, 5th Main, Whitefield. I have complained before but nothing happened.",snake_monkey_bird,high
+"Rain water is stagnating on the road for days and is breeding mosquitoes near the post office, Vishwanath Nagenahalli.",water_stagnation,medium
+"The new road was laid but no street lights were fixed on it. Location: near the bus stop, Puneet Rajkumar. This has been the case since two weeks.",new_streetlight_required,low
+"None of the lights on this stretch are glowing after the recent rain. Location: 4th Cross, 2nd Main, Devarachikkanahalli. Problem for over a week.",streetlight_not_working,medium
+"To the concerned officer, Garbage van skipped our lane again, wet waste is rotting inside the house at Someshwara main road. Please look into this matter urgently.",garbage_vehicle_not_arrived,high
+"A puppy with a deep wound on its leg needs urgent treatment near the temple, Gandhinagar. This has been the case for over a week.",injured_animal,high
+Broken concrete pieces from the road work are lying on the roadside opposite the post office in Vannarapete.,construction_debris,low
+"the public toilet near the market is blocked and overflowing. location: near the lake bund, k r puram.",public_toilet_issue,medium
+"Drain slabs are broken and the open drain is a danger to pedestrians. Location: near the metro station, Kengeri. bega maadi please",roadside_drain_blocked,high
+"Bhai, Dry dead tree near the school, very risky for children. Location: Ashoka Pillar main road. Problem since two weeks. bahut problem hai",fallen_tree,high
+"A pipe burst near our gate, lot of water getting wasted. Location: 13th Cross, 3rd Main, Prakash Nagar. Problem since last Monday.",water_leakage_on_road,medium
+"A stray dog bit my son near the park this morning at 9th Cross, 3rd Main, Prakash Nagar. There was an accident here last night.",dog_bite,high
+Pothole near the speed breaker is causing traffic jams every morning. Location: Hagadur main road.,pothole,medium
+"Drain slabs are broken and the open drain is a danger to pedestrians. Location: 18th Cross, 2nd Main, Bommanahalli. Problem from many days.",roadside_drain_blocked,high
+"none of the lights on this stretch are glowing after the recent rain near the water tank, mahadevapura. please treat this as urgent, it is dangerous.",streetlight_not_working,high
+"To the concerned officer, Broken concrete pieces from the road work are lying on the roadside opposite the Darshini hotel in Manorayanapalya. This has been the case from many days. Thank you.",construction_debris,low
+"Yaar, Pothole near the speed breaker is causing traffic jams every morning at Dattatreya Temple main road. bahut problem hai",pothole,medium
+Drain slabs are broken and the open drain is a danger to pedestrians opposite the apartment main gate in Veera Sindhura Lakshamana. bahut problem hai,roadside_drain_blocked,high
+"Sir please, Workers are burning dry leaves and garbage on the roadside early in the morning. Location: near the water tank, Ullal. bahut problem hai",garbage_burning,medium
+"The lake is covered with weeds and garbage is floating everywhere. Location: 13th Cross, 5th Main, Domlur. Problem for a month now. It is right next to a school.",lake_pollution,high
+Pothole near the speed breaker is causing traffic jams every morning. Location: opposite the park in Jaraganahalli. This has been the case since yesterday.,pothole,medium
+the pulic toilet near the arket is bblocked and overflowin opposite the railway underpass in dayananda nagar. since yesterday,public_toilet_issue,medium
+a dead dog is lying on the roadside since yesterdday and it has started smelling at jaraganahalli main road. from many days,dead_animal,medium
+"Number of strays has increased a lot, please do animal birth control near the Darshini hotel, Vijayanagara Krishnadevaraya.",stray_dog_menace,medium
+Untreated sewage from the apartment is connected to the storm drain at Vidyapeeta main road. Problem for a month now. Small children use this road every day.,sewage_in_drain,high
+"Anna, Garbage van skipped our lane again, wet waste is rotting inside the house. Location: near the ATM, Ashoka Pillar. This has been the case since last Monday. bega maadi please",garbage_vehicle_not_arrived,medium
+"Dear BBMP team, Someone got a mild shock touching the street light pole, there is an earthing problem at 15th Cross, 4th Main, Kalena Agrahara. Small children use this road every day. Request you to resolve this at the earliest.",open_junction_box_live_wire,high
+"A puppy with a deep wound on its leg needs urgent treatment. Location: 14th Cross, 7th Main, J P Nagar. Problem since yesterday.",injured_animal,high
+"Lights are glowing at 2 in the afternoon, please check the timer switch at Govindaraja Nagar main road. This has been the case from many days.",streetlight_on_daytime,low
+"To the concerned officer, The retaining wall of the storm drain has collapsed. Location: Doddagollarahatti main road. This has been the case for a month now. I have complained before but nothing happened.",swd_blocked_overflow,high
+"Lights are glowing at 2 in the afternoon, please check the timer switch near the railway underpass, BTM Layout. Someone got injured because of this.",streetlight_on_daytime,medium
+"Dear BBMP team, There is a deep pothole in the middle of the road and two-wheelers are falling at night. This has been the case since yesterday. Please look into this matter urgently.",pothole,high
+"My neighbour's child has been admitted with dengue, mosquitoes are breeding nearby. Location: 12th Cross, 8th Main, Veerabhadranagar. This has been the case from many days.",dengue_case_reported,high
+"Dear BBMP team, Black spot cleared last month has again filled up with garbage at 15th Cross, 11th Main, Hampi Nagar. This has been the case for the past 3 days. Kindly take necessary action.",garbage_dump,medium
+"garbage van skippd our lane again, wet wate is rotting insid the house. location: near the police station, vasanth nagar.",garbage_vehicle_not_arrived,medium
+Branches have grown into our compound and onto the roof.,tree_branch_obstruction,medium
+"open defecation is happening near the railway track behnd our houses near the park, prakash nagar. since two weeks",public_urination,low
+"Anna, Number of strays has increased a lot, please do animal birth control. Location: 5th Cross, 1st Main, J P Park. Problem since yesterday. thumba problem aagide",stray_dog_menace,medium
+"Pothole near the speed breaker is causing traffic jams every morning. Location: 17th Cross, 11th Main, Begur. Problem since last Monday. jaldi karo please",pothole,medium
+The big hoarding on top of the building is tilted and may fall in the wind. This has been the case for the past 3 days.,unsafe_hoarding,high
+"Garbage van skipped our lane again, wet waste is rotting inside the house.",garbage_vehicle_not_arrived,medium
+"Respected Sir/Madam, Workers are burning dry leaves and garbage on the roadside early in the morning opposite the petrol bunk in Dodda Bidarakallu. Please look into this matter urgently.",garbage_burning,high
+"Sir, A pipe burst near our gate, lot of water getting wasted at 14th Cross, 1st Main, Kadu Malleshwara. This has been the case for the past 3 days. An elderly person almost fell here yesterday. Kindly take necessary action.",water_leakage_on_road,high
+"Number of strays has increased a lot, please do animal birth control at 10th Cross, 9th Main, Binnipete. This has been the case for the past 3 days.",stray_dog_menace,medium
+"fogging was promised but has not hapened in our ward this month. location: 7th cross, 2nd main, vijayanagar.",mosquito_menace,medium
+"To the concerned officer, Number of strays has increased a lot, please do animal birth control at 12th Cross, 8th Main, Tilak Nagar. Please look into this matter urgently.",stray_dog_menace,high
+"a dead dog is lying on the roaddside since esterday and it has started smelling. location: 16th cross, 5th main, ganga nagar. for over a week",dead_animal,medium
+"Cable wires are lying on the road after they fell from the pole near the bakery, K R Puram. This has been the case since last Monday.",overhanging_cables,high
+"A dead dog is lying on the roadside since yesterday and it has started smelling near the apartment main gate, Kengeri.",dead_animal,medium
+"Lights are glowing at 2 in the afternoon, please check the timer switch opposite the lake bund in Bande Mutt.",streetlight_on_daytime,low
+"Drain slabs are broken and the open drain is a danger to pedestrians. Location: 6th Cross, 2nd Main, Padarayanapura. Problem since two weeks.",roadside_drain_blocked,high
+"Branches have grown into our compound and onto the roof at 5th Cross, 10th Main, Amrutahalli. This has been the case for the past 3 days.",tree_branch_obstruction,medium
+"Unauthorised commercial construction is happening in a residential area. Location: opposite the apartment main gate in Nagapura. Please treat this as urgent, it is dangerous.",unauthorized_construction,medium
+"Open defecation is happening near the railway track behind our houses at 2nd Cross, 5th Main, Nalvadi Krishnaraja Wadior Park. Problem since last Monday. bahut problem hai",public_urination,low
+Broken concrete pieces from the road work are lying on the roadside. Location: Dayananda Nagar main road. Problem for a month now. Small children use this road every day.,construction_debris,medium
+"Piling work next door goes on till midnight at 14th Cross, 12th Main, Jakkasandra. This has been the case for a month now.",construction_noise,low
+"none of tthe lights on this stretch are glowing after the recent rain. location: near the metro station, girinagar. since last monday",streetlight_not_working,medium
+"Dear BBMP team, My neighbour's child has been admitted with dengue, mosquitoes are breeding nearby. Location: 5th Cross, 6th Main, Vijayanagar. Problem since last Monday. Kindly take necessary action.",dengue_case_reported,high
+"Waste was collected but the area is left dirty and scattered after transfer. Location: near the railway underpass, Gandhinagar.",garbage_dump,medium
+"The footpath is full of litter, no sweeping is happening in this area. This has been the case from many days. jaldi karo please",sweeping_not_done,low
+"Cows are blocking the junction every evening. Location: 13th Cross, 6th Main, Kammagondanahalli.",stray_cattle,low
+"The footpath tiles are broken and uneven, an elderly person tripped and fell at Sudham Nagara main road.",footpath_damaged,high
+None of the lights on this stretch are glowing after the recent rain. Location: opposite the lake bund in Mangammanapalya.,streetlight_not_working,medium
+"Dear BBMP team, Dry dead tree near the school, very risky for children. Location: Shakambari Nagar main road. This has been the case since two weeks. Thank you.",fallen_tree,high
+"Respected Sir/Madam, A huge flex board has been put up on the footpath without permission at 1st Cross, 11th Main, RBI layout. This has been the case for a month now. Request you to resolve this at the earliest.",illegal_banner,low
+"Someone got a mild shock touching the street light pole, there is an earthing problem near the mosque, Azad Nagar. Problem for over a week.",open_junction_box_live_wire,high
+"The pole light at the corner of our lane is dead, chain snatching risk is high because it is so dark. Location: near the mosque, Vasanthpura. This has been the case for the past 3 days.",streetlight_not_working,medium
+cars are parked permanently n the fotpath ooutside the showroom opposite the community hall in sunkadakatte. from many days,footpath_encroachment,low
+"To the concerned officer, Piling work next door goes on till midnight at 4th Cross, 6th Main, Kadugodi. This has been the case since two weeks. Request you to resolve this at the earliest.",construction_noise,low
+drain slab are broken and the open drain is a danger to pedestrians. location: opposite the mosque in byatarayanapura. from many days,roadside_drain_blocked,high
+"dust from the stone crushing unit is covering all the houses. location: near the ration shop, doddagollarahatti. since two weeks",air_noise_pollution,low
+"Branches have grown into our compound and onto the roof at 1st Cross, 5th Main, Gali Anjenaya Temple. Problem for a month now.",tree_branch_obstruction,medium
+"To the concerned officer, Broken concrete pieces from the road work are lying on the roadside. Location: 1st Cross, 12th Main, Gandhinagar. Kindly take necessary action.",construction_debris,low
+"Broken concrete pieces from the road work are lying on the roadside at 2nd Cross, 8th Main, Mattikere. Problem since two weeks.",construction_debris,low
+"Number of strays has increased a lot, please do animal birth control. Location: 11th Cross, 1st Main, Kempapura Agrahara. Problem since last Monday. Please treat this as urgent, it is dangerous.",stray_dog_menace,high
+Sir dayavittu Unauthorised commercial construction is happening in a residential area. Location: opposite the BMTC depot in Kammanahalli. This has been the case for a month now. swalpa nodi,unauthorized_construction,low
+"The footpath is full of litter, no sweeping is happening in this area near the police station, Azad Nagar. This has been the case since yesterday.",sweeping_not_done,low
+The lake is covered with weeds and garbage is floating everywhere at Devaraj Urs Nagar main road.,lake_pollution,medium
+"someone got a mild shock touching the street light pole, there is an earthing problem. location: near the water tank, binnipete.",open_junction_box_live_wire,high
+"Number of strays has increased a lot, please do animal birth control near the primary health centre, Gali Anjenaya Temple. This has been the case since two weeks. kuch karo please",stray_dog_menace,medium
+"Respected Sir/Madam, The footpath tiles are broken and uneven, an elderly person tripped and fell. Location: 3rd Cross, 2nd Main, Manorayanapalya. I have complained before but nothing happened.",footpath_damaged,high
+"To the concerned officer, Rain water is stagnating on the road for days and is breeding mosquitoes. Location: 3rd Cross, 1st Main, Vishwanath Nagenahalli. An elderly person almost fell here yesterday. Please look into this matter urgently.",water_stagnation,high
+"The lake is covered with weeds and garbage is floating everywhere at 1st Cross, 3rd Main, Tilak Nagar. This has been the case since two weeks.",lake_pollution,medium
+"the retaining wall of the storm drain has collapsed at 17th cross, 5th main, avalahalli. there was an accident here last night.",swd_blocked_overflow,high
+"The footpath is full of litter, no sweeping is happening in this area. Location: 11th Cross, 12th Main, Prakash Nagar.",sweeping_not_done,low
+"a stray dog bit my son near the park this morning. location: 12th cross, 8th main, rupenaagrahara. there was an accident here last night.",dog_bite,high
+"waste was collected but the area is left dirty and scattered after transfer at 5th cross, 4th main, umamaheshwara. for a month now",garbage_dump,medium
+"Dear BBMP team, Fogging was promised but has not happened in our ward this month near the lake bund, Rajamahal Guttahalli. Problem for a month now. Thank you.",mosquito_menace,medium
+"Bhai, Lights are glowing at 2 in the afternoon, please check the timer switch. Location: Puttenahalli - Sarakki Lake main road. Problem since two weeks. There was an accident here last night. bahut problem hai",streetlight_on_daytime,medium
+"Garbage van skipped our lane again, wet waste is rotting inside the house at Kengeri main road. Problem since last Monday.",garbage_vehicle_not_arrived,medium
+"Fogging was promised but has not happened in our ward this month. Location: near the apartment main gate, Chowdeswari. Problem since last Monday.",mosquito_menace,medium
+"monkeys ae entering houses and snatching food, children are scred. location: opposite the lake bund in nagarabhavi. since last monday",snake_monkey_bird,high
+"Sir, Pothole near the speed breaker is causing traffic jams every morning. Location: near the park, Kogilu. This has been the case since last Monday. Please look into this matter urgently.",pothole,high
+"a puppy wiith a deep wound on its leg needs urgent treatment. location: 8th cross, 6th main, dharmaraya swamy temple.",injured_animal,high
+"Sir dayavittu None of the lights on this stretch are glowing after the recent rain near the medical shop, Ramaswamy Palya. swalpa nodi",streetlight_not_working,medium
+"My neighbour's child has been admitted with dengue, mosquitoes are breeding nearby. Location: near the church, Chandra Layout.",dengue_case_reported,high
+"My neighbour's child has been admitted with dengue, mosquitoes are breeding nearby. Location: Kudlu main road. This has been the case for over a week. An elderly person almost fell here yesterday.",dengue_case_reported,high
+"There is a deep pothole in the middle of the road and two-wheelers are falling at night. Location: near the Darshini hotel, Radhakrishna Temple.",pothole,medium
+"The new road was laid but no street lights were fixed on it near the temple, Yelachenahalli. Problem for the past 3 days.",new_streetlight_required,low
+"Yaar, Open defecation is happening near the railway track behind our houses at 1st Cross, 9th Main, Old Thippasandra. This has been the case for a month now. kuch karo please",public_urination,low
+"The footpath is full of litter, no sweeping is happening in this area at 12th Cross, 11th Main, Whitefield. This has been the case since yesterday.",sweeping_not_done,low
+"The new road was laid but no street lights were fixed on it. Location: 6th Cross, 2nd Main, Chokkasandra. Problem for a month now.",new_streetlight_required,low
+"Please sir, swalpa bega The footpath is full of litter, no sweeping is happening in this area. Location: 9th Cross, 11th Main, Naganathapura. This has been the case from many days. bega maadi please",sweeping_not_done,low
+"To the concerned officer, Piling work next door goes on till midnight at Dr. Raj Kumar main road. This has been the case since two weeks. Kindly take necessary action.",construction_noise,low
+"Sir please, Fogging was promised but has not happened in our ward this month near the railway underpass, Jayachamarajendra  Nagar. jaldi karo please",mosquito_menace,medium
+Fogging was promised but has not happened in our ward this month at Byatarayanapura main road. This has been the case for the past 3 days. swalpa nodi,mosquito_menace,medium
+"Garbage van skipped our lane again, wet waste is rotting inside the house. This has been the case for over a week.",garbage_vehicle_not_arrived,medium
+"pothole near the speed breaker is ccausing traffic jams every morning. location: 2nd cross, 2nd main, subramanyapura.",pothole,medium
+"Branches have grown into our compound and onto the roof. Location: near the petrol bunk, Kamakya Nagar. Problem since two weeks.",tree_branch_obstruction,medium
+"The lake is covered with weeds and garbage is floating everywhere. Location: 12th Cross, 5th Main, Jakkuru. Problem for the past 3 days.",lake_pollution,medium
+"To the concerned officer, Dry dead tree near the school, very risky for children opposite the apartment main gate in Sampangiram Nagar. Request you to resolve this at the earliest.",fallen_tree,high
+"Dear BBMP team, Drain slabs are broken and the open drain is a danger to pedestrians. Location: 5th Cross, 6th Main, Chokkasandra. This has been the case for over a week. Request you to resolve this at the earliest.",roadside_drain_blocked,high
+"A stray dog bit my son near the park this morning. Location: near the Darshini hotel, Kadu Malleshwara. This has been the case since yesterday. Someone got injured because of this.",dog_bite,high
+"Dear BBMP team, Cable wires are lying on the road after they fell from the pole. Location: Uttarahalli main road. Problem for the past 3 days. Request you to resolve this at the earliest.",overhanging_cables,high
+"A pipe burst near our gate, lot of water getting wasted opposite the primary health centre in Maruthi Mandir. This has been the case since yesterday.",water_leakage_on_road,medium
+"Cars are parked permanently on the footpath outside the showroom at 16th Cross, 7th Main, Jakkasandra.",footpath_encroachment,low
+"There is a deep pothole in the middle of the road and two-wheelers are falling at night. Location: near the post office, Hampi Nagar.",pothole,medium
+"Dear BBMP team, Garbage van skipped our lane again, wet waste is rotting inside the house. Location: Sudham Nagara main road. Problem for the past 3 days. Thank you.",garbage_vehicle_not_arrived,medium
+"Respected Sir/Madam, Black spot cleared last month has again filled up with garbage near the apartment main gate, Varthuru. This has been the case since two weeks. An elderly person almost fell here yesterday. Request you to resolve this at the earliest.",garbage_dump,high
+"Someone got a mild shock touching the street light pole, there is an earthing problem. Location: near the post office, Rajarajeshwari Nagar. Problem for the past 3 days.",open_junction_box_live_wire,high
+Drain slabs are broken and the open drain is a danger to pedestrians. Location: opposite the railway underpass in Chalavadipalya. Problem since last Monday.,roadside_drain_blocked,high
+"Dear BBMP team, The hotel kitchen is very unhygienic, rats are seen near the food. Location: near the mosque, Hennur. Please look into this matter urgently.",unhygienic_eatery,high
+Children's play equipment in the park is rusted and the swing is broken opposite the government school in Binnipete.,park_maintenance,medium
+"number of strays has inncreased a lot, pls do animal birth control. location: 6th cross, 7th main, k r puram.",stray_dog_menace,medium
+"Please sir, swalpa bega Drain slabs are broken and the open drain is a danger to pedestrians near the water tank, Ganga Nagar. Problem since last Monday. bega maadi please",roadside_drain_blocked,high
+"Monkeys are entering houses and snatching food, children are scared. Location: 14th Cross, 10th Main, Kempapura Agrahara. Problem since yesterday.",snake_monkey_bird,high
+Unauthorised commercial construction is happening in a residential area. This has been the case for a month now.,unauthorized_construction,low
+"Cars are parked permanently on the footpath outside the showroom. Location: 15th Cross, 1st Main, Basaveshwara Nagar. This has been the case for a month now.",footpath_encroachment,low
+"A dead dog is lying on the roadside since yesterday and it has started smelling near the petrol bunk, Kodigehalli.",dead_animal,medium
+"Branches have grown into our compound and onto the roof. Location: near the ration shop, Jakkuru. This has been the case since yesterday. bega maadi please",tree_branch_obstruction,medium
+"The road was dug for a pipeline and has not been restored properly. Location: 8th Cross, 7th Main, Adugodi. This has been the case since last Monday.",road_cutting_not_restored,medium
+none of the lighhts on this stretch are glowing after the recent rain opposite the petrol bunk in govindaraja nagar. since yesterday,streetlight_not_working,medium
+The road was dug for a pipeline and has not been restored properly.,road_cutting_not_restored,medium
+"Children's play equipment in the park is rusted and the swing is broken near the temple, Atturu Layout. Problem since two weeks.",park_maintenance,medium
+"Dear BBMP team, Number of strays has increased a lot, please do animal birth control at Subhash Nagar main road. Problem since last Monday. I have complained before but nothing happened.",stray_dog_menace,medium
+"lights are glowing at 2 in the afternoon, pls check the timmer switch. location: opposite the playground in byrasandra. since yesterday",streetlight_on_daytime,low
+"Respected Sir/Madam, Cable wires are lying on the road after they fell from the pole. Location: 4th Cross, 9th Main, Banasavadi. Problem for the past 3 days. An elderly person almost fell here yesterday. I have complained before but nothing happened.",overhanging_cables,high
+"Swalpa The new road was laid but no street lights were fixed on it. Location: 6th Cross, 8th Main, Srinivasa Nagar. Problem for the past 3 days. thumba problem aagide",new_streetlight_required,low
+unauthorised commercial construction is happeninng in a residential area. location: opposite the primary health centre in mallasandra.,unauthorized_construction,low
+"The footpath tiles are broken and uneven, an elderly person tripped and fell. Location: 11th Cross, 2nd Main, Marappana Palya. This has been the case for over a week.",footpath_damaged,high
+"garbage vn skipped our lane again, wet waste is rotting inside the house. location: attiguppe main road. since yesterday",garbage_vehicle_not_arrived,medium
+Branches have grown into our compound and onto the roof. Location: Herohalli main road. Problem since last Monday.,tree_branch_obstruction,medium
+A puppy with a deep wound on its leg needs urgent treatment opposite the mosque in Sriramamandir.,injured_animal,high
+"Number of strays has increased a lot, please do animal birth control near the Darshini hotel, Dharmaraya Swamy Temple. Problem since last Monday.",stray_dog_menace,medium
+"The hotel kitchen is very unhygienic, rats are seen near the food. Location: Sanjaya Nagar main road. jaldi karo please",unhygienic_eatery,medium
+"To the concerned officer, Dust from the stone crushing unit is covering all the houses. Please look into this matter urgently.",air_noise_pollution,medium
+"The retaining wall of the storm drain has collapsed near the temple, Jogupalya. Problem since two weeks.",swd_blocked_overflow,high
+"To the concerned officer, Drain slabs are broken and the open drain is a danger to pedestrians. Location: near the lake bund, Kadugodi. Problem from many days. Thank you.",roadside_drain_blocked,high
+"To the concerned officer, Black spot cleared last month has again filled up with garbage at 1st Cross, 7th Main, Chunchaghatta. Problem since two weeks. I have complained before but nothing happened.",garbage_dump,medium
+"None of the lights on this stretch are glowing after the recent rain at 18th Cross, 3rd Main, Shivanagara. This has been the case since last Monday.",streetlight_not_working,medium
+"Bhai, None of the lights on this stretch are glowing after the recent rain near the railway underpass, Puneet Rajkumar. Problem since two weeks. jaldi karo please",streetlight_not_working,medium
+"Sir, Cars are parked permanently on the footpath outside the showroom near the medical shop, Kammagondanahalli. Thank you.",footpath_encroachment,low
+"Cars are parked permanently on the footpath outside the showroom near the government school, Veeramadakari. This has been the case since yesterday.",footpath_encroachment,medium
+"Dear BBMP team, The road was dug for a pipeline and has not been restored properly at 10th Cross, 8th Main, Hoysala Nagar. An elderly person almost fell here yesterday. Kindly take necessary action.",road_cutting_not_restored,high
+"The road was dug for a pipeline and has not been restored properly. Location: 5th Cross, 2nd Main, Vidyaranyapura. Problem since last Monday.",road_cutting_not_restored,medium
+"Broken concrete pieces from the road work are lying on the roadside. Location: near the water tank, Hoysala Nagar. This has been the case for over a week.",construction_debris,low
+"A huge flex board has been put up on the footpath without permission. Location: 7th Cross, 5th Main, Malleswaram.",illegal_banner,low
+Broken concrete pieces from the road work are lying on the roadside at Dayananda Nagar main road.,construction_debris,low
+"Unauthorised commercial construction is happening in a residential area at 4th Cross, 5th Main, Gandhinagar. Problem since two weeks. jaldi karo please",unauthorized_construction,low
+"Dry dead tree near the school, very risky for children. Location: 4th Cross, 6th Main, Srinagar. Problem since two weeks. Someone got injured because of this.",fallen_tree,high
+"Dear BBMP team, The pole light at the corner of our lane is dead, chain snatching risk is high because it is so dark. Location: 6th Cross, 1st Main, Vishwanath Nagenahalli. Problem since yesterday. Request you to resolve this at the earliest.",streetlight_not_working,medium
+The litter bin on the footpath is broken and waste is all over the place at Begur main road. Problem from many days.,dustbin_overflow,low
+"Unauthorised commercial construction is happening in a residential area at 12th Cross, 1st Main, Madivala. Problem since yesterday.",unauthorized_construction,low
+"Workers are burning dry leaves and garbage on the roadside early in the morning. Location: 9th Cross, 4th Main, Kushal Nagar.",garbage_burning,medium
+"Children's play equipment in the park is rusted and the swing is broken. Location: near the mosque, Yediyur. This has been the case for over a week.",park_maintenance,medium
+"Dear BBMP team, Pothole near the speed breaker is causing traffic jams every morning. Location: near the bakery, Garudachar Playa. I have complained before but nothing happened.",pothole,medium
+"To the concerned officer, Dry dead tree near the school, very risky for children. Problem since last Monday. Request you to resolve this at the earliest.",fallen_tree,high
+"Respected Sir/Madam, The retaining wall of the storm drain has collapsed at 8th Cross, 11th Main, Yelachenahalli. I have complained before but nothing happened.",swd_blocked_overflow,high
+"A pipe burst near our gate, lot of water getting wasted at 12th Cross, 6th Main, Yelahanka Satellite Town.",water_leakage_on_road,medium
+"Untreated sewage from the apartment is connected to the storm drain at 4th Cross, 6th Main, Kempapura Agrahara. Problem from many days.",sewage_in_drain,medium
+Cars are parked permanently on the footpath outside the showroom. Location: Binnipete main road. Problem since last Monday. kuch karo please,footpath_encroachment,low
+"dry dead tree near the schoooll, very risky for children at 10th cross, 9th main, basaveshwara nagar.",fallen_tree,high
+"The retaining wall of the storm drain has collapsed. Problem for the past 3 days. Please treat this as urgent, it is dangerous.",swd_blocked_overflow,high
+"Cars are parked permanently on the footpath outside the showroom. Location: 17th Cross, 2nd Main, Ejipura. This has been the case for a month now.",footpath_encroachment,low
+"number of strays has increased a lot, pls do animal birth control. location: opposite the medical shop in mahalakshimpuram.",stray_dog_menace,medium
+"Sir, Unauthorised commercial construction is happening in a residential area at 14th Cross, 11th Main, Nalvadi Krishnaraja Wadior Park. I have complained before but nothing happened.",unauthorized_construction,low
+Sir dayavittu Untreated sewage from the apartment is connected to the storm drain. Location: Jai Maruthinagara main road. thumba problem aagide,sewage_in_drain,medium
+"The hotel kitchen is very unhygienic, rats are seen near the food. Location: near the BMTC depot, Byrasandra.",unhygienic_eatery,medium
+"To the concerned officer, Garbage van skipped our lane again, wet waste is rotting inside the house. This has been the case for over a week. Thank you.",garbage_vehicle_not_arrived,medium
+"Sir dayavittu Cars are parked permanently on the footpath outside the showroom. Location: near the Darshini hotel, Chatrapati Shivaji. swalpa nodi",footpath_encroachment,low
+"Black spot cleared last month has again filled up with garbage at 2nd Cross, 10th Main, Sarakki. This has been the case from many days.",garbage_dump,medium
+Cable wires are lying on the road after they fell from the pole. Location: Vannarapete main road.,overhanging_cables,high
+"Yaar, Dust from the stone crushing unit is covering all the houses. Location: 2nd Cross, 8th Main, Vijnana Nagar. kuch karo please",air_noise_pollution,low
+"Dear BBMP team, Workers are burning dry leaves and garbage on the roadside early in the morning. Location: near the bus stop, Devarachikkanahalli. It is right next to a school. Kindly take necessary action.",garbage_burning,high
+Broken concrete pieces from the road work are lying on the roadside. Someone got injured because of this.,construction_debris,medium
+"Dry dead tree near the school, very risky for children. This has been the case for a month now.",fallen_tree,high
+"Cable wires are lying on the road after they fell from the pole near the church, Hosakerehalli.",overhanging_cables,high
+"Garbage van skipped our lane again, wet waste is rotting inside the house. Location: Whitefield main road. This has been the case since yesterday. An elderly person almost fell here yesterday.",garbage_vehicle_not_arrived,high
+dust from the stone crushing uit is covering all the houses. since last monday,air_noise_pollution,low
+"a huge flex board hhas been put up on the footpath without permissin. location: near the police station, dr. raj kumar.",illegal_banner,low
+"garbage van skipped our lane again, wwet waste is rotting inside the house. location: near the apartment main gate, kadugondanahalli.",garbage_vehicle_not_arrived,medium
+"workers are burning dry leaves and garbage on the roadside arly in the morning near the lake bund, padmanabha nagar.",garbage_burning,medium
+fogging was promised but has nnot happened in our ward this month opposite the playground in naganathapura. for over a week,mosquito_menace,medium
+Black spot cleared last month has again filled up with garbage at Kamakya Nagar main road.,garbage_dump,medium
+waste was collected but the area is lft dirty and scattered after ttransfer.,garbage_dump,medium
+"Swalpa Cars are parked permanently on the footpath outside the showroom. Location: 2nd Cross, 6th Main, Sunkadakatte. Problem since last Monday. thumba problem aagide",footpath_encroachment,low
+"Respected Sir/Madam, The public toilet near the market is blocked and overflowing. Location: near the petrol bunk, Dodda Nekkundi. Kindly take necessary action.",public_toilet_issue,medium
+"Cars are parked permanently on the footpath outside the showroom. Location: near the primary health centre, Yediyur. This has been the case for the past 3 days. An elderly person almost fell here yesterday.",footpath_encroachment,medium
+"aste was collected but the area is left dirty and scattered after transfer. location: near the medical shop, hampi nagar.",garbage_dump,medium
+"Garbage van skipped our lane again, wet waste is rotting inside the house. This has been the case since yesterday.",garbage_vehicle_not_arrived,medium
+"Monkeys are entering houses and snatching food, children are scared at 11th Cross, 6th Main, Neelasandra.",snake_monkey_bird,high
+workers are buning dry leaves and grbage on the roadside early in the morning. location: opposite the bakery in sir m. vishweshwaraiah. since yesterday,garbage_burning,medium
+"Black spot cleared last month has again filled up with garbage. Location: near the ration shop, Kumaraswamy Layout.",garbage_dump,medium
+black spot cleared last month has again filled up with garbage opposite the church in basaveshwara nagar. since two weeks,garbage_dump,medium
+"waste was collected but the area is left dirty and scattered afteer transfer. location: near the bmtc depot, malleswaram. for a month now",garbage_dump,medium
+"the polee light at the corner of our lane is dead, chan snaatching risk is high because it is so dark near the vegetable market, jeevanbhima nagar. from many days",streetlight_not_working,medium
+"A pipe burst near our gate, lot of water getting wasted. This has been the case since two weeks.",water_leakage_on_road,medium
+"Respected Sir/Madam, Number of strays has increased a lot, please do animal birth control at 4th Cross, 5th Main, Dharmaraya Swamy Temple. Request you to resolve this at the earliest.",stray_dog_menace,medium
+There is a deep pothole in the middle of the road and two-wheelers are falling at night opposite the railway underpass in Okalipuram.,pothole,medium
+"A stray dog bit my son near the park this morning. Location: 1st Cross, 7th Main, Kamakya Nagar.",dog_bite,high
+"Branches have grown into our compound and onto the roof near the playground, Hongasandra. This has been the case for a month now. There was an accident here last night.",tree_branch_obstruction,high
+The road was dug for a pipeline and has not been restored properly. Location: Jeevanbhima Nagar main road.,road_cutting_not_restored,medium
+"A pipe burst near our gate, lot of water getting wasted near the government school, Jeevanbhima Nagar. Someone got injured because of this.",water_leakage_on_road,high
+"Dry dead tree near the school, very risky for children. Location: opposite the vegetable market in Vikram Nagar. This has been the case since last Monday. jaldi karo please",fallen_tree,high
+"monkeys are entering houses and snatching food, children are scared at rupenaagrahara main road.",snake_monkey_bird,high
+"The footpath tiles are broken and uneven, an elderly person tripped and fell at 11th Cross, 1st Main, Gali Anjenaya Temple. An elderly person almost fell here yesterday.",footpath_damaged,high
+"the pole light at the corner of our lane is dead, hain sntching risk is high because i is so dark at 14th cross, 11th main, hosakerehalli. for a month now",streetlight_not_working,medium
+"open defecation is happening near the railway track behind our houses at 9th cross, 9th main, ullal. for a month now",public_urination,low
+"Respected Sir/Madam, Open defecation is happening near the railway track behind our houses. Location: 6th Cross, 7th Main, Babusab Palya. This has been the case since two weeks. Thank you.",public_urination,low
+"none of the lights on this stretch are glowing after the recent rain. location: near the community hall, hosahalli. from many days",streetlight_not_working,medium
+children's play equipment in the park is rusted and the swing is broken. location: srinivasa nagar main road.,park_maintenance,medium
+"Cars are parked permanently on the footpath outside the showroom at 7th Cross, 4th Main, Peenya. Someone got injured because of this.",footpath_encroachment,medium
+black spot cleared laast monthh has again filled up with garbage opposite the apartment main gate in babusab palya.,garbage_dump,medium
+"branches have grown into our oompound and onto the roof. location: 15th cross, 10th main, lal bahadur nagar. since two weeks",tree_branch_obstruction,medium
+"Respected Sir/Madam, Cable wires are lying on the road after they fell from the pole at Someshwara Nagar main road. I have complained before but nothing happened.",overhanging_cables,high
+"dust from the stone crushing unit is covering all the houses. location: 7th cross, 4th main, someshwara nagar.",air_noise_pollution,low
+"To the concerned officer, A stray dog bit my son near the park this morning near the apartment main gate, Hanumanth Nagar. Problem for over a week. Please look into this matter urgently.",dog_bite,high
+"the pole light at thee corner of our lane is dead, chain snatching rsk is hiigh because it is so dark. location: 7th cross, 9th main, attiguppe. from many days",streetlight_not_working,medium
+The big hoarding on top of the building is tilted and may fall in the wind opposite the government school in Kudlu. This has been the case for a month now. jaldi karo please,unsafe_hoarding,high
+"To the concerned officer, Black spot cleared last month has again filled up with garbage. Location: near the water tank, Dayananda Nagar. I have complained before but nothing happened.",garbage_dump,medium
+"The litter bin on the footpath is broken and waste is all over the place. Location: near the playground, HAL Airport. This has been the case from many days.",dustbin_overflow,low
+"Sir, My neighbour's child has been admitted with dengue, mosquitoes are breeding nearby. Location: opposite the ration shop in Agaram. Request you to resolve this at the earliest.",dengue_case_reported,high
+"Branches have grown into our compound and onto the roof. Location: 16th Cross, 7th Main, Yelahanka Satellite Town. This has been the case since two weeks.",tree_branch_obstruction,medium
+"Sir please, My neighbour's child has been admitted with dengue, mosquitoes are breeding nearby at 12th Cross, 9th Main, Chunchaghatta. kuch karo please",dengue_case_reported,high
+black spot cleared last month has again filledd up with garbage at agaram main road.,garbage_dump,medium
+"lights are glowing at 2 in the afternoon, pl check the timerr switch. location: opposite the bus stop in devarachikkanahalli. please treat this as urgent, it is dangerous.",streetlight_on_daytime,medium
+"Someone got a mild shock touching the street light pole, there is an earthing problem at Sagayarapuram main road. This has been the case from many days.",open_junction_box_live_wire,high
+"Sir please, The footpath is full of litter, no sweeping is happening in this area at Ejipura main road. Problem since last Monday. jaldi karo please",sweeping_not_done,low
+the public toilet near the market is blocked and oveflowing. since last monday,public_toilet_issue,medium
+Waste was collected but the area is left dirty and scattered after transfer. This has been the case for over a week.,garbage_dump,medium
+branches have groown into our compound aand onto the roof.,tree_branch_obstruction,medium
+"A dead dog is lying on the roadside since yesterday and it has started smelling. Location: 18th Cross, 11th Main, Agara. Problem for a month now. It is right next to a school.",dead_animal,high
+"tthe footpath is full of litter, no sweeping is happening in this area. location: agara main road. since two weeks",sweeping_not_done,low
+"Dear BBMP team, Open defecation is happening near the railway track behind our houses. Location: 6th Cross, 2nd Main, Hosakerehalli. I have complained before but nothing happened.",public_urination,low
+"Fogging was promised but has not happened in our ward this month at 15th Cross, 11th Main, Manorayanapalya.",mosquito_menace,medium
+"Sir, Fogging was promised but has not happened in our ward this month at 2nd Cross, 7th Main, Devaraj Urs Nagar. This has been the case for a month now. I have complained before but nothing happened.",mosquito_menace,medium
+"Sir dayavittu Number of strays has increased a lot, please do animal birth control near the bakery, Kamakya Nagar. This has been the case since two weeks. bega maadi please",stray_dog_menace,medium
+Drain slabs are broken and the open drain is a danger to pedestrians. Problem for a month now.,roadside_drain_blocked,high
+"Drain slabs are broken and the open drain is a danger to pedestrians. Location: near the BMTC depot, K R Puram. This has been the case from many days.",roadside_drain_blocked,high
+"Dear BBMP team, Waste was collected but the area is left dirty and scattered after transfer. Location: near the bus stop, Arakere. Request you to resolve this at the earliest.",garbage_dump,medium
+"Black spot cleared last month has again filled up with garbage at 1st Cross, 2nd Main, Jakkasandra. This has been the case for the past 3 days.",garbage_dump,medium
+"To the concerned officer, The road was dug for a pipeline and has not been restored properly opposite the church in Hosahalli. Problem since two weeks. I have complained before but nothing happened.",road_cutting_not_restored,medium
+Pothole near the speed breaker is causing traffic jams every morning at J P Nagar main road.,pothole,medium
+"cars are parked permanently on the footath outside the showroom. location: 10th cross, 5th main, malleswaram.",footpath_encroachment,low
+"Sir dayavittu Number of strays has increased a lot, please do animal birth control. Problem since last Monday. thumba problem aagide",stray_dog_menace,medium
+"cows are blocking the junction every evning opposite the metro station in chokkasandra. please treat this as urgent, it is dangerous.",stray_cattle,medium
+"Bhai, Cows are blocking the junction every evening. Location: 6th Cross, 5th Main, Hoysala Nagar. This has been the case for a month now. kuch karo please",stray_cattle,low
+Broken concrete pieces from the road work are lying on the roadside. Location: opposite the mosque in Puneet Rajkumar. This has been the case since last Monday.,construction_debris,low
+"Sir, Broken concrete pieces from the road work are lying on the roadside. Location: 10th Cross, 3rd Main, Vidyapeeta. Problem since two weeks. I have complained before but nothing happened.",construction_debris,low
+There is a deep pothole in the middle of the road and two-wheelers are falling at night. Location: opposite the post office in Kempapura Agrahara.,pothole,medium
+rain water i stagnating on the road for days and is breeding mosquitoes at hagadur main road. from many days,water_stagnation,medium
+"Please sir, swalpa bega The new road was laid but no street lights were fixed on it at 13th Cross, 6th Main, Ejipura. Problem for over a week. bega maadi please",new_streetlight_required,low
+"Waste was collected but the area is left dirty and scattered after transfer at 5th Cross, 8th Main, Subramanyapura. Problem for the past 3 days.",garbage_dump,medium
+"Cars are parked permanently on the footpath outside the showroom. Location: 3rd Cross, 10th Main, Byrasandra.",footpath_encroachment,low
+"The pole light at the corner of our lane is dead, chain snatching risk is high because it is so dark near the police station, Naganathapura. Problem for a month now.",streetlight_not_working,medium
+"To the concerned officer, Pothole near the speed breaker is causing traffic jams every morning near the ATM, Kengeri. This has been the case for over a week. Small children use this road every day. Kindly take necessary action.",pothole,high
+"black spot cleared last month has again filled up with garbage. location: 2nd cross, 12th main, rupenaagrahara. from many days",garbage_dump,medium
+"A stray dog bit my son near the park this morning at 14th Cross, 2nd Main, Subhash Nagar. This has been the case for a month now.",dog_bite,high
+Children's play equipment in the park is rusted and the swing is broken at Garudachar Playa main road. Problem from many days.,park_maintenance,medium
+"Garbage van skipped our lane again, wet waste is rotting inside the house at 1st Cross, 8th Main, Subramanya Nagar. Problem since two weeks.",garbage_vehicle_not_arrived,medium
+"Rain water is stagnating on the road for days and is breeding mosquitoes at 7th Cross, 2nd Main, Vishwanath Nagenahalli. Problem since yesterday. bahut problem hai",water_stagnation,medium
+"waste was collected but the area is left dirty and scattered after trasfer near the bakery, k r puram.",garbage_dump,medium
+"The new road was laid but no street lights were fixed on it near the primary health centre, Varthuru. This has been the case for a month now. bahut problem hai",new_streetlight_required,low
+A huge flex board has been put up on the footpath without permission. Location: opposite the police station in Lakshmi Devi Nagar. Problem for the past 3 days.,illegal_banner,low
+"Dust from the stone crushing unit is covering all the houses at 11th Cross, 3rd Main, Someshwara Nagar. This has been the case for over a week.",air_noise_pollution,low
+"Respected Sir/Madam, Cars are parked permanently on the footpath outside the showroom opposite the railway underpass in Srinivasa Nagar. Request you to resolve this at the earliest.",footpath_encroachment,low
+"To the concerned officer, Garbage van skipped our lane again, wet waste is rotting inside the house. Problem since two weeks. I have complained before but nothing happened.",garbage_vehicle_not_arrived,medium
+"Fogging was promised but has not happened in our ward this month at 13th Cross, 9th Main, Attiguppe.",mosquito_menace,medium
+Open defecation is happening near the railway track behind our houses. Location: Bapuji Nagar main road. This has been the case since two weeks. There was an accident here last night.,public_urination,medium
+"Sir, The footpath tiles are broken and uneven, an elderly person tripped and fell. This has been the case from many days. Kindly take necessary action.",footpath_damaged,high
+The road was dug for a pipeline and has not been restored properly at Bilekhalli main road. This has been the case for a month now.,road_cutting_not_restored,medium
+"Bhai, Drain slabs are broken and the open drain is a danger to pedestrians at Nandini Layout main road. kuch karo please",roadside_drain_blocked,high
+"the footpath is full of litter, no sweeeping is happening in ths area. location: 6th cross, 5th main, koramangala. there was an accident here last night.",sweeping_not_done,medium
+"A dead dog is lying on the roadside since yesterday and it has started smelling. Location: near the bus stop, Hebbala. This has been the case for the past 3 days. Please treat this as urgent, it is dangerous. thumba problem aagide",dead_animal,high
+"uunauthorised commmercial construction is happening in a residential area at 4th cross, 8th main, arakere. since last monday",unauthorized_construction,low
+"drain slabs are broken aand the open drain is a danger to pedestrians at 14th cross, 3rd main, c v raman nagar.",roadside_drain_blocked,high
+"drain slabs are broken and the open drain is a danger to pedestrrians near the lake bund, kacharkanahalli. for the past 3 days",roadside_drain_blocked,high
+"The pole light at the corner of our lane is dead, chain snatching risk is high because it is so dark. Location: near the petrol bunk, Deen Dayalu. Problem since yesterday. bega maadi please",streetlight_not_working,medium
+"Fogging was promised but has not happened in our ward this month. Location: near the park, Maruthi Mandir. Problem for the past 3 days.",mosquito_menace,medium
+"Cows are blocking the junction every evening at 9th Cross, 12th Main, Chamundi Nagara. This has been the case for over a week.",stray_cattle,low
+Fogging was promised but has not happened in our ward this month at Bapuji Nagar main road. This has been the case from many days. Someone got injured because of this.,mosquito_menace,high
+"the new road was laid bu no streeet lihts weere fixed on it near the post office, hosahalli.",new_streetlight_required,low
+"The public toilet near the market is blocked and overflowing. Location: opposite the ATM in Hudi. This has been the case for the past 3 days. Please treat this as urgent, it is dangerous.",public_toilet_issue,high
+Broken concrete pieces from the road work are lying on the roadside at Jnana Bharathi main road.,construction_debris,low
+"Garbage van skipped our lane again, wet waste is rotting inside the house. Location: 16th Cross, 3rd Main, Nayandahalli.",garbage_vehicle_not_arrived,medium
+"Open defecation is happening near the railway track behind our houses. Location: near the water tank, Vikram Nagar. This has been the case for a month now. swalpa nodi",public_urination,low
+"Swalpa Fogging was promised but has not happened in our ward this month. Location: near the bakery, Chokkasandra. This has been the case for the past 3 days. swalpa nodi",mosquito_menace,medium
+Untreated sewage from the apartment is connected to the storm drain opposite the park in Kushal Nagar. Problem for a month now.,sewage_in_drain,medium
+"Waste was collected but the area is left dirty and scattered after transfer near the apartment main gate, Shankar Matt. This has been the case since last Monday.",garbage_dump,medium
+"fogging was promied but has not happened in ur ward this month near the bakery, venkateshpura.",mosquito_menace,medium
+A stray dog bit my son near the park this morning. Location: Maruthi Seva Nagar main road. Problem for a month now. Someone got injured because of this. bega maadi please,dog_bite,high
+"Yaar, A dead dog is lying on the roadside since yesterday and it has started smelling. Location: 13th Cross, 1st Main, Uttarahalli. Problem for the past 3 days. bahut problem hai",dead_animal,medium
+"The lake is covered with weeds and garbage is floating everywhere near the community hall, Vrisabhavathi Nagar. This has been the case for a month now.",lake_pollution,medium
+"Garbage van skipped our lane again, wet waste is rotting inside the house. Location: near the playground, Doddagollarahatti.",garbage_vehicle_not_arrived,medium
+"Pothole near the speed breaker is causing traffic jams every morning. Location: 9th Cross, 7th Main, Konena Agrahara. This has been the case for over a week. It is right next to a school.",pothole,high
+"dry dead tree near the school, very risky for children. location: opposite the community hall in yediyur. from many days it is right next to a school.",fallen_tree,high
+The public toilet near the market is blocked and overflowing opposite the water tank in Jakkasandra. This has been the case since last Monday.,public_toilet_issue,medium
+"A pipe burst near our gate, lot of water getting wasted at 2nd Cross, 1st Main, Mattikere.",water_leakage_on_road,medium
+"Monkeys are entering houses and snatching food, children are scared. Location: near the ATM, Devara Jeevanahalli. This has been the case from many days. Small children use this road every day.",snake_monkey_bird,high
+"my neighbour's child has been admitted with dengue, mosquitoes are breedding nearby. for a month now",dengue_case_reported,high
+"broken concrete pieces from the road work are lying on the roadside at 1st cross, 12th main, shivanagara. since last monday",construction_debris,low
+"Respected Sir/Madam, Broken concrete pieces from the road work are lying on the roadside. Location: 2nd Cross, 10th Main, Nagavara. Request you to resolve this at the earliest.",construction_debris,low
+"My neighbour's child has been admitted with dengue, mosquitoes are breeding nearby at Rajagopal Nagar main road. This has been the case for over a week. bega maadi please",dengue_case_reported,high
+"Dry dead tree near the school, very risky for children. Location: near the mosque, Kumaraswamy Layout. Problem from many days.",fallen_tree,high
+"The retaining wall of the storm drain has collapsed. Location: 5th Cross, 12th Main, Vishwanath Nagenahalli. This has been the case for the past 3 days.",swd_blocked_overflow,high
+"My neighbour's child has been admitted with dengue, mosquitoes are breeding nearby at 1st Cross, 4th Main, Chanakya. Problem for a month now.",dengue_case_reported,high
+"Dear BBMP team, The new road was laid but no street lights were fixed on it at 16th Cross, 3rd Main, Kodigehalli. Please look into this matter urgently.",new_streetlight_required,medium
+"Dear BBMP team, The footpath tiles are broken and uneven, an elderly person tripped and fell. Location: 15th Cross, 4th Main, Lingarajapura. Please look into this matter urgently.",footpath_damaged,high
+"the retaining wall of the storm drain has collapsed at 13th cross, 6th main, binnipete.",swd_blocked_overflow,high
+"a huge flex board has been pt up on the footpath without ermission near the mosque, shivanagara. since yesterday",illegal_banner,low
+"dry dead tree near thee school, very risky for children. location: 7th cross, 2nd main, rajaji nagar.",fallen_tree,high
+"Sir, The road was dug for a pipeline and has not been restored properly. Location: Ulsoor main road. Request you to resolve this at the earliest.",road_cutting_not_restored,medium
+"Bhai, The hotel kitchen is very unhygienic, rats are seen near the food near the bakery, Ranadheera Kanteerava. This has been the case for over a week. kuch karo please",unhygienic_eatery,medium
+"Drain slabs are broken and the open drain is a danger to pedestrians. Location: 12th Cross, 4th Main, Konanakunte. This has been the case since last Monday.",roadside_drain_blocked,high
+"Black spot cleared last month has again filled up with garbage. Location: near the church, Maruthi Mandir. Problem for over a week. kuch karo please",garbage_dump,medium
+cows are blocking the junction evey evening at hanumanth nagar main road. since last monday,stray_cattle,low
+"Respected Sir/Madam, Garbage van skipped our lane again, wet waste is rotting inside the house. Location: opposite the Darshini hotel in Ganesh Mandir. Problem since two weeks. Kindly take necessary action.",garbage_vehicle_not_arrived,medium
+"rain water is stagnating on the road for days and is breeding mosquitoes. location: 8th cross, 4th main, kumaraswamy layout. since yesterday",water_stagnation,medium
+"Dear BBMP team, My neighbour's child has been admitted with dengue, mosquitoes are breeding nearby. Location: near the water tank, Nelagadderanahalli. Kindly take necessary action.",dengue_case_reported,high
+"Sir, Lights are glowing at 2 in the afternoon, please check the timer switch. Location: near the ration shop, Aramane Nagara. Please look into this matter urgently.",streetlight_on_daytime,medium
+"The footpath is full of litter, no sweeping is happening in this area at Veera Sindhura Lakshamana main road. This has been the case since last Monday. Please treat this as urgent, it is dangerous. jaldi karo please",sweeping_not_done,medium
+The lake is covered with weeds and garbage is floating everywhere. Problem for a month now.,lake_pollution,medium
+"Number of strays has increased a lot, please do animal birth control at 11th Cross, 10th Main, Ejipura.",stray_dog_menace,medium
+"Garbage van skipped our lane again, wet waste is rotting inside the house at 3rd Cross, 11th Main, Begur. This has been the case for a month now. bahut problem hai",garbage_vehicle_not_arrived,medium
+"the road was dug for a pippeline and has not been restored properly near the lake bund, lakkasandra.",road_cutting_not_restored,medium
+"Dear BBMP team, Dry dead tree near the school, very risky for children near the vegetable market, Lal Bahadur Nagar. This has been the case for a month now. It is right next to a school. Kindly take necessary action.",fallen_tree,high
+"children's play equipment in the park is rusted and the swing is broken. location: near the apartment main gate, okalipuram. since last monday",park_maintenance,medium
+Pothole near the speed breaker is causing traffic jams every morning. Location: opposite the playground in Bilekhalli. This has been the case since yesterday.,pothole,medium
+"The footpath is full of litter, no sweeping is happening in this area.",sweeping_not_done,low
+"Sir, Number of strays has increased a lot, please do animal birth control at 1st Cross, 8th Main, Munnekollala. Problem for the past 3 days. I have complained before but nothing happened.",stray_dog_menace,medium
+"Respected Sir/Madam, Fogging was promised but has not happened in our ward this month at 5th Cross, 1st Main, Byatarayanapura. An elderly person almost fell here yesterday. I have complained before but nothing happened.",mosquito_menace,high
+"Garbage van skipped our lane again, wet waste is rotting inside the house. Location: 12th Cross, 1st Main, Garudachar Playa. Problem since yesterday.",garbage_vehicle_not_arrived,medium
+"my neeighbour's child has been admmitted with denguue, msquitoes are breeding nearby at 5th cross, 9th main, devasandra. since yesterday",dengue_case_reported,high
+The road was dug for a pipeline and has not been restored properly. Location: opposite the vegetable market in Someshwara. This has been the case for over a week.,road_cutting_not_restored,medium
+"Garbage van skipped our lane again, wet waste is rotting inside the house at 1st Cross, 11th Main, Radhakrishna Temple.",garbage_vehicle_not_arrived,medium
+"Sir, Broken concrete pieces from the road work are lying on the roadside at 3rd Cross, 2nd Main, Muneshwara Nagar. Kindly take necessary action.",construction_debris,low
+"The road was dug for a pipeline and has not been restored properly. Location: near the mosque, Ullal. This has been the case since two weeks.",road_cutting_not_restored,medium
+"To the concerned officer, A stray dog bit my son near the park this morning. Location: 2nd Cross, 6th Main, Gottigere. Problem for the past 3 days. I have complained before but nothing happened.",dog_bite,high
+"My neighbour's child has been admitted with dengue, mosquitoes are breeding nearby at 10th Cross, 5th Main, Rajeshwari Nagar. Problem from many days. An elderly person almost fell here yesterday.",dengue_case_reported,high
+"Rain water is stagnating on the road for days and is breeding mosquitoes. Location: near the lake bund, K R Puram. Problem since last Monday.",water_stagnation,medium
+"Sir, The road was dug for a pipeline and has not been restored properly near the post office, Nelagadderanahalli. Request you to resolve this at the earliest.",road_cutting_not_restored,medium
+"Number of strays has increased a lot, please do animal birth control at 15th Cross, 9th Main, Ramaswamy Palya.",stray_dog_menace,medium
+"tthe pole light at the corner of our lane is dead, chain snatching risk is high because it is so dark. location: opposite the post office in rajeshwari nagar. from many days",streetlight_not_working,medium
+"Garbage van skipped our lane again, wet waste is rotting inside the house opposite the church in Chowdeswari. This has been the case for the past 3 days. An elderly person almost fell here yesterday.",garbage_vehicle_not_arrived,high
+"a dead do is lying on the roadside since yesterday and it has started smelling. location: 6th cross, 12th main, hoysala nagar. since last monday",dead_animal,medium
+"The footpath is full of litter, no sweeping is happening in this area at 16th Cross, 5th Main, Dayananda Nagar.",sweeping_not_done,low
+"Bhai, Garbage van skipped our lane again, wet waste is rotting inside the house at Kudlu main road. jaldi karo please",garbage_vehicle_not_arrived,medium
+"Garbage van skipped our lane again, wet waste is rotting inside the house near the water tank, Nayandahalli. Problem from many days.",garbage_vehicle_not_arrived,medium
+untreated sewage from th apartment is connected to the strm drain. location: opposite the bmtc depot in dayananda nagar. for a month now there was an accident here last night.,sewage_in_drain,high
+"cars are parked permanently on the footpath outside the showroom near the water tank, girinagar.",footpath_encroachment,low
+"The pole light at the corner of our lane is dead, chain snatching risk is high because it is so dark at 3rd Cross, 11th Main, Jnana Bharathi.",streetlight_not_working,medium
+"the new road was laid but no street lights were fixed on it near the police station, shantala nagar. from many days",new_streetlight_required,low
+"The footpath is full of litter, no sweeping is happening in this area. Location: near the temple, Vannarapete. This has been the case since two weeks.",sweeping_not_done,low
+"Someone got a mild shock touching the street light pole, there is an earthing problem. Location: near the Darshini hotel, Basaveshwara Nagar. This has been the case for over a week.",open_junction_box_live_wire,high
+"Monkeys are entering houses and snatching food, children are scared near the Darshini hotel, Someshwara. An elderly person almost fell here yesterday.",snake_monkey_bird,high
+"piling work next door goes on till midnight. location: near the primary health centre, jakkasandra.",construction_noise,low
+"the public toilet near the market is blocked and verflowing at 9th cross, 8th main, devasandra.",public_toilet_issue,medium
+Swalpa Children's play equipment in the park is rusted and the swing is broken at Sunkadakatte main road. bega maadi please,park_maintenance,medium
+"Garbage van skipped our lane again, wet waste is rotting inside the house. Location: opposite the lake bund in Ulsoor. This has been the case for a month now.",garbage_vehicle_not_arrived,medium
+"A puppy with a deep wound on its leg needs urgent treatment. Location: near the ration shop, Hulimavu. This has been the case for the past 3 days.",injured_animal,high
+"Sir, Dry dead tree near the school, very risky for children. Location: near the government school, Kadu Malleshwara. Request you to resolve this at the earliest.",fallen_tree,high
+Untreated sewage from the apartment is connected to the storm drain at A Narayanapura main road. Problem for over a week.,sewage_in_drain,medium
+"The hotel kitchen is very unhygienic, rats are seen near the food near the lake bund, N S Palya. This has been the case from many days.",unhygienic_eatery,medium
+"Respected Sir/Madam, Branches have grown into our compound and onto the roof at 17th Cross, 12th Main, Domlur. This has been the case since yesterday. It is right next to a school. Thank you.",tree_branch_obstruction,high
+"A huge flex board has been put up on the footpath without permission near the police station, Nagavara.",illegal_banner,low
+Workers are burning dry leaves and garbage on the roadside early in the morning. Location: opposite the BMTC depot in Pulikeshinagar. This has been the case for a month now.,garbage_burning,medium
+"Broken concrete pieces from the road work are lying on the roadside. Location: 6th Cross, 9th Main, Agaram. Problem since yesterday.",construction_debris,low
+"Garbage van skipped our lane again, wet waste is rotting inside the house. This has been the case for a month now.",garbage_vehicle_not_arrived,medium
+"the footpath is fll of litter, no sweping is happening in this area opposite the water tank in ramaswamy palya. please treat this as urgent, it is dangerous.",sweeping_not_done,medium
+"Sir, Broken concrete pieces from the road work are lying on the roadside. Location: near the post office, Someshwara Nagar. This has been the case since last Monday. I have complained before but nothing happened.",construction_debris,low
+"branchees have grown into our compound an onto the roof near the post office, subramanyapura. for the past 3 days",tree_branch_obstruction,medium
+"Drain slabs are broken and the open drain is a danger to pedestrians. Location: near the community hall, New Bayappanahalli. Problem since yesterday.",roadside_drain_blocked,high
+Rain water is stagnating on the road for days and is breeding mosquitoes. Location: opposite the water tank in Ibluru.,water_stagnation,medium
+"Branches have grown into our compound and onto the roof. Location: near the mosque, A Narayanapura. This has been the case for over a week.",tree_branch_obstruction,medium
+unauthorised commercial constuction s happeninng in a reidential area. location: hoysala nagar main road. for the past 3 days,unauthorized_construction,low
+None of the lights on this stretch are glowing after the recent rain. Location: opposite the water tank in New Bayappanahalli.,streetlight_not_working,medium
+"The hotel kitchen is very unhygienic, rats are seen near the food opposite the petrol bunk in Kengeri. It is right next to a school.",unhygienic_eatery,high
+"The hotel kitchen is very unhygienic, rats are seen near the food near the BMTC depot, Jogupalya. This has been the case since yesterday.",unhygienic_eatery,medium
+"None of the lights on this stretch are glowing after the recent rain. Location: 13th Cross, 9th Main, Mattikere. Problem from many days.",streetlight_not_working,medium
+"the big hoarding on top of tthe buildingg i tilted and may fall in the wind. location: near the ration shop, girinagar. for a month now an elderly person almost fell here yesterday.",unsafe_hoarding,high
+"a huge flex board has been put up on the footpath without permission. location: near the metro station, malleswaram. for a month now",illegal_banner,low
+Black spot cleared last month has again filled up with garbage. Problem since yesterday.,garbage_dump,medium
+"Dear BBMP team, Someone got a mild shock touching the street light pole, there is an earthing problem near the mosque, Okalipuram. Problem from many days. Request you to resolve this at the earliest.",open_junction_box_live_wire,high
+"Broken concrete pieces from the road work are lying on the roadside at 4th Cross, 6th Main, Lal Bahadur Nagar. It is right next to a school.",construction_debris,medium
+"To the concerned officer, Broken concrete pieces from the road work are lying on the roadside at 2nd Cross, 4th Main, Peenya. I have complained before but nothing happened.",construction_debris,low
+"To the concerned officer, The footpath tiles are broken and uneven, an elderly person tripped and fell at Lingarajapura main road. Problem since last Monday. Thank you.",footpath_damaged,high
+"Lights are glowing at 2 in the afternoon, please check the timer switch. Location: 3rd Cross, 5th Main, Dodda Nekkundi.",streetlight_on_daytime,low
+Cars are parked permanently on the footpath outside the showroom. Location: opposite the bus stop in Hemmigepura. Problem for the past 3 days.,footpath_encroachment,low
+"To the concerned officer, Lights are glowing at 2 in the afternoon, please check the timer switch. Problem since yesterday. Thank you.",streetlight_on_daytime,low
+"The footpath is full of litter, no sweeping is happening in this area. Location: opposite the playground in Hosahalli.",sweeping_not_done,low
+"workers are burning dry leaves and garbag on the roadside early in the morning. location: near the playground, hal airport. since yesterday",garbage_burning,medium
+branches have grown intto our compound and onto the roof at sriramamandir main road. for a month now,tree_branch_obstruction,medium
+"Garbage van skipped our lane again, wet waste is rotting inside the house opposite the medical shop in Aramane Nagara.",garbage_vehicle_not_arrived,medium
+"Dry dead tree near the school, very risky for children near the bakery, S K Garden. This has been the case since two weeks.",fallen_tree,high
+"The litter bin on the footpath is broken and waste is all over the place near the Darshini hotel, Basavanapura. This has been the case from many days.",dustbin_overflow,low
+"Garbage van skipped our lane again, wet waste is rotting inside the house at 11th Cross, 7th Main, Jogupalya. This has been the case since last Monday. Small children use this road every day.",garbage_vehicle_not_arrived,high
+"A dead dog is lying on the roadside since yesterday and it has started smelling near the Darshini hotel, Sarakki. This has been the case from many days.",dead_animal,medium
+"Untreated sewage from the apartment is connected to the storm drain at 6th Cross, 1st Main, Chamrajapet. This has been the case for the past 3 days.",sewage_in_drain,medium
+"none of the lights on thiss stretch are glowing after the recent rain. location: near the playground, belathur. from many days",streetlight_not_working,medium
+"children's play equipment in the park is rustedd and the swing is broken. location: near the lake bund, agrahara dasarahalli.",park_maintenance,medium
+"Dear BBMP team, The hotel kitchen is very unhygienic, rats are seen near the food opposite the church in Azad Nagar. Request you to resolve this at the earliest.",unhygienic_eatery,medium
+"The footpath is full of litter, no sweeping is happening in this area. Location: near the bakery, Agaram.",sweeping_not_done,low
+"Dear BBMP team, The litter bin on the footpath is broken and waste is all over the place. Location: 3rd Cross, 9th Main, Gandhinagar. Problem from many days. Kindly take necessary action.",dustbin_overflow,low
+"garbage van skipped our lane again, wet waste is rotting iinside the house at konanakunte main road. please treat this as urgent, it is dangerous.",garbage_vehicle_not_arrived,high
+"None of the lights on this stretch are glowing after the recent rain near the church, Lakkasandra. Someone got injured because of this.",streetlight_not_working,high
+A dead dog is lying on the roadside since yesterday and it has started smelling at Avalahalli main road. Problem since yesterday. An elderly person almost fell here yesterday.,dead_animal,high

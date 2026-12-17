@@ -1,0 +1,4 @@
+# Only needed to retrain the complaint classifier (scripts/train_classifier.py).
+# The server itself does not use these.
+numpy
+scikit-learn>=1.4

@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 from app.ai.engine import ai_engine
 from app.ai.gemini_bridge import hybrid_chat, gemini_status, reset_gemini_client
-from app.ai import rag
+from app.ai import classifier, rag
 from app.config import settings
 from app.core.deps import get_current_user
 from app.core.rbac import require_authority
@@ -133,6 +133,7 @@ def full_status_endpoint():
             "helplines":           local["helplines_count"],
             "training_samples":    local["training_samples_count"],
         },
+        "classifier": classifier.status(),
         "gemini_bridge": gem,
         "rag": rag.rag_status(),
         "active_model": gem.get("model") if gem["available"] else "local-nlp-only",

@@ -5,7 +5,17 @@ import math
 from collections import Counter
 from typing import Dict, Any, List, Optional, Tuple
 
+from app import taxonomy
+from app.ai import classifier
+
 DATASET_PATH = os.path.join(os.path.dirname(__file__), "data", "municipal_civic_dataset.json")
+
+# Words that mark a report as an immediate danger to people (severity Critical).
+CRITICAL_TRIGGERS = [
+    "open manhole", "live wire", "hanging wire", "snapped wire", "death trap",
+    "sparking", "transformer fire", "blast", "explosion", "sinkhole", "cave in",
+    "dead animal", "carcass", "drowning", "flood", "submerged",
+]
 
 STOPWORDS = {
     "a", "about", "above", "after", "again", "against", "all", "am", "an", "and", "any", "are",
@@ -61,8 +71,6 @@ class LocalCivicAIEngine:
 
         # Complaint categories are BBMP's 40 types (app/data/bbmp/taxonomy.json). The old
         # dataset's example complaints are renamed to them.
-        from app import taxonomy
-
         self.categories = taxonomy.engine_categories()
         for intent in self.data.get("training_intents", []):
             c = taxonomy.category(intent.get("category", ""))
@@ -103,7 +111,16 @@ class LocalCivicAIEngine:
         return None
 
     def classify_grievance(self, text: str) -> Dict[str, Any]:
+        """Category, department, severity, response-time target and a title for a complaint.
+
+        Uses the trained classifier (app/ai/classifier.py) when its model file is present,
+        and the older keyword matching below when it is not.
+        """
         text_lower = text.lower()
+        prediction = classifier.predict(text)
+        if prediction:
+            return self._from_prediction(text, text_lower, prediction)
+
         tokens = tokenize(text)
         token_vec = Counter(tokens)
 
@@ -156,11 +173,7 @@ class LocalCivicAIEngine:
             best_subcategory = best_category.get("subcategories", [{}])[0] if best_category else {}
 
         # Severity determination
-        critical_triggers = [
-            "open manhole", "live wire", "hanging wire", "snapped wire", "death trap",
-            "sparking", "transformer fire", "blast", "explosion", "sinkhole", "cave in",
-            "dead animal", "carcass", "drowning", "flood", "submerged"
-        ]
+        critical_triggers = CRITICAL_TRIGGERS
         high_triggers = [
             "deep pothole", "massive", "overflowing", "burst", "contaminated", "dirty water",
             "main road", "traffic jammed", "accident hazard", "urgent", "huge"
@@ -199,6 +212,31 @@ class LocalCivicAIEngine:
             "sla_hours": sla_hours,
             "location": location or "",
             "confidence": round(min(0.98, max(0.65, highest_score / 6.0)), 2),
+        }
+
+    def _from_prediction(self, text: str, text_lower: str, prediction: Dict[str, Any]) -> Dict[str, Any]:
+        """Build the classification from the trained classifier's answer."""
+        cat = taxonomy.category(prediction["category"])
+        # The data's priorities stop at high; a report describing immediate danger to
+        # people is raised to Critical.
+        if any(w in text_lower for w in CRITICAL_TRIGGERS):
+            severity = "Critical"
+        else:
+            severity = taxonomy.SEVERITY_FOR_PRIORITY[prediction["priority"]]
+        location = self.extract_location(text)
+        return {
+            "title": f"{cat['name']} at {location}" if location else cat["name"],
+            "category": cat["name"],
+            "subcategory": cat["name"],
+            "department": cat["department"],
+            "severity": severity,
+            "sla_hours": cat["sla_hours"],
+            "location": location or "",
+            "confidence": round(prediction["confidence"], 2),
+            "alternatives": [
+                {"category": taxonomy.category(k)["name"], "confidence": p}
+                for k, p in prediction["alternatives"]
+            ],
         }
 
     def search_faqs(self, query: str) -> Optional[Dict[str, Any]]:

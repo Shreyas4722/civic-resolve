@@ -1,0 +1,50 @@
+{
+  "test_examples": 611,
+  "category_accuracy": 0.707,
+  "category_macro_f1": 0.646,
+  "department_accuracy": 0.799,
+  "priority_accuracy": 0.727,
+  "data_pack_baseline": {
+    "category_accuracy": 0.67,
+    "department_accuracy": 0.69,
+    "priority_accuracy": 0.71
+  },
+  "weakest_categories": [
+    {
+      "category": "swd_blocked_overflow",
+      "accuracy": 0.0,
+      "test_texts": 10,
+      "usually_mistaken_for": "roadside_drain_blocked"
+    },
+    {
+      "category": "construction_debris",
+      "accuracy": 0.0,
+      "test_texts": 20,
+      "usually_mistaken_for": "unauthorized_construction"
+    },
+    {
+      "category": "lake_pollution",
+      "accuracy": 0.0,
+      "test_texts": 9,
+      "usually_mistaken_for": "construction_debris"
+    },
+    {
+      "category": "new_streetlight_required",
+      "accuracy": 0.08,
+      "test_texts": 13,
+      "usually_mistaken_for": "streetlight_not_working"
+    },
+    {
+      "category": "unsafe_hoarding",
+      "accuracy": 0.11,
+      "test_texts": 9,
+      "usually_mistaken_for": "tree_branch_obstruction"
+    },
+    {
+      "category": "unhygienic_eatery",
+      "accuracy": 0.11,
+      "test_texts": 9,
+      "usually_mistaken_for": "roadside_drain_blocked"
+    }
+  ]
+}

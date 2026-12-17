@@ -10,7 +10,8 @@ Reads the pack (classifier/, seed/, report/) and writes backend/app/data/bbmp/:
   wards.csv              243 BBMP wards: number, name, zone, centre point, area
   seed_incidents.csv     726 sample incidents, with the area named in each description
                          corrected to the ward its map point is in (see fix_area_names)
-  classifier_train.csv   labelled complaint texts the interim classifier learns from
+  classifier_train.csv   labelled complaint texts (category and priority) the classifier
+                         learns from; classifier_val.csv tunes its confidence scores
   classifier_test.csv    held-out texts used only to measure it
   bbmp_knowledge.md      BBMP statistics written out for the assistant's knowledge base
 
@@ -216,9 +217,9 @@ def main(pack: Path) -> None:
     changed = fix_area_names(seed, [w["ward_name"] for w in wards])
     write_csv(OUT / "seed_incidents.csv", seed, list(seed[0].keys()))
 
-    for split, name in (("train", "classifier_train.csv"), ("test", "classifier_test.csv")):
+    for split in ("train", "val", "test"):
         rows = read_csv(pack / "classifier" / f"{split}.csv")
-        write_csv(OUT / name, rows, ["text", "label"])
+        write_csv(OUT / f"classifier_{split}.csv", rows, ["text", "label", "priority"])
 
     (OUT / "bbmp_knowledge.md").write_text(build_knowledge(pack, taxonomy))
     print(f"Wrote {OUT}: {len(taxonomy['categories'])} categories, {len(wards)} wards, "
