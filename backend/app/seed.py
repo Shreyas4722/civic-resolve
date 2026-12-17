@@ -40,14 +40,14 @@ def seed_database():
                 "role": UserRole.CITIZEN.value,
             },
             {
-                "full_name": "Abhishek",
+                "full_name": "Authority",
                 "email": "authority@civicresolve.in",
                 "phone": "+91 98765 43211",
                 "password": "Authority@123",
                 "role": UserRole.AUTHORITY.value,
             },
             {
-                "full_name": "Kanishk",
+                "full_name": "Officer",
                 "email": "officer@civicresolve.in",
                 "phone": "+91 98765 43212",
                 "password": "Officer@123",
@@ -55,6 +55,8 @@ def seed_database():
             },
         ]
 
+        # Existing demo accounts are brought in line with this list (name, phone, role), so
+        # editing it and running the seed again takes effect. Passwords are left alone.
         print("Seeding demo users...")
         for u in users_data:
             existing_user = db.query(User).filter(User.email == u["email"]).first()
@@ -71,7 +73,16 @@ def seed_database():
                 db.add(user)
                 print(f"  + Added User: {u['full_name']} <{u['email']}> [{u['role']}]")
             else:
-                print(f"  = User exists: {u['email']}")
+                changed = [
+                    field for field in ("full_name", "phone", "role")
+                    if getattr(existing_user, field) != u[field]
+                ]
+                for field in changed:
+                    setattr(existing_user, field, u[field])
+                if changed:
+                    print(f"  ~ Updated User: {u['email']} ({', '.join(changed)})")
+                else:
+                    print(f"  = User exists: {u['email']}")
 
         db.commit()
 

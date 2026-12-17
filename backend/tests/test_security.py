@@ -98,8 +98,8 @@ def test_officer_cannot_update_an_incident_not_assigned_to_them(client, citizen,
 
 def test_officer_can_update_status_once_assigned_by_name(client, citizen, authority, officer):
     code = _new_incident(client, citizen, "Open manhole near the temple")
-    # The authority UI assigns officers by name; it links to the account named "Kanishk".
-    res = client.patch(f"{API}/{code}", json={"officer": "Kanishk", "status": "Assigned"}, headers=authority)
+    # The authority UI assigns officers by name; it links to the account named "Officer".
+    res = client.patch(f"{API}/{code}", json={"officer": "Officer", "status": "Assigned"}, headers=authority)
     assert res.status_code == 200, res.text
     assert res.json()["officer_id"] is not None
 
@@ -116,7 +116,7 @@ def test_officer_can_update_status_once_assigned_by_name(client, citizen, author
 ])
 def test_officer_cannot_reassign_or_reprioritise(client, citizen, authority, officer, change):
     code = _new_incident(client, citizen, "Open manhole near the school gate")
-    assert client.patch(f"{API}/{code}", json={"officer": "Kanishk"}, headers=authority).status_code == 200
+    assert client.patch(f"{API}/{code}", json={"officer": "Officer"}, headers=authority).status_code == 200
     res = client.patch(f"{API}/{code}", json=change, headers=officer)
     assert res.status_code == 403
     assert "only change the status" in res.json()["detail"]
