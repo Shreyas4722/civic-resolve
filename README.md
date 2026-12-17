@@ -11,13 +11,36 @@ The backend has four AI parts, all under `backend/app/ai/`.
 | Vector database | `vector_store.py` | One Chroma database with two collections. `civic_kb` holds the knowledge base. `complaints` holds every citizen report. Stored on disk in `CHROMA_DIR`. |
 | RAG chain | `rag_chain.py` | LangChain chain for the assistant: retrieve knowledge and similar complaints, build the prompt, call the model. |
 | Incident pipeline | `pipeline.py` | LangChain chain run on every new report: classify, check duplicates, prioritize, route. |
+| Classifier | `classifier.py` | Picks one of BBMP's 40 complaint categories and a priority from the report text. A linear SVM trained on the BBMP data pack, run with numpy (see "BBMP data" below). |
 | Chat model | `llm.py` | NVIDIA Nemotron Ultra through an FCC proxy when `FCC_BASE_URL` is set, GPT when `OPENAI_API_KEY` is set, Gemini when `GEMINI_API_KEY` is set. With none set the assistant uses the local engine. |
 
 **What happens to a report.** `POST /api/v1/incidents` runs the pipeline. The duplicate step searches the `complaints` collection for open incidents of the same category and scores each match from text similarity, distance and time. A report that scores above `DUP_THRESHOLD` is merged into the existing incident, which raises its report count and priority. Otherwise a new incident is opened. The report is saved in SQL and embedded into the vector database either way, and the original report is kept after a merge.
 
 **Embeddings** use Chroma's bundled all-MiniLM-L6-v2 model on the CPU. No key is needed and no text leaves the server.
 
-The weights and thresholds for duplicate detection and priority are settings in `backend/app/config.py` and can be overridden with environment variables.
+The weights and thresholds for duplicate detection and priority are settings in `backend/app/config.py` and can be overridden with environment variables. `SEASONAL_RAISE_FACTOR` (default 1.5) raises a report's severity one level when its category is in its peak month in BBMP's history, for example potholes in August or fallen trees in May.
+
+## BBMP data
+
+The app uses BBMP's 40 complaint categories and 11 departments, its 243 wards and 552 sample incidents (726 complaints, including 174 repeat reports). The files are in `backend/app/data/bbmp/`; its README lists sources and licences (the grievance data is ODbL; credit Vonter/bbmp-citizen-grievances).
+
+| What | Where |
+| --- | --- |
+| Category and department list | `backend/app/taxonomy.py`, from `taxonomy.json`. The frontend keeps a copy at `CivicResolve/src/data/taxonomy.json`; a test fails if they differ |
+| Wards | `wards` table. Each incident gets the ward whose centre is nearest its location (centres only, not boundaries) |
+| Sample incidents | Loaded into an empty database on startup. `SEED_DATASET=demo` gives the original eight instead |
+| Classifier accuracy | `classifier_metrics.json`: on 611 held-out texts, category 70.7%, department 79.9%, priority 72.7% (data pack baseline 67%, 69%, 71%) |
+| Assistant knowledge | `bbmp_knowledge.md`, added to the `civic_kb` collection |
+
+To move a database that already has the eight demo incidents to the BBMP data, stop the server and run `cd backend && python -m app.load_bbmp_data`. It keeps every incident a person submitted.
+
+To rebuild the files from a new copy of the data pack, then retrain the classifier:
+
+```sh
+python backend/scripts/build_bbmp_data.py /path/to/civic-resolve-data
+pip install -r backend/requirements-train.txt
+python backend/scripts/train_classifier.py
+```
 
 ### Nemotron Ultra through FCC
 
@@ -49,9 +72,11 @@ On Render, FCC must run somewhere the API service can reach, such as a small VM,
 | GET | `/api/v1/incidents/nearby?lat=&lng=&radius_m=` | Open incidents within a radius, nearest first (PostGIS) |
 | GET | `/api/v1/incidents/{id}` | One incident |
 | GET | `/api/v1/incidents/{id}/similar` | Similar incidents from the vector database |
+| GET | `/api/v1/wards` | BBMP's 243 wards (no login needed) |
+| GET | `/api/v1/wards/locate?lat=&lon=` | The ward a point is in (no login needed) |
 | PATCH | `/api/v1/incidents/{id}` | Update status, department or officer. Authority and field officers only |
 
-All of them need a login token. Interactive docs are at `/docs`.
+The incident endpoints need a login token. Interactive docs are at `/docs`.
 
 ### Tests
 
@@ -104,7 +129,7 @@ Render generates the JWT `SECRET_KEY`, sets the frontend's API host, and stores 
 
 Citizen registration works without preloaded users. To enable the preconfigured demo logins, open the API service's Shell in Render and run `cd backend && python -m app.seed`. This seeds fixed demo credentials, so only do this for a demo deployment where those accounts are safe to expose.
 
-Incidents are stored in the backend database and shared between users. Eight demo incidents are inserted into an empty database on startup; set `SEED_DEMO_INCIDENTS=false` to turn that off. Notifications are still in-memory frontend data.
+Incidents are stored in the backend database and shared between users. The 552 BBMP sample incidents are inserted into an empty database on startup; set `SEED_DATASET=demo` for the original eight, or `SEED_DEMO_INCIDENTS=false` for none. `python -m app.seed` gives the demo citizen five of them and the demo field officer the South zone's active ones. Notifications are still in-memory frontend data.
 
 ### Access rules
 
