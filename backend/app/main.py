@@ -7,11 +7,13 @@ from app.routers.auth import router as auth_router
 from app.routers.users import router as users_router
 from app.routers.ai import router as ai_router
 from app.routers.incidents import router as incidents_router
+from app.routers.wards import router as wards_router
 # Import models so Base.metadata knows about them
 from app.models import User, Department, Incident, IncidentReport
 from app.ai import rag
 from app.database import SessionLocal
 from app.services import incidents as incident_service
+from app.services import wards as ward_service
 
 def _sync_complaint_index():
     with SessionLocal() as db:
@@ -36,6 +38,7 @@ async def lifespan(app: FastAPI):
     add_missing_columns()
     setup_postgis()  # PostgreSQL only: PostGIS points and spatial indexes
     with SessionLocal() as db:
+        ward_service.load_wards(db)
         incident_service.link_officers_by_name(db)
         incident_service.locate_demo_incidents(db)
         incident_service.rename_legacy_categories(db)
@@ -43,6 +46,8 @@ async def lifespan(app: FastAPI):
     if settings.SEED_DEMO_INCIDENTS:
         with SessionLocal() as db:
             incident_service.seed_demo_incidents(db)
+    with SessionLocal() as db:
+        ward_service.fill_missing_wards(db)  # incidents saved before wards existed
     # Build the knowledge index, then embed any stored reports that are missing from the
     # vector database. Runs in the background so startup is not blocked.
     rag.reindex_in_background(then=_sync_complaint_index)
@@ -72,6 +77,7 @@ app.include_router(auth_router, prefix="/api/v1")
 app.include_router(users_router, prefix="/api/v1")
 app.include_router(ai_router, prefix="/api/v1")
 app.include_router(incidents_router, prefix="/api/v1")
+app.include_router(wards_router, prefix="/api/v1")
 
 @app.get("/", tags=["Health"])
 def root():

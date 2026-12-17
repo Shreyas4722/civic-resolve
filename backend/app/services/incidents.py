@@ -21,7 +21,7 @@ from sqlalchemy.orm.attributes import flag_modified
 from app.ai import complaint_index
 from app.ai.pipeline import priority_score, place_criticality, run_pipeline
 from app import taxonomy
-from app.services import geo
+from app.services import geo, wards
 from app.models.incident import Incident, IncidentReport
 from app.models.user import User, UserRole
 
@@ -86,6 +86,9 @@ def to_dict(incident: Incident, current_user: Optional[User] = None) -> Dict[str
         "location": incident.location or "",
         "latitude": incident.latitude,
         "longitude": incident.longitude,
+        "ward_no": incident.ward_no,
+        "ward": incident.ward,
+        "zone": incident.zone,
         "map_x": incident.map_x,
         "map_y": incident.map_y,
         "priority_score": incident.priority_score,
@@ -190,6 +193,7 @@ def submit_report(db: Session, user: Optional[User], report: Dict[str, Any]) -> 
         db.flush()
         incident.code = f"INC-{CODE_OFFSET + incident.id}"
         incident.map_x, incident.map_y = _map_position(incident.code)
+        wards.assign_ward(db, incident)
         _add_history(incident, "Incident submitted")
         _add_history(incident, f"Automatically classified as {incident.category}")
         _add_history(incident, f"Priority calculated: {incident.severity} ({incident.priority_score}/100)")

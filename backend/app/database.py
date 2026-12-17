@@ -49,24 +49,39 @@ def add_missing_columns() -> None:
     project uses a migration tool, each new nullable column is listed here and added with
     ALTER TABLE, which works on both SQLite and PostgreSQL.
     """
-    from sqlalchemy import inspect, text
+    import warnings
+
+    from sqlalchemy import exc, inspect, text
 
     new_columns = {
-        "incidents": {"officer_id": "INTEGER REFERENCES users(id)"},
+        "incidents": {
+            "officer_id": "INTEGER REFERENCES users(id)",
+            "ward_no": "INTEGER",
+            "ward": "VARCHAR(100)",
+            "zone": "VARCHAR(60)",
+        },
     }
     inspector = inspect(engine)
     with engine.begin() as conn:
         for table, columns in new_columns.items():
             if not inspector.has_table(table):
                 continue
-            existing = {c["name"] for c in inspector.get_columns(table)}
+            with warnings.catch_warnings():
+                # SQLAlchemy does not know PostGIS's geography type and warns about the
+                # `geog` column; only the column names are needed here.
+                warnings.filterwarnings("ignore", "Did not recognize type", exc.SAWarning)
+                existing = {c["name"] for c in inspector.get_columns(table)}
             for name, ddl in columns.items():
                 if name not in existing:
                     conn.execute(text(f"ALTER TABLE {table} ADD COLUMN {name} {ddl}"))
+        # Indexes for columns added above (create_all names them the same way).
+        for table, column in (("incidents", "ward_no"), ("incidents", "zone")):
+            if inspector.has_table(table):
+                conn.execute(text(f"CREATE INDEX IF NOT EXISTS ix_{table}_{column} ON {table} ({column})"))
 
 
 # Tables whose rows carry latitude/longitude, and so get a PostGIS point.
-GEO_TABLES = ("incidents", "incident_reports")
+GEO_TABLES = ("incidents", "incident_reports", "wards")
 
 
 def setup_postgis() -> None:

@@ -35,6 +35,9 @@ class IncidentOut(BaseModel):
     location: str
     latitude: Optional[float] = None
     longitude: Optional[float] = None
+    ward_no: Optional[int] = None
+    ward: Optional[str] = None
+    zone: Optional[str] = None
     map_x: Optional[float] = None
     map_y: Optional[float] = None
     priority_score: int
